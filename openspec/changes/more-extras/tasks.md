@@ -10,4 +10,4 @@
 ## 3. Check
 
 - [x] 3.1 `node --test`; page at 375 px and desktop; CHANGELOG and README
-- [ ] 3.2 Adversarial review
+- [x] 3.2 Adversarial review

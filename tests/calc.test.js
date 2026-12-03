@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps, weekTargets, targetsWithExtras } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps, weekTargets, targetsWithExtras, clashNotes, neededDose } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -270,6 +270,26 @@ test('lines without targetsFromSchedule keep their written targets', () => {
   const line = gh();
   delete line.targetsFromSchedule;
   assert.deepEqual(weekTargets(line, 'light'), line.weeks.map((w) => w.ppm));
+});
+
+test('clash notes: Cleanse with Hydroguard in one fill, once; not alone, not with an as-needed extra or a 0 dose', () => {
+  const extras = readJson('site/data/extras.json');
+  const d = { 'athena-cleanse': [2, 2], hydroguard: [2, 0] };
+  const notes = clashNotes(extras, { 'athena-cleanse': true, hydroguard: true }, d, 0);
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /microbes/);
+  assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true }, d, 0), []);
+  assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true, hydroguard: true }, d, 1), []); // no Hydroguard this week
+  assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true, 'water-conditioner': true }, { ...d, 'water-conditioner': [1, 1] }, 0), []);
+  const twice = { a: { doseBasis: 'perFill', kind: 'cleaner', clashes: [{ kind: 'microbes', note: 'n' }] }, b: { doseBasis: 'perFill', kind: 'cleaner', clashes: [{ kind: 'microbes', note: 'n' }] }, m: { doseBasis: 'perFill', kind: 'microbes' } };
+  assert.deepEqual(clashNotes(twice, { a: true, b: true, m: true }, { a: [1], b: [1], m: [1] }, 0), ['n']);
+});
+
+test("an as-needed extra with no dose says the bottle's dose, never a number", () => {
+  const fmt = (d) => String(d);
+  assert.equal(neededDose({ dose: null }, fmt), "your bottle's dose");
+  assert.equal(neededDose({ dose: 10 }, fmt), '10 mL');
+  assert.equal(neededDose(readJson('site/data/extras.json')['water-conditioner'], () => { throw new Error('formatted a null dose'); }), "your bottle's dose");
 });
 
 test("a by-week extra doses its week, 0 for weeks it doesn't list or stages it skips", () => {

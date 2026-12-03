@@ -76,6 +76,19 @@ export function extraDoses(line, extras, on) {
 }
 
 /**
+ * Notes for extras that don't go together in this week's fill: an every-fill extra that's on and dosed this week, and
+ * lists a clash with the kind of another such extra. Each note once.
+ */
+export function clashNotes(extras, on, doses, week) {
+  const inFill = Object.keys(extras).filter((id) => on[id] && extras[id].doseBasis === 'perFill' && doses[id]?.[week] > 0);
+  return [...new Set(inFill.flatMap((id) => (extras[id].clashes ?? [])
+    .filter((c) => inFill.some((o) => o !== id && extras[o].kind === c.kind)).map((c) => c.note)))];
+}
+
+/** An as-needed extra's dose as the "when needed" list shows it; a null dose is the bottle's own, never 0. */
+export const neededDose = (x, fmtMlFor) => (x.dose === null ? "your bottle's dose" : `${fmtMlFor(x.dose)} mL`);
+
+/**
  * The line's mixing order with the extras that are on slotted in: water treatment first, then the line's bottles,
  * extras that go in before pH, pH, and extras that go in after pH.
  */
