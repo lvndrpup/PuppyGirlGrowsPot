@@ -222,6 +222,12 @@ function renderMix(doses, ppm) {
     item.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
     return item;
   }));
+  // Switched on but with nothing to pour tonight: say so, so the list matches "my ingredients".
+  const idle = line.mixOrder.filter((id) => id !== 'ph' && onSet().has(id) && !(doses[id]?.[w] > 0)).map((id) => {
+    const scheduled = line.schedules[settings.intensity][id]?.[w] > 0;
+    return `${line.products[id].name} (${scheduled ? 'your water covers it' : 'none this week'})`;
+  });
+  $('idle').textContent = idle.length ? `Also on, but not tonight: ${idle.join(', ')}.` : '';
   const n = items.filter((s) => done.has(s.id)).length;
   $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
   $('count').textContent = !onSet().size ? 'All your ingredients are off. Switch some on in "my ingredients".'
