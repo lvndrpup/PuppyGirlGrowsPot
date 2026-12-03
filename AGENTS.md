@@ -17,7 +17,7 @@ the `context:` block of `openspec/config.yaml`.
 | Tests, and the pinned live doses | `tests/`, `tests/fixtures/` |
 | Tests on PRs, deploy to Neocities on `main` | `.github/workflows/site.yml` |
 | What the site must do | `openspec/specs/` (one spec per capability) |
-| What's in progress | `openspec/changes/*/tasks.md`; planned scope in GitHub issues #1 (any brand) and #2 (non-GH extras) |
+| What's in progress | `openspec/changes/*/tasks.md`; planned scope in GitHub issues #1 (any brand), #2 (non-GH extras) and #3 (medium and grow style) |
 | Style sketches | `docs/mockups/` |
 
 Archive a change with `npx @fission-ai/openspec@2.3.0 archive <name>` once it's built and merged, in the order
@@ -56,7 +56,7 @@ Lavender decides when to release. A release is its own PR (`chore: release vX.Y.
    `gh release create vX.Y.Z --notes-file <that version's changelog section>`.
 
 ## Engineering rules
-- YAGNI: add no feature, option, abstraction or file without a current requirement. Issues #1 and #2 are the
+- YAGNI: add no feature, option, abstraction or file without a current requirement. Issues #1, #2 and #3 are the
   planned directions: don't make them harder, but don't build them early either.
 - No dependency without saying why and which version. The site itself has none: its charts are plain SVG drawn
   by `site/js/app.js`. Dev tools run through `npx` with a pinned version.
