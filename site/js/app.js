@@ -192,12 +192,13 @@ function renderFeed() {
 
 // ---------- tonight's mix ----------
 
-/** A little sparkle that pops over a ticked box and fades (CSS hides it for reduced motion). */
+/** A little sparkle that pops over a ticked box and fades (none for reduced motion). */
 function sparkle(item) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = item.querySelector('.box');
   const img = el('img', { className: 'sparkle', src: 'icons/icon-sparkle.png', alt: '', width: 128, height: 128 });
   img.style.top = `${item.offsetTop + item.offsetHeight / 2}px`;
-  img.style.left = `${item.offsetLeft + box.offsetLeft + box.offsetWidth / 2}px`;
+  img.style.left = `${box.offsetLeft + box.offsetWidth / 2}px`;
   img.addEventListener('animationend', () => img.remove());
   $('list').append(img);
 }
