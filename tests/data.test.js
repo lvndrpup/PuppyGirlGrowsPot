@@ -30,6 +30,10 @@ for (const file of lineFiles()) {
       assert.ok(Number.isFinite(p.ppmPerMlGal) && p.ppmPerMlGal >= 0, id);
       assert.equal(typeof p.on, 'boolean', id);
       if (p.calmag) assert.ok(p.calmag.caPpmPerMlGal > 0 && p.calmag.mgPpmPerMlGal > 0, id);
+      // N-P-K needs the label: density and analysis (a nutrient the label doesn't list is 0%).
+      assert.ok(Number.isFinite(p.densityGPerMl) && p.densityGPerMl > 0, `${id}: densityGPerMl`);
+      assert.ok(p.analysis && typeof p.analysis === 'object', `${id}: analysis`);
+      for (const v of Object.values(p.analysis)) assert.ok(Number.isFinite(v) && v >= 0, `${id}: analysis`);
     }
   });
 

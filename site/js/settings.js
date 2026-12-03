@@ -19,6 +19,7 @@ export function loadSettings(line, storage) {
     on[id] = typeof savedOn[id] === 'boolean' ? savedOn[id] : p.on;
   }
   const week = Number(saved.week);
+  const strength = saved.strength;
 
   return {
     lineId: line.id,
@@ -28,6 +29,10 @@ export function loadSettings(line, storage) {
     unit: saved.unit === 'gal' ? 'gal' : 'L',
     startPpm: typeof saved.startPpm === 'number' && Number.isFinite(saved.startPpm) && saved.startPpm >= 0 ? saved.startPpm : 12,
     tapAdjust: saved.tapAdjust === true,
+    // Strength nudge: 50-150% in steps of 10.
+    strength: Number.isInteger(strength) && strength >= 50 && strength <= 150 && strength % 10 === 0 ? strength : 100,
+    bucket: cleanVolume(saved.bucket, 3.5),
+    bucketUnit: saved.bucketUnit === 'L' ? 'L' : 'gal',
     // Keep other lines' choices so switching lines later doesn't lose them.
     on: { ...(isObject(saved.on) ? saved.on : {}), [line.id]: on },
   };

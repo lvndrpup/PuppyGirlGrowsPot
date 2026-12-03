@@ -2,7 +2,7 @@
 // shortcut: stale-while-revalidate, so a deploy shows on the second visit; bump CACHE to force it sooner.
 const CACHE = 'pggp-v1';
 const FILES = [
-  './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js', 'js/vendor/chart.umd.min.js',
+  './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js',
   'data/lines.json', 'data/lines/general-hydroponics.json', 'manifest.webmanifest',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
