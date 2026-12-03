@@ -12,4 +12,4 @@
 
 ## 3. Ship
 
-- [ ] 3.1 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)
+- [x] 3.1 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)
