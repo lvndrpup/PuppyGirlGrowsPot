@@ -6,6 +6,9 @@ const FILES = [
   './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js',
   'data/lines.json', 'data/lines/general-hydroponics.json', 'manifest.webmanifest',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
+  'icons/icon-calendar.png', 'icons/icon-bucket.png', 'icons/icon-water-tap.png', 'icons/icon-beaker.png',
+  'icons/icon-npk.png', 'icons/icon-chart.png', 'icons/icon-ingredients.png', 'icons/icon-sparkle.png',
+  'icons/icon-notebook.png',
 ];
 
 self.addEventListener('install', (event) => {

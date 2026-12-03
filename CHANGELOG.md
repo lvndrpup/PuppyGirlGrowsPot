@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
+
 ### Fixed
 - Tonight's mix now lists ingredients that are switched on but have nothing to pour tonight, and why: none
   this week, or your water already covers it. Before, they just went missing.
