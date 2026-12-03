@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-03
 ### Added
 - A little sparkle pops over each bottle as you tick it off in tonight's mix, and the party popper for
   "all in!" is bigger. Both stay still if your device asks for less motion.
@@ -95,7 +97,8 @@ The first numbered release: the rebuilt calculator. The site before it was never
   The doses themselves are unchanged.
 - The water card showed its note twice.
 
-[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.0.0...v1.1.0
