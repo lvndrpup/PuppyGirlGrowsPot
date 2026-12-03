@@ -100,4 +100,10 @@ for (const file of lineFiles()) {
     assert.ok(Array.isArray(line.media) && line.media.length > 0);
     for (const id of line.media) assert.ok(media[id], `${file}: unknown medium "${id}"`);
   });
+
+  test(`${file}: has a week plan for autoflowers and photoperiod plants`, () => {
+    const line = readJson(`site/data/lines/${file}`);
+    assert.ok(Array.isArray(line.notes));
+    assert.ok(line.weekPlan?.auto && line.weekPlan?.photo);
+  });
 }

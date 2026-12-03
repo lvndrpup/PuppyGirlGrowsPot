@@ -34,12 +34,12 @@ first medium. Doses, PPM targets and the PPM estimate SHALL NOT change with the 
 - **THEN** the pH step reads "now pH to 5.5–6.2", the grow notes show the coco notes, and every amount stays the same
 
 ### Requirement: Autoflower or photoperiod
-The visitor SHALL be able to pick autoflower (the default) or photoperiod. The grow notes SHALL show the line's
-week-plan note for that choice, and the choice SHALL be remembered.
+The visitor SHALL be able to pick autoflower (the default) or photoperiod. The "adjustments in effect" list SHALL
+show the line's week-plan note for that choice, and the choice SHALL be remembered.
 
 #### Scenario: Photoperiod plants
 - **WHEN** the visitor picks photoperiod
-- **THEN** the grow notes show the line's photoperiod week plan and not the autoflower one
+- **THEN** the adjustments list shows the line's photoperiod week plan and not the autoflower one
 
 ### Requirement: Adjustments in effect
 The page SHALL list the adjustments the medium and style make (pH range, week plan), each with its source links

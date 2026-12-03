@@ -13,12 +13,12 @@
 
 ## 2. Pickers and adjustments (PR: feat/medium-picker)
 
-- [ ] 2.1 Settings: `medium` and `style`, validated, with tests
-- [ ] 2.2 GH line: `weekPlan` with the two existing notes, unchanged wording; data test for it
-- [ ] 2.3 Medium and style pickers; "adjustments in effect" list
-- [ ] 2.4 Check in a browser at 375 px and desktop width
+- [x] 2.1 Settings: `medium` and `style`, validated, with tests
+- [x] 2.2 GH line: `weekPlan` with the two existing notes, unchanged wording; data test for it
+- [x] 2.3 Medium and style pickers; "adjustments in effect" list
+- [x] 2.4 Check in a browser at 375 px and desktop width
 
 ## 3. Wrap-up
 
-- [ ] 3.1 Update docs per the Definition of Done in AGENTS.md
+- [x] 3.1 Update docs per the Definition of Done in AGENTS.md
 - [ ] 3.2 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)

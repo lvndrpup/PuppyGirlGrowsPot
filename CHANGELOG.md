@@ -8,6 +8,9 @@ counts as major, minor and patch for this site.
 ### Added
 - Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
 
+- "How you grow": pick rockwool, coco coir, clay pebbles or DWC / NFT, and autoflower or photoperiod. The pH
+  target, grow notes and week plan follow, with each source and how sure it is. Doses stay the same for every medium.
+
 ### Changed
 - Rockwool pH target is now 5.5–6.0 (it was 5.8–6.2, a coco range), from Grodan, CANNA and General Hydroponics.
   The grow notes link each source. Doses are unchanged.
