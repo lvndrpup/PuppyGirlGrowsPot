@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PuppyGirl Grows Pot: three style directions (throwaway mockups)</title>
+<style>
+  body { margin: 0; padding: 1.5rem; background: #eee; font-family: system-ui, sans-serif; color: #222; }
+  h1 { font-size: 1.2rem; margin: 0 0 .3rem; }
+  .intro { margin: 0 0 1.2rem; color: #555; max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+  .opt { width: 380px; }
+  .opt h2 { font-size: 1rem; margin: 0 0 .25rem; }
+  .opt p { font-size: .85rem; color: #555; margin: 0 0 .6rem; min-height: 4.5em; }
+  .frame { height: 560px; overflow: hidden; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.15); position: relative; }
+
+  /* ---------- A: Space Puppy OS ---------- */
+  .a { background: #1d1540; color: #222; font-family: "Courier New", monospace; padding: 14px;
+       background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#c9b9ff 1px, transparent 1.5px);
+       background-size: 37px 41px, 53px 61px; background-position: 0 0, 19px 23px; }
+  .a .title { color: #ffd6f5; text-align: center; font-size: 22px; font-weight: bold; letter-spacing: 1px;
+              text-shadow: 2px 2px 0 #9b7ff7; margin: 4px 0 2px; }
+  .a .sub { color: #cfc3ff; text-align: center; font-size: 11px; margin-bottom: 10px; }
+  .a .win { background: #e9e3ff; border: 2px solid; border-color: #fff #6b5aa8 #6b5aa8 #fff; margin-bottom: 10px; }
+  .a .bar { background: linear-gradient(90deg, #9b7ff7, #ff9fc8); color: #fff; font-size: 12px; font-weight: bold;
+            padding: 3px 5px; display: flex; justify-content: space-between; }
+  .a .bar span.btns { letter-spacing: 3px; }
+  .a .body { padding: 8px; font-size: 12px; }
+  .a .dose { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+  .a .px { width: 10px; height: 10px; border: 1px solid #333; display: inline-block; }
+  .a .dose b { margin-left: auto; }
+  .a table { border-collapse: collapse; width: 100%; font-size: 10px; }
+  .a td, .a th { border: 1px solid #b7a9ee; padding: 2px 3px; text-align: center; }
+  .a th { background: #cfc3ff; }
+  .a .marquee { background: #000; color: #7cff9e; font-size: 11px; padding: 3px; white-space: nowrap; overflow: hidden; }
+  .a .buttons { display: flex; gap: 5px; margin-top: 8px; justify-content: center; }
+  .a .b88 { width: 88px; height: 31px; font-size: 9px; display: grid; place-items: center; text-align: center;
+            font-weight: bold; border: 1px solid #fff; }
+
+  /* ---------- B: Grow Journal ---------- */
+  .b { background: #fffaf0; padding: 18px; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+       background-image: repeating-linear-gradient(#fffaf0 0 23px, #cfe3ff 23px 24px);
+       border-left: 26px solid #ffd3e1; }
+  .b .title { font-size: 24px; color: #7a5fd6; margin: 0; transform: rotate(-2deg); }
+  .b .sub { font-size: 12px; color: #888; margin: 0 0 14px; }
+  .b .page { background: #fff; padding: 14px 12px 10px; position: relative; transform: rotate(1deg);
+             box-shadow: 2px 3px 8px rgba(0,0,0,.12); margin: 10px 4px 16px; }
+  .b .tape { position: absolute; top: -9px; left: 38%; width: 80px; height: 18px; transform: rotate(-4deg);
+             background: repeating-linear-gradient(45deg, #b9f7d8aa 0 6px, #ffe88aaa 6px 12px); }
+  .b .week { font-size: 18px; color: #333; }
+  .b .stickers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-family: system-ui, sans-serif; }
+  .b .st { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 2px solid #fff; box-shadow: 1px 1px 0 #0002; }
+  .b .st:nth-child(odd) { transform: rotate(-3deg); } .b .st:nth-child(even) { transform: rotate(2deg); }
+  .b .doodle { position: absolute; right: 8px; bottom: 4px; font-size: 22px; }
+  .b .tabs { display: flex; gap: 3px; font-size: 11px; }
+  .b .tab { flex: 1; text-align: center; padding: 6px 0; background: #e6f9ee; border-radius: 6px 6px 0 0; }
+  .b .tab.bloom { background: #f1e6ff; } .b .tab.now { background: #ff9fc8; color: #fff; font-weight: bold; }
+  .b .note { font-size: 13px; color: #7a5fd6; margin-top: 10px; transform: rotate(-1deg); }
+
+  /* ---------- C: Grow Quest (Y2K bubble) ---------- */
+  .c { padding: 16px; font-family: "Trebuchet MS", system-ui, sans-serif; color: #3d225f;
+       background: radial-gradient(circle at 15% 10%, #ffd3e1 0, transparent 40%),
+                   radial-gradient(circle at 90% 30%, #c6f5d6 0, transparent 40%),
+                   radial-gradient(circle at 40% 90%, #dcd0ff 0, transparent 50%), #f8f7ff; }
+  .c .title { font-size: 26px; font-weight: 900; text-align: center; margin: 0;
+              background: linear-gradient(90deg, #9b7ff7, #ff7cb7, #63d7be); -webkit-background-clip: text; color: transparent; }
+  .c .sub { text-align: center; font-size: 12px; margin: 0 0 10px; }
+  .c .path { display: flex; justify-content: space-between; align-items: center; margin: 10px 4px 14px; position: relative; }
+  .c .path::before { content: ""; position: absolute; left: 10px; right: 10px; top: 50%; border-top: 3px dotted #c4a3f5; }
+  .c .node { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 20px;
+             background: radial-gradient(circle at 35% 30%, #fff, #e6d6ff); box-shadow: inset 0 -3px 6px #0001, 0 2px 4px #0002; }
+  .c .node.done { opacity: .55; } .c .node.now { width: 56px; height: 56px; font-size: 26px; box-shadow: 0 0 0 4px #ff9fc8, 0 0 18px #ff9fc8; }
+  .c .lbl { display: flex; justify-content: space-between; font-size: 10px; margin: -8px 4px 10px; }
+  .c .card { background: #ffffffcc; border-radius: 22px; padding: 14px; box-shadow: 0 6px 18px #9b7ff733; }
+  .c .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .c .chip { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 6px 10px; border-radius: 999px; font-size: 12px;
+             background: linear-gradient(#fff8, #fff0), var(--c); box-shadow: inset 0 2px 2px #fff9, 0 2px 3px #0001; }
+  .c .chip b { margin-left: auto; }
+  .c .chip .n { width: 18px; height: 18px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 10px; font-weight: bold; }
+  .c .ph { text-align: center; font-size: 11px; margin: 6px 0; color: #7a5fd6; }
+  .c .more { display: block; text-align: center; margin-top: 12px; font-size: 12px; padding: 8px; border-radius: 999px;
+             background: linear-gradient(#b9f7d8, #63d7be); color: #1f3d2f; font-weight: bold; }
+  .c .spark { position: absolute; color: #ff9fc8; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>PuppyGirl Grows Pot: three style directions</h1>
+<p class="intro">Throwaway sketches, not the real page. All three move the big table out of the spotlight: you pick
+your week and get <strong>this week's mix</strong> as a recipe in mixing order, and the full 13-week chart is still
+one tap away. Colours stay your pastel lavender palette. Mix and match is fine ("A's windows with C's week path").</p>
+
+<div class="row">
+
+  <!-- A -->
+  <div class="opt">
+    <h2>A. Space Puppy OS</h2>
+    <p>Old-web desktop: windows with title bars on a starry lavender night sky, pixel font, 88×31 buttons,
+    a scrolling ticker. The most "Neocities". Downside: the table window gets dense on phones.</p>
+    <div class="frame a">
+      <div class="title">☆ PuppyGirl Grows Pot ☆</div>
+      <div class="sub">ur lil space puppy grower friend ~ awrf awrf :3</div>
+      <div class="win">
+        <div class="bar"><span>🐾 this_week.exe: Bloom W2</span><span class="btns">_□×</span></div>
+        <div class="body">
+          <div class="dose"><span class="px" style="background:#7fb4ff"></span>1. Armor Si<b>2.5 mL</b></div>
+          <div class="dose"><span class="px" style="background:#ff9f66"></span>2. CALiMAGic<b>1.8 mL</b></div>
+          <div class="dose"><span class="px" style="background:#9b7ff7"></span>3. FloraMicro<b>3.8 mL</b></div>
+          <div class="dose"><span class="px" style="background:#63d7be"></span>4. FloraGro<b>3.8 mL</b></div>
+          <div class="dose"><span class="px" style="background:#ff9fc8"></span>5. FloraBloom<b>5.7 mL</b></div>
+          <div class="dose"><span class="px" style="background:#b9f7d8"></span>6. KoolBloom<b>1.0 mL</b></div>
+          <div class="dose">✦ pH to 5.8–6.2 ✦<b>~1,250 ppm</b></div>
+        </div>
+      </div>
+      <div class="win">
+        <div class="bar"><span>📊 feeding_chart.exe</span><span class="btns">_□×</span></div>
+        <div class="body">
+          <table>
+            <tr><th></th><th>G1</th><th>G2</th><th>G3</th><th>G4</th><th>B1</th><th>B2</th></tr>
+            <tr><td>Micro</td><td>1.7</td><td>2.8</td><td>3.8</td><td>4.7</td><td>3.8</td><td>3.8</td></tr>
+            <tr><td>Gro</td><td>1.7</td><td>3.8</td><td>5.7</td><td>5.7</td><td>3.8</td><td>3.8</td></tr>
+            <tr><td>Bloom</td><td>1.7</td><td>1.9</td><td>2.8</td><td>3.8</td><td>5.7</td><td>5.7</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="marquee">★ awrf awrf! pH AFTER the nutes, rapid start goes in last ★ stay hydrated, plant AND u ★</div>
+      <div class="buttons">
+        <div class="b88" style="background:#9b7ff7;color:#fff">PUPPY<br>POWERED</div>
+        <div class="b88" style="background:#63d7be;color:#123">GROW<br>LOCAL 🌱</div>
+        <div class="b88" style="background:#ff9fc8;color:#3d225f">NEOCITIES<br>✦</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B -->
+  <div class="opt">
+    <h2>B. Grow Journal</h2>
+    <p>A handwritten grow diary: lined paper, washi tape, products as stickers, week tabs like a planner.
+    Cosy and personal. Downside: handwriting fonts make numbers a bit harder to read, so numbers stay in a plain font.</p>
+    <div class="frame b">
+      <div class="title">PuppyGirl Grows Pot 🐾</div>
+      <div class="sub">my coco grow diary ~ awrf :3</div>
+      <div class="tabs">
+        <div class="tab">G1</div><div class="tab">G2</div><div class="tab">G3</div><div class="tab">G4</div>
+        <div class="tab bloom">B1</div><div class="tab bloom now">B2</div><div class="tab bloom">B3</div><div class="tab bloom">…</div>
+      </div>
+      <div class="page">
+        <div class="tape"></div>
+        <div class="week">Bloom week 2 · early bloom 🌸</div>
+        <div style="font-size:12px;color:#888">per 1 gal · light feed · ~1,250 ppm</div>
+        <div class="stickers">
+          <span class="st" style="background:#cce0ff">1 · Armor Si 2.5</span>
+          <span class="st" style="background:#ffd9b3">2 · CALiMAGic 1.8</span>
+          <span class="st" style="background:#dcd0ff">3 · Micro 3.8</span>
+          <span class="st" style="background:#a6e8d8">4 · Gro 3.8</span>
+          <span class="st" style="background:#ffd3e1">5 · Bloom 5.7</span>
+          <span class="st" style="background:#d4fff0">6 · KoolBloom 1.0</span>
+          <span class="st" style="background:#fff">💧 pH 5.8–6.2</span>
+        </div>
+        <div class="doodle">🌱</div>
+      </div>
+      <div class="note">✎ skipping floralicious + purpinator this grow</div>
+      <div class="page" style="transform:rotate(-1deg)">
+        <div class="tape" style="left:10%;transform:rotate(3deg)"></div>
+        <div style="font-size:14px">whole schedule →</div>
+        <div style="height:70px;margin-top:6px;background:repeating-linear-gradient(90deg,#dcd0ff 0 20px,#a6e8d8 20px 40px,#ffd3e1 40px 60px);opacity:.6;border-radius:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C -->
+  <div class="opt">
+    <h2>C. Grow Quest</h2>
+    <p>Y2K bubbly and game-like: the grow is a level path from seed to harvest, the current week glows, and the mix
+    is glossy numbered bubbles. Cleanest on a phone. Downside: a bit less "old web" than A.</p>
+    <div class="frame c">
+      <span class="spark" style="top:12px;left:20px">✦</span><span class="spark" style="top:40px;right:26px">✧</span>
+      <div class="title">PuppyGirl Grows Pot</div>
+      <div class="sub">✧ your lil space puppy grower friend ✧</div>
+      <div class="path">
+        <div class="node done">🌰</div><div class="node done">🌱</div><div class="node done">🌿</div>
+        <div class="node now">🌸</div><div class="node">💜</div><div class="node">✂️</div>
+      </div>
+      <div class="lbl"><span>seed</span><span>sprout</span><span>veg</span><span><b>B2</b></span><span>ripen</span><span>harvest</span></div>
+      <div class="card">
+        <h3>Bloom week 2 mix · 1 gal · ~1,250 ppm</h3>
+        <div class="chip" style="--c:#cce0ff"><span class="n">1</span>Armor Si<b>2.5 mL</b></div>
+        <div class="chip" style="--c:#ffd9b3"><span class="n">2</span>CALiMAGic<b>1.8 mL</b></div>
+        <div class="chip" style="--c:#dcd0ff"><span class="n">3</span>FloraMicro<b>3.8 mL</b></div>
+        <div class="chip" style="--c:#a6e8d8"><span class="n">4</span>FloraGro<b>3.8 mL</b></div>
+        <div class="chip" style="--c:#ffd3e1"><span class="n">5</span>FloraBloom<b>5.7 mL</b></div>
+        <div class="ph">💧 then pH to 5.8–6.2</div>
+        <span class="more">show the whole 13-week chart ▾</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

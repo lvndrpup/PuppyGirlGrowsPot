@@ -11,6 +11,7 @@ What changed on the live site, newest first. Format: [Keep a Changelog](https://
 ### Changed
 - The calculator is now the homepage; the old schedule address redirects there.
 - The site now says it is for rockwool (it used to say coco coir). Doses and pH target are unchanged.
+- New look: pastel "grow quest" path and bubbly mix. The full 13-week chart is one tap away.
 - Weeks are labelled G1–G4 and B1–B9 instead of W1–W4 and W1–W9.
 - No requests to other sites: Chart.js is served from the site, and Google Fonts and two unused PDF libraries are gone.
 
