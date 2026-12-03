@@ -59,3 +59,10 @@ test('storage that throws (private mode) still loads and saves without crashing'
   assert.equal(s.volume, 1);
   assert.doesNotThrow(() => saveSettings(s, broken));
 });
+
+test('a non-number starting PPM in storage falls back to 12', () => {
+  for (const v of [true, '300', null, [], {}]) {
+    const s = loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': JSON.stringify({ startPpm: v }) }));
+    assert.equal(s.startPpm, 12, JSON.stringify(v));
+  }
+});

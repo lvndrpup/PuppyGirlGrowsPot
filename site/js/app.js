@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm } from './calc.js';
+import { toLitres, toGallons, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm } from './calc.js';
 import { loadSettings, saveSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -78,8 +78,7 @@ function buildSetup() {
     volGal.value = round(volumeIn('gal'), 3);
   };
   const onVolume = (unit, input) => {
-    settings.volume = cleanVolume(input.value);
-    settings.unit = unit;
+    Object.assign(settings, volumeFromInput(input.value, unit));
     // Mirror into the other field only; leave the one being typed in alone.
     (unit === 'L' ? volGal : volL).value = unit === 'L' ? round(volumeIn('gal'), 3) : round(volumeIn('L'), 2);
     update();

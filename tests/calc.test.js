@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm } from '../site/js/calc.js';
 import { gh } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -69,4 +69,13 @@ test('tap adjust off leaves cal-mag exactly as scheduled', () => {
   const line = gh();
   const doses = weekDoses(line, 'medium', defaultsOn(line), { startPpm: 500, tapAdjust: false });
   assert.deepEqual(doses.calimagic, line.schedules.medium.calimagic);
+});
+
+test('typed volume keeps its unit; a bad one falls back to 1 L, never 1 gal', () => {
+  assert.deepEqual(volumeFromInput('5', 'gal'), { volume: 5, unit: 'gal' });
+  assert.deepEqual(volumeFromInput('2.5', 'L'), { volume: 2.5, unit: 'L' });
+  for (const bad of ['', '0', '-1', 'e', '-']) {
+    assert.deepEqual(volumeFromInput(bad, 'gal'), { volume: 1, unit: 'L' }, bad);
+    assert.deepEqual(volumeFromInput(bad, 'L'), { volume: 1, unit: 'L' }, bad);
+  }
 });

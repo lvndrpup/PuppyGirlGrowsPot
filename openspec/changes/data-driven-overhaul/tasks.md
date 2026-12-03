@@ -59,4 +59,4 @@ scripts are `.js` ES modules; only `site/` is deployed; deploy cleanup off; Char
 ## 6. Docs and PR
 
 - [x] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
-- [ ] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
+- [x] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.

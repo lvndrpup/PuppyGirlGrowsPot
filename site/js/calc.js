@@ -16,6 +16,15 @@ export function cleanVolume(value, fallback = 1) {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
+/**
+ * Volume as typed in the L or gal field. Anything that isn't a positive number means the default 1 L, whichever
+ * field it was typed in, so a cleared gallon field never shows doses for a whole gallon.
+ */
+export function volumeFromInput(value, unit) {
+  const volume = cleanVolume(value, NaN);
+  return Number.isNaN(volume) ? { volume: 1, unit: 'L' } : { volume, unit: unit === 'gal' ? 'gal' : 'L' };
+}
+
 /** mL to add for `volume` of water in `unit` ('L' or 'gal'), from a dose in mL/gal. */
 export function scaledDose(mlPerGal, volume, unit) {
   return unit === 'gal' ? mlPerGal * volume : (mlPerGal / GAL_TO_L) * volume;

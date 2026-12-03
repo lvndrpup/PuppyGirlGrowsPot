@@ -18,7 +18,6 @@ export function loadSettings(line, storage) {
   for (const [id, p] of Object.entries(line.products)) {
     on[id] = typeof savedOn[id] === 'boolean' ? savedOn[id] : p.on;
   }
-  const startPpm = Number(saved.startPpm);
   const week = Number(saved.week);
 
   return {
@@ -27,7 +26,7 @@ export function loadSettings(line, storage) {
     week: Number.isInteger(week) && week >= 0 && week < line.weeks.length ? week : 0,
     volume: cleanVolume(saved.volume),
     unit: saved.unit === 'gal' ? 'gal' : 'L',
-    startPpm: Number.isFinite(startPpm) && startPpm >= 0 && saved.startPpm !== null && saved.startPpm !== '' ? startPpm : 12,
+    startPpm: typeof saved.startPpm === 'number' && Number.isFinite(saved.startPpm) && saved.startPpm >= 0 ? saved.startPpm : 12,
     tapAdjust: saved.tapAdjust === true,
     // Keep other lines' choices so switching lines later doesn't lose them.
     on: { ...(isObject(saved.on) ? saved.on : {}), [line.id]: on },
