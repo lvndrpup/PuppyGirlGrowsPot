@@ -3,7 +3,10 @@
   "name": "General Hydroponics Flora series",
   "status": "tested",
   "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
-  "notes": [],
+  "ppmScale": 500,
+  "notes": [
+    "PPM is on the 500 scale (EC × 500), the scale General Hydroponics' own Flora feed charts print."
+  ],
   "weekPlan": {
     "auto": "Autoflowers: repeat grow week 4 until buds appear, then start bloom week 1.",
     "photo": "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1."

@@ -105,13 +105,24 @@ export function npk(line, doses, week) {
   }, 0));
 }
 
+// Meter scales. Every PPM in the line data is on the 500 scale (EC × 500); 700 is × 1.4 and EC is mS/cm.
+export const PPM_SCALES = ['500', '700', 'ec'];
+export const toScale = (ppm, scale) => (scale === 'ec' ? ppm / 500 : scale === '700' ? ppm * 1.4 : ppm);
+export const fromScale = (v, scale) => (scale === 'ec' ? v * 500 : scale === '700' ? v / 1.4 : v);
+export const ppmUnit = (scale) => (scale === 'ec' ? 'EC' : 'ppm');
+/** A 500-scale PPM as the meter shows it: EC to two decimals, ppm to whole numbers, no unit. */
+export const ppmNumber = (ppm, scale) => (scale === 'ec' ? toScale(ppm, scale).toFixed(2) : String(Math.round(toScale(ppm, scale))));
+export const fmtPpm = (ppm, scale) => `${ppmNumber(ppm, scale)} ${ppmUnit(scale)}`;
+export const fmtPpmRange = ([lo, hi], scale) => `${ppmNumber(lo, scale)}–${ppmNumber(hi, scale)}`;
+
 /**
  * Tonight's mix as plain text to paste into notes. `steps` are what the checklist shows, in mixing order:
  * { name, ml } with ml already formatted, or { ph: '5.5–6.0' }. The nudge shows only when it isn't 100%.
+ * `ppm` and `target` are already in the meter's scale, such as '473 ppm' and '400–500'.
  */
-export function mixText({ week, intensity, strength, volume, line, steps, ppm, lo, hi }) {
+export function mixText({ week, intensity, strength, volume, line, steps, ppm, target }) {
   const heading = [week, strength === 100 ? intensity : `${intensity} ${strength}%`, volume, line].join(' · ');
   if (!steps.some((s) => !s.ph)) return `${heading}\nNothing to add this week: plain pH-adjusted water.`;
   return [heading, ...steps.map((s) => (s.ph ? `then pH to ${s.ph}` : `${s.name} ${s.ml} mL`)),
-    `≈ ${Math.round(ppm)} ppm (target ${lo}–${hi})`].join('\n');
+    `≈ ${ppm} (target ${target})`].join('\n');
 }

@@ -50,6 +50,10 @@ for (const file of lineFiles()) {
     assert.ok(['official', 'retailer'].includes(s.hostedBy), 'source.hostedBy');
   });
 
+  test(`${file}: targets and PPM factors are on the 500 scale, which the page converts from`, () => {
+    assert.equal(line.ppmScale, 500);
+  });
+
   test(`${file}: a starting water PPM, if the chart assumes one, is a number`, () => {
     if ('waterPpm' in line) assert.ok(Number.isFinite(line.waterPpm) && line.waterPpm >= 0);
   });

@@ -61,7 +61,9 @@
 
   <section class="card" aria-labelledby="waterTitle">
     <h2 id="waterTitle"><span><img class="ico" src="icons/icon-water-tap.png" alt="" width="24" height="24">your water</span></h2>
-    <div class="row"><label class="lbl" for="startPpm">start PPM</label><input id="startPpm" type="number" min="0" step="1" inputmode="numeric"><span id="waterPicks" class="chips"></span></div>
+    <div class="row" role="group" aria-label="Meter scale"><span class="lbl">meter</span><span id="scales" class="chips"></span></div>
+    <p class="hint">What your meter reads: 500 (NaCl, TDS), 700 (KCl) or EC (mS/cm). The box or manual says which.</p>
+    <div class="row"><label class="lbl" for="startPpm" id="startLbl">start PPM</label><input id="startPpm" type="number" min="0" step="1" inputmode="numeric"><span id="waterPicks" class="chips"></span></div>
     <p class="water-has" id="waterHas"></p>
     <label class="toggle"><span id="tapAdjustLabel">Hard tap water: cut cal-mag by what the water already has</span><input type="checkbox" id="tapAdjust"></label>
     <p class="hint" id="tapNote"></p>

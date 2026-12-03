@@ -9,10 +9,10 @@
     "url": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-coco.pdf",
     "retrieved": "2026-12-03",
     "hostedBy": "official",
-    "units": "mL per US gallon, as printed",
-    "ppmScale": "500 (EC × 500)"
+    "units": "mL per US gallon, as printed"
   },
   "media": ["coco"],
+  "ppmScale": 500,
   "waterPpm": 200,
   "notes": [
     "PPM targets are CANNA's EC total × 500, plus or minus 100 ppm. They include water at about EC 0.4 (200 ppm) before nutrients: CANNA says to bring softer water up to that with CANNA CalMag Agent (0–4 mL/gal), which isn't in this list.",

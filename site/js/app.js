@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -56,6 +56,9 @@ const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const medium = () => media[settings.medium];
 const bottle = (id) => line.products[id] ?? extras[id];
 const mixOrder = () => mixOrderWith(line, extras, settings.extras);
+// PPM as the visitor's meter reads it; every PPM in the data and settings is on the 500 scale.
+const P = (ppm) => fmtPpm(ppm, settings.ppmScale);
+const R = (range) => fmtPpmRange(range, settings.ppmScale);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
@@ -144,7 +147,7 @@ function renderWeekChart(ppm) {
     const x = cx(i), sel = i === settings.week, v = ppm[i], [lo, hi] = wk.ppm;
     const g = svg('g', {
       role: 'button', tabindex: 0, 'data-week': i, 'aria-pressed': String(sel),
-      'aria-label': `${weekName(wk)}, ${wk.name}, about ${Math.round(v)} ppm, target ${lo} to ${hi}`,
+      'aria-label': `${weekName(wk)}, ${wk.name}, about ${P(v)}, target ${R(wk.ppm)}`,
     }, root);
     svg('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': 0.35 }, g);
     svg('path', { d: roundedBar(x + colW * 0.32, y(v), colW * 0.36, BASE - y(v), 4), fill: 'currentColor' }, g);
@@ -153,7 +156,7 @@ function renderWeekChart(ppm) {
     }
     svg('text', { x: x + colW / 2, y: BASE + 13, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400, 'font-size': sel ? 11 : 9 }, g).textContent = wk.label.slice(1);
     if (sel) svg('rect', { x: x + 1, y: TOP - 6, width: colW - 2, height: H + 23, rx: 6, fill: 'none', class: 'sel' }, g);
-    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${Math.round(v)} ppm · target ${lo}–${hi}`;
+    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${P(v)} · target ${R(wk.ppm)}`;
     svg('rect', { class: 'hit', x, y: 0, width: colW, height: BASE + 34 }, g);
     g.addEventListener('click', () => pickWeek(i, false));
     g.addEventListener('keydown', (e) => {
@@ -194,12 +197,12 @@ function renderMix(doses, ppm) {
   svg('rect', { x: gx(lo), y: 10, width: Math.max(2, gx(hi) - gx(lo)), height: 12, fill: '#0f9b7a', 'fill-opacity': 0.45 }, gauge);
   svg('path', { d: `M${gx(v)},8 l-6,-8 h12 z`, fill: 'currentColor', stroke: '#fff', 'stroke-width': 2 }, gauge);
   svg('rect', { x: gx(v) - 1.5, y: 7, width: 3, height: 18, fill: 'currentColor' }, gauge);
-  gauge.setAttribute('aria-label', `About ${Math.round(v)} ppm against a target of ${lo} to ${hi}`);
-  $('ppmTxt').textContent = `≈ ${Math.round(v)} ppm ${v < lo ? '↓ under' : v > hi ? '↑ over' : '✓ on target'}`;
-  $('ppmTarget').textContent = `target ${lo}–${hi}`;
+  gauge.setAttribute('aria-label', `About ${P(v)} against a target of ${R([lo, hi])}`);
+  $('ppmTxt').textContent = `≈ ${P(v)} ${v < lo ? '↓ under' : v > hi ? '↑ over' : '✓ on target'}`;
+  $('ppmTarget').textContent = `target ${R([lo, hi])}`;
   // Some charts' targets include a set starting water: say so when the visitor's water is softer.
   $('ppmHint').textContent = line.waterPpm > settings.startPpm
-    ? `${line.name}'s targets assume your water is about ${line.waterPpm} ppm before nutrients, and yours is ${round(settings.startPpm, 0)}, so the estimate reads about ${round(line.waterPpm - settings.startPpm, 0)} ppm low. See the grow notes.`
+    ? `${line.name}'s targets assume your water is about ${P(line.waterPpm)} before nutrients, and yours is ${P(settings.startPpm)}, so the estimate reads about ${P(line.waterPpm - settings.startPpm)} low. See the grow notes.`
     : '';
 
   const ppmOf = (id) => doses[id][w] * (bottle(id).ppmPerMlGal ?? 0);
@@ -221,7 +224,7 @@ function renderMix(doses, ppm) {
   if (!items.length) steps.length = 0;
   copyText = mixText({
     week: weekName(line.weeks[w]), intensity: settings.intensity, strength: settings.strength, volume: volumeText(), line: line.name,
-    steps: steps.map((s) => (s.ph ? { ph: phRange(medium().phTarget) } : { name: s.p.name, ml: fmtMl(s.ml) })), ppm: v, lo, hi,
+    steps: steps.map((s) => (s.ph ? { ph: phRange(medium().phTarget) } : { name: s.p.name, ml: fmtMl(s.ml) })), ppm: P(v), target: R([lo, hi]),
   });
   if (!$('copyFallback').hidden) $('copyText').value = copyText;
   $('list').replaceChildren(...steps.map((s) => {
@@ -311,16 +314,25 @@ function renderNpk(doses) {
 
 // ---------- water ----------
 
+// The starting water as typed on the visitor's meter; on the 500 scale it is shown exactly as stored.
+const waterValue = () => (settings.ppmScale === '500' ? settings.startPpm : ppmNumber(settings.startPpm, settings.ppmScale));
+
 function renderWater() {
   const ppmIn = $('startPpm');
-  if (document.activeElement !== ppmIn) ppmIn.value = settings.startPpm;
-  chips('waterPicks', WATER.map(([v, label]) => [label, v]), (v) => v === settings.startPpm, (v) => { settings.startPpm = v; });
+  if (document.activeElement !== ppmIn) ppmIn.value = waterValue();
+  ppmIn.step = settings.ppmScale === 'ec' ? '0.01' : '1';
+  ppmIn.inputMode = settings.ppmScale === 'ec' ? 'decimal' : 'numeric';
+  $('startLbl').textContent = settings.ppmScale === 'ec' ? 'start EC' : 'start PPM';
+  chips('scales', [['500', '500'], ['700', '700'], ['EC', 'ec']], (v) => v === settings.ppmScale, (v) => { settings.ppmScale = v; });
+  chips('waterPicks', WATER.map(([v, label]) => [label, v]), 
+    // Compared as the meter shows them, so typing the chip's number on a 700 or EC meter lights the chip.
+    (v) => ppmNumber(v, settings.ppmScale) === ppmNumber(settings.startPpm, settings.ppmScale), (v) => { settings.startPpm = v; });
   const ppm = settings.startPpm;
-  $('waterHas').textContent = `Water at ${round(ppm, 0)} ppm has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
+  $('waterHas').textContent = `Water at ${P(ppm)} has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
   $('tapAdjust').checked = settings.tapAdjust;
   const cuts = calmagIds().map((id) => `${line.products[id].name} cut by ${round(tapReduction(settings.startPpm, line.products[id].calmag), 2)} mL per gallon.`);
   $('tapNote').textContent = settings.tapAdjust ? cuts.join(' ')
-    : 'Rough guides: RO ≈ 12, soft tap ≈ 100, hard tap ≈ 300. Use your meter\'s reading if you have one.';
+    : `Rough guides: RO ≈ ${P(12)}, soft tap ≈ ${P(100)}, hard tap ≈ ${P(300)}. Use your meter's reading if you have one.`;
 }
 
 // ---------- ingredients ----------
@@ -350,13 +362,14 @@ function ppmClass(v, [lo, hi]) {
 }
 
 function renderFullChart(doses, ppm) {
+  const unit = settings.ppmScale === 'ec' ? 'EC' : 'PPM';
   const head = el('tr', {}, el('th', { scope: 'col', className: 'rowhead', textContent: 'Nutrient' }),
     ...line.weeks.map((w, i) => el('th', { scope: 'col', className: `${w.stage}${i === settings.week ? ' now' : ''}` },
       w.label, el('small', { textContent: w.name }))));
-  const target = el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: 'PPM target' }),
-    ...line.weeks.map((w) => el('td', { textContent: `${w.ppm[0]}–${w.ppm[1]}` })));
-  const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: 'PPM estimate' }),
-    ...ppm.map((v, i) => el('td', { className: ppmClass(v, line.weeks[i].ppm), textContent: Math.round(v) })));
+  const target = el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} target` }),
+    ...line.weeks.map((w) => el('td', { textContent: R(w.ppm) })));
+  const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} estimate` }),
+    ...ppm.map((v, i) => el('td', { className: ppmClass(v, line.weeks[i].ppm), textContent: ppmNumber(v, settings.ppmScale) })));
   const rows = mixOrder().filter((id) => doses[id]).map((id) => {
     const p = bottle(id);
     return el('tr', { style: `--c:${p.color}` }, el('th', { scope: 'row', className: 'rowhead' }, el('i', { className: 'dot' }), p.name),
@@ -398,10 +411,10 @@ function buildControls() {
   const ppmIn = $('startPpm');
   ppmIn.addEventListener('input', () => {
     const n = parseFloat(ppmIn.value);
-    settings.startPpm = Number.isFinite(n) && n >= 0 ? n : 12;
+    settings.startPpm = Number.isFinite(n) && n >= 0 ? fromScale(n, settings.ppmScale) : 12;
     update();
   });
-  ppmIn.addEventListener('change', () => { ppmIn.value = settings.startPpm; });
+  ppmIn.addEventListener('change', () => { ppmIn.value = waterValue(); });
 
   $('lineSel').addEventListener('change', () => {
     loadLine($('lineSel').value).catch(fail);
@@ -478,6 +491,7 @@ async function loadLine(id) {
   if (!next?.weeks?.length || !next.products || !next.schedules || !Array.isArray(next.mixOrder) || !next.media?.length || !next.weekPlan?.auto || !next.weekPlan?.photo) {
     throw new Error(`data/lines/${id}.json is missing weeks, products, schedules, mixOrder, media or weekPlan`);
   }
+  if (next.ppmScale !== 500) throw new Error(`data/lines/${id}.json must give its PPM on the 500 scale ("ppmScale": 500)`);
   const unknown = next.media.find((m) => !media?.[m]?.phTarget);
   if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);
   line = next;
