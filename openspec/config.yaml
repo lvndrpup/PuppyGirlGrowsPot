@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Project: PuppyGirl Grows Pot, a hydro nutrient feeding calculator (rockwool), live at
+  puppygirlgrowspot.neocities.org. Repo: github.com/lvndrpup/PuppyGirlGrowsPot (public).
+  Stack: plain static files in site/, no build step, no npm packages in the site. Vanilla ES modules with a
+  .js extension (Neocities' MIME type for .mjs isn't guaranteed). Chart.js is vendored and pinned in
+  site/js/vendor/. No third-party requests from the page: no CDNs, web fonts from elsewhere, or analytics.
+  Hosting: Neocities free plan (no custom domain, no server code, only allowed file types). site/ is deployed
+  by .github/workflows/site.yml on every push to main; deploy cleanup is off.
+  Data: one JSON file per nutrient line in site/data/lines/, listed in site/data/lines.json. Doses are mL per
+  US gallon, one per week of that line. The page builds everything (table, switches, mixing order, charts) from
+  that data. Visitor settings live only in the browser's localStorage.
+  Maths stays in site/js/calc.js, with no DOM, and is tested with node --test (Node's built-in runner, no packages).
+  Scope today: General Hydroponics plus its add-ons. Planned: any brand with preset setups (issue #1) and
+  non-GH extras such as water conditioner or algae control (issue #2). Designs must not make those harder.
+  Doses are grow advice that visitors act on: never change a dose without Lavender asking for it, and say so in
+  the PR. tests/fixtures/ pins the GH doses.
+  Dev machine is Windows; commands are the same on every OS.
+
+  Verification rules, Definition of Done and ask-before-touching files: see AGENTS.md (single source).
+  Every change reaches main through a pull request.
+
+rules:
+  tasks:
+    - The second-to-last task of every change is "Update docs per the Definition of Done in AGENTS.md"
+    - The last task is "Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)"
+    - If the change alters the stack or hosting, include "Update AGENTS.md and the context in openspec/config.yaml"
+    - Any change to what the page shows includes a check in a browser at phone width (375 px) and desktop width
+
+operations:
+  archive:
+    guidance:
+      - Make sure CHANGELOG.md Unreleased and README.md reflect the change
+      - Check AGENTS.md and openspec/config.yaml for contradictions or stale references
