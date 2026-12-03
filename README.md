@@ -1,7 +1,7 @@
 # PuppyGirl Grows Pot
 
-A hydro feeding calculator for the General Hydroponics Flora series, made for autoflowers (the schedule is tuned
-for coco coir). Live at <https://puppygirlgrowspot.neocities.org>.
+A hydro feeding calculator for the General Hydroponics Flora series, made for autoflowers grown in rockwool.
+Live at <https://puppygirlgrowspot.neocities.org>.
 
 Pick your week and get that week's mix, in mixing order, measured for your water. Switch off the nutrients you
 don't use, set your starting water PPM, and see the estimated PPM against the week's target. Everything is

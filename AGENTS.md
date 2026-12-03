@@ -1,6 +1,6 @@
 # PuppyGirl Grows Pot
 
-A coco-coir nutrient feeding calculator, live at <https://puppygirlgrowspot.neocities.org>. Plain static files,
+A hydro (rockwool) nutrient feeding calculator, live at <https://puppygirlgrowspot.neocities.org>. Plain static files,
 no build step, hosted on Neocities' free plan and deployed from GitHub. Stack details and hosting limits are in
 the `context:` block of `openspec/config.yaml`.
 

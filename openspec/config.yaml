@@ -1,7 +1,7 @@
 schema: spec-driven
 
 context: |
-  Project: PuppyGirl Grows Pot, a coco-coir nutrient feeding calculator, live at
+  Project: PuppyGirl Grows Pot, a hydro nutrient feeding calculator (rockwool), live at
   puppygirlgrowspot.neocities.org. Repo: github.com/lvndrpup/PuppyGirlGrowsPot (public).
   Stack: plain static files in site/, no build step, no npm packages in the site. Vanilla ES modules with a
   .js extension (Neocities' MIME type for .mjs isn't guaranteed). Chart.js is vendored and pinned in

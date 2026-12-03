@@ -1,7 +1,7 @@
 {
   "id": "general-hydroponics",
   "name": "General Hydroponics Flora series",
-  "medium": "coco coir",
+  "medium": "rockwool",
   "phTarget": [5.8, 6.2],
   "notes": [
     "Target pH 5.8–6.2. Adjust with pH Up / Down.",

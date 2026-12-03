@@ -63,7 +63,7 @@ function update() {
 // ---------- setup controls (built once) ----------
 
 function buildSetup() {
-  $('lineName').textContent = `${line.name} · schedule tuned for ${line.medium}`;
+  $('lineName').textContent = `${line.name} · for ${line.medium}`;
 
   document.querySelectorAll('input[name=intensity]').forEach((input) => {
     input.checked = input.value === settings.intensity;
