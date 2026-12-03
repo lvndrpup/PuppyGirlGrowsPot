@@ -48,7 +48,7 @@
   .npk { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; font-size: 13px; margin-top: 6px; }
   .npk .bar { height: 10px; border-radius: 0 4px 4px 0; }
   .npk-big { font-size: 22px; font-weight: 900; letter-spacing: .5px; }
-  .legend { display: flex; gap: 12px; font-size: 12px; margin-bottom: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; margin-bottom: 4px; }
   .legend i, .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .sw { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid #0001; font-size: 14px; }
   .sw input { width: 20px; height: 20px; margin-left: auto; accent-color: #6d4fd8; }
@@ -130,7 +130,7 @@
     <section class="panel"><div class="panel-title"><span>🗓 pick a week</span><small>tap any week</small></div>
       <div class="wk"><b id="wkName"></b><span id="wkSub"></span></div>
       <svg id="weekChart" viewBox="0 0 330 144" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
-      <div class="legend" style="margin-top:6px"><span><i style="background:currentColor;border-radius:2px"></i>your mix</span><span><i style="background:#a391f759;border-radius:2px"></i>target</span><span style="color:#c2307a">▲▼</span><span style="margin-left:-8px">off target</span></div>
+      <div class="legend" style="margin-top:6px"><span><i style="background:currentColor;border-radius:2px"></i>your mix (estimate)</span><span><i style="background:#a391f759;border-radius:2px"></i>target</span><span style="color:#c2307a">▲▼</span><span style="margin-left:-8px">estimate off target</span></div>
     </section>
 
     <section class="panel"><div class="panel-title"><span>🪣 feed</span></div>
