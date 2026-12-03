@@ -297,7 +297,13 @@ function renderMix(doses, ppm) {
 
   const needed = Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'asNeeded');
   $('whenNeeded').replaceChildren(...needed.map(([, x]) => el('li', {},
-    el('b', { textContent: `${x.name}: ${fmtMl(amount(x.dose))} mL` }), ` when needed. ${x.note} `, link(x.source, 'source'))));
+    el('b', { textContent: x.dose === null ? `${x.name}: your bottle's dose` : `${x.name}: ${fmtMl(amount(x.dose))} mL` }),
+    ` when needed. ${x.note} `, link(x.source, 'source'))));
+  // Extras that don't go together in one fill, such as a cleaner and live microbes: a gentle note, not a block.
+  const inFill = Object.keys(extras).filter((id) => settings.extras[id] && extras[id].doseBasis === 'perFill' && doses[id]?.[w] > 0);
+  $('clashes').replaceChildren(...inFill.flatMap((id) => (extras[id].clashes ?? [])
+    .filter((c) => inFill.some((o) => extras[o].kind === c.kind))
+    .map((c) => el('li', {}, c.note))));
 }
 
 // ---------- N-P-K ----------

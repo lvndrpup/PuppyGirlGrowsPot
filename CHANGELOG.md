@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- More extras, all off to start: Athena Cleanse (2 mL per gallon every fill, from Athena's chart) and a
+  chloramine-rated water conditioner (when needed, at your bottle's dose).
+- A gentle note under tonight's mix when two extras don't go together, like Cleanse with Hydroguard's live microbes.
 
 ## [1.5.0] - 2026-12-03
 ### Added

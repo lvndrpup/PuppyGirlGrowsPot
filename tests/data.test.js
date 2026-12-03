@@ -135,6 +135,7 @@ for (const file of lineFiles()) {
 }
 
 const extras = readJson('site/data/extras.json');
+const KINDS = ['conditioner', 'cleaner', 'microbes', 'enzyme', 'additive', 'flush'];
 
 for (const [id, x] of Object.entries(extras)) {
   test(`extras.json ${id}: a dose, how it's dosed, stages, mixing slot and a source`, () => {
@@ -144,7 +145,11 @@ for (const [id, x] of Object.entries(extras)) {
     assert.equal(typeof x.on, 'boolean', id);
     // One dose for every week of its stages, or a dose per week label.
     if ('byWeek' in x) assert.ok(Object.values(x.byWeek).every((d) => Number.isFinite(d) && d >= 0), `${id}: byWeek`);
+    // No dose (null) only for an as-needed extra whose dose depends on the bottle; never guessed as 0.
+    else if (x.dose === null) assert.equal(x.doseBasis, 'asNeeded', `${id}: a null dose must be as-needed`);
     else assert.ok(Number.isFinite(x.dose) && x.dose > 0, `${id}: dose`);
+    assert.ok(KINDS.includes(x.kind), `${id}: kind`);
+    for (const c of x.clashes ?? []) assert.ok(KINDS.includes(c.kind) && c.note, `${id}: clashes`);
     assert.equal('densityGPerMl' in x, 'analysis' in x, `${id}: densityGPerMl and analysis go together`);
     assert.ok(['perFill', 'asNeeded'].includes(x.doseBasis), `${id}: doseBasis`);
     assert.ok(x.stages.length > 0 && x.stages.every((s) => ['grow', 'bloom'].includes(s)), `${id}: stages`);
