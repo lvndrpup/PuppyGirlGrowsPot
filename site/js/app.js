@@ -248,6 +248,7 @@ function renderMix(doses, ppm) {
   $('count').textContent = !onSet().size && !items.length ? 'All your ingredients are off. Switch some on in "my ingredients".'
     : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
       : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
+  $('party').hidden = !(items.length && n === items.length);
 
   const needed = Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'asNeeded');
   $('whenNeeded').replaceChildren(...needed.map(([, x]) => el('li', {},

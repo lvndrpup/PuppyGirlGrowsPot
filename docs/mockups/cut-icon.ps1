@@ -1,6 +1,7 @@
 # Cut the white page away from an AI-made sticker PNG, trim it, and save a square PNG of a given size.
-# Usage: cut.ps1 <in.png> <out.png> <size>
-param([string]$In, [string]$Out, [int]$Size)
+# Usage: cut-icon.ps1 <in.png> <out.png> <size> [-Wide]
+# -Wide keeps the trimmed shape (for tape strips and dividers); <size> is then the width.
+param([string]$In, [string]$Out, [int]$Size, [switch]$Wide)
 Add-Type -AssemblyName System.Drawing
 
 $src = [System.Drawing.Bitmap]::FromFile($In)
@@ -54,15 +55,17 @@ for ($p = 0; $p -lt $W * $W; $p++) {
 }
 $side = [math]::Max($maxX - $minX, $maxY - $minY) + 1
 $pad = [math]::Ceiling($side * 0.04)
-$box = $side + 2 * $pad
+$box = $side + 2 * $pad; $boxH = $box
+if ($Wide) { $pad = [math]::Ceiling($side * 0.01); $box = $maxX - $minX + 1 + 2 * $pad; $boxH = $maxY - $minY + 1 + 2 * $pad }
 $cx = ($minX + $maxX) / 2; $cy = ($minY + $maxY) / 2
+$H = if ($Wide) { [int][math]::Max(1, [math]::Round($Size * $boxH / $box)) } else { $Size }
 
-$dst = New-Object System.Drawing.Bitmap $Size, $Size, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$dst = New-Object System.Drawing.Bitmap $Size, $H, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $g = [System.Drawing.Graphics]::FromImage($dst)
 $g.InterpolationMode = 'HighQualityBicubic'; $g.PixelOffsetMode = 'HighQuality'; $g.SmoothingMode = 'HighQuality'
 $g.Clear([System.Drawing.Color]::Transparent)
-$srcRect = New-Object System.Drawing.RectangleF ([float]($cx - $box / 2)), ([float]($cy - $box / 2)), ([float]$box), ([float]$box)
-$dstRect = New-Object System.Drawing.RectangleF 0, 0, $Size, $Size
+$srcRect = New-Object System.Drawing.RectangleF ([float]($cx - $box / 2)), ([float]($cy - $boxH / 2)), ([float]$box), ([float]$boxH)
+$dstRect = New-Object System.Drawing.RectangleF 0, 0, $Size, $H
 $g.DrawImage($bmp, $dstRect, $srcRect, 'Pixel')
 $g.Dispose(); $bmp.Dispose()
 $dst.Save($Out, [System.Drawing.Imaging.ImageFormat]::Png)
