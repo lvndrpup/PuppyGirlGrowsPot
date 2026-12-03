@@ -133,7 +133,7 @@ input[type=number] {
 .empty { padding: 1rem; text-align: center; color: var(--muted); background: #fff; border: 2px dashed var(--line); border-radius: var(--radius); }
 .ppm { margin: .9rem 0 0; font-weight: 600; }
 .ppm span { display: inline-block; padding: .3rem .8rem; border-radius: 999px; color: #fff; margin-right: .3rem; border: 2px solid var(--ink); }
-.ppm.ok span { background: #2b8a74; } .ppm.low span { background: var(--on); } .ppm.high span { background: var(--pink-deep); }
+.ppm.ok span { background: #247a66; } .ppm.low span { background: var(--on); } .ppm.high span { background: var(--pink-deep); }
 
 /* ---------- full chart ---------- */
 .full summary {
@@ -184,5 +184,4 @@ footer { text-align: center; padding: 1rem 1rem 2rem; color: var(--muted); font-
   body { background: #fff; }
   footer, .setup, .charts, .full summary { display: none; }
   .card { box-shadow: none; border-color: #ccc; }
-  details.full > * { display: block; }
 }
