@@ -1,0 +1,56 @@
+// Feeding maths. No DOM: tests import this file directly.
+// Doses in line files are mL per US gallon, one per week of the line.
+
+export const GAL_TO_L = 3.78541;
+
+// Rough share of calcium and magnesium in tap water's PPM (500 scale), carried over from the original site.
+const TAP_CA_SHARE = 0.52;
+const TAP_MG_SHARE = 0.17;
+
+export const toLitres = (gal) => gal * GAL_TO_L;
+export const toGallons = (l) => l / GAL_TO_L;
+
+/** A positive, finite volume, or the fallback for anything else (empty, 0, negative, text). */
+export function cleanVolume(value, fallback = 1) {
+  const n = typeof value === 'number' ? value : parseFloat(value);
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
+
+/** mL to add for `volume` of water in `unit` ('L' or 'gal'), from a dose in mL/gal. */
+export function scaledDose(mlPerGal, volume, unit) {
+  return unit === 'gal' ? mlPerGal * volume : (mlPerGal / GAL_TO_L) * volume;
+}
+
+/** How many mL/gal of a cal-mag product the starting water already covers. */
+export function tapReduction(startPpm, calmag) {
+  const ca = (startPpm * TAP_CA_SHARE) / calmag.caPpmPerMlGal;
+  const mg = (startPpm * TAP_MG_SHARE) / calmag.mgPpmPerMlGal;
+  return Math.max(0, Math.min(ca, mg));
+}
+
+/**
+ * Doses in mL/gal per week for the products that are on, keyed by product id.
+ * With tapAdjust, cal-mag products are lowered by the tap reduction, never below 0.
+ */
+export function weekDoses(line, intensity, on, { startPpm, tapAdjust }) {
+  const schedule = line.schedules[intensity];
+  if (!schedule) throw new Error(`No "${intensity}" schedule in ${line.id}`);
+  const doses = {};
+  for (const id of Object.keys(line.products)) {
+    if (!on.has(id)) continue;
+    const scheduled = schedule[id];
+    if (!Array.isArray(scheduled) || scheduled.length !== line.weeks.length) {
+      throw new Error(`${line.id}: "${id}" needs ${line.weeks.length} doses in the "${intensity}" schedule`);
+    }
+    const calmag = line.products[id].calmag;
+    const cut = tapAdjust && calmag ? tapReduction(startPpm, calmag) : 0;
+    doses[id] = cut ? scheduled.map((d) => Math.max(0, d - cut)) : [...scheduled];
+  }
+  return doses;
+}
+
+/** Estimated PPM (500 scale) per week: starting water plus each dosed product's contribution. */
+export function estimatedPpm(line, doses, startPpm) {
+  return line.weeks.map((_, w) =>
+    Object.entries(doses).reduce((sum, [id, d]) => sum + d[w] * line.products[id].ppmPerMlGal, startPpm));
+}

@@ -1,0 +1,69 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readJson, lineFiles, gh } from './helpers.js';
+
+const lines = readJson('site/data/lines.json');
+
+test('every entry in lines.json has a file, and every file is listed', () => {
+  const files = lineFiles().map((f) => f.replace(/\.json$/, '')).sort();
+  assert.deepEqual(lines.map((l) => l.id).sort(), files);
+});
+
+for (const file of lineFiles()) {
+  const line = readJson(`site/data/lines/${file}`);
+  const ids = Object.keys(line.products);
+
+  test(`${file}: id matches the file name`, () => assert.equal(`${line.id}.json`, file));
+
+  test(`${file}: weeks have a label, stage, name and a PPM range`, () => {
+    assert.ok(line.weeks.length > 0);
+    for (const w of line.weeks) {
+      assert.ok(w.label && w.name && ['grow', 'bloom'].includes(w.stage), JSON.stringify(w));
+      assert.ok(Array.isArray(w.ppm) && w.ppm.length === 2 && w.ppm[0] <= w.ppm[1], JSON.stringify(w));
+    }
+  });
+
+  test(`${file}: every product has a name, colour, PPM factor and default`, () => {
+    for (const [id, p] of Object.entries(line.products)) {
+      assert.ok(p.name, id);
+      assert.match(p.color, /^#[0-9a-f]{6}$/i, id);
+      assert.ok(Number.isFinite(p.ppmPerMlGal) && p.ppmPerMlGal >= 0, id);
+      assert.equal(typeof p.on, 'boolean', id);
+      if (p.calmag) assert.ok(p.calmag.caPpmPerMlGal > 0 && p.calmag.mgPpmPerMlGal > 0, id);
+    }
+  });
+
+  test(`${file}: mixOrder lists every product once, plus ph`, () => {
+    assert.deepEqual([...line.mixOrder].sort(), [...ids, 'ph'].sort());
+  });
+
+  test(`${file}: every schedule has a dose for every product and week`, () => {
+    for (const [intensity, schedule] of Object.entries(line.schedules)) {
+      assert.deepEqual(Object.keys(schedule).sort(), [...ids].sort(), intensity);
+      for (const [id, doses] of Object.entries(schedule)) {
+        assert.equal(doses.length, line.weeks.length, `${intensity} ${id}`);
+        for (const d of doses) assert.ok(Number.isFinite(d) && d >= 0, `${intensity} ${id} ${d}`);
+      }
+    }
+  });
+}
+
+test('GH doses equal the live site as of 2025-11-21', () => {
+  const live = readJson('tests/fixtures/live-2025-11-21-feeding_schedules.json');
+  const liveName = {
+    'armor-si': 'Armor Si', calimagic: 'CALiMAGic', floramicro: 'FloraMicro', floragro: 'FloraGro',
+    florabloom: 'FloraBloom', ripen: 'Ripen', 'liquid-koolbloom': 'Liquid KoolBloom',
+    'floralicious-plus': 'Floralicious Plus', purpinator: 'Purpinator', 'rapid-start': 'RapidStart',
+  };
+  const line = gh();
+  assert.deepEqual(Object.keys(line.schedules).sort(), Object.keys(live).sort());
+  for (const [intensity, schedule] of Object.entries(line.schedules)) {
+    assert.deepEqual(Object.keys(schedule).sort(), Object.keys(liveName).sort());
+    for (const [id, doses] of Object.entries(schedule)) assert.deepEqual(doses, live[intensity][liveName[id]], `${intensity} ${id}`);
+  }
+});
+
+test('GH starts with Floralicious Plus and Purpinator off, everything else on', () => {
+  const off = Object.entries(gh().products).filter(([, p]) => !p.on).map(([id]) => id).sort();
+  assert.deepEqual(off, ['floralicious-plus', 'purpinator']);
+});

@@ -1,0 +1,72 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm } from '../site/js/calc.js';
+import { gh } from './helpers.js';
+
+const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
+const defaultsOn = (line) => new Set(Object.entries(line.products).filter(([, p]) => p.on).map(([id]) => id));
+
+test('litres and gallons round trip', () => {
+  assert.equal(GAL_TO_L, 3.78541);
+  close(toLitres(1), 3.78541);
+  close(toGallons(toLitres(5)), 5);
+});
+
+test('bad volume falls back to 1, never NaN or negative', () => {
+  for (const v of ['', 0, -2, 'x', NaN, Infinity, null, undefined]) assert.equal(cleanVolume(v), 1);
+  assert.equal(cleanVolume('2.5'), 2.5);
+});
+
+test('scaled dose: 1 gal is the schedule dose, 1 L is dose / 3.78541', () => {
+  close(scaledDose(3.8, 1, 'gal'), 3.8);
+  close(scaledDose(3.8, 1, 'L'), 3.8 / 3.78541);
+  close(scaledDose(3.8, 5, 'gal'), 19);
+});
+
+test('tap reduction for the default 12 ppm water is 0.065 mL/gal', () => {
+  const r = tapReduction(12, { caPpmPerMlGal: 96, mgPpmPerMlGal: 29 });
+  assert.equal(r.toFixed(3), '0.065');
+  assert.equal(tapReduction(0, { caPpmPerMlGal: 96, mgPpmPerMlGal: 29 }), 0);
+});
+
+test('light week 1 with the defaults estimates 430.8 ppm', () => {
+  const line = gh();
+  const doses = weekDoses(line, 'light', defaultsOn(line), { startPpm: 12, tapAdjust: false });
+  close(estimatedPpm(line, doses, 12)[0], 12 + 1.7 * 115 + 1.7 * 63 + 1.7 * 46 + 1 * 38, 1e-6);
+});
+
+test('off products are left out of doses and PPM', () => {
+  const line = gh();
+  const on = defaultsOn(line);
+  const doses = weekDoses(line, 'light', on, { startPpm: 12, tapAdjust: false });
+  assert.ok(!('purpinator' in doses));
+  assert.ok(!('floralicious-plus' in doses));
+  const withArmor = estimatedPpm(line, doses, 12);
+  on.delete('armor-si');
+  const without = estimatedPpm(line, weekDoses(line, 'light', on, { startPpm: 12, tapAdjust: false }), 12);
+  close(withArmor[1] - without[1], 2.5 * 18, 1e-9);
+});
+
+test('every product off: PPM is the starting water PPM every week', () => {
+  const line = gh();
+  const doses = weekDoses(line, 'light', new Set(), { startPpm: 12, tapAdjust: false });
+  assert.deepEqual(doses, {});
+  assert.deepEqual(estimatedPpm(line, doses, 12), Array(13).fill(12));
+});
+
+test('tap adjust lowers cal-mag and clamps at 0 for very hard water', () => {
+  const line = gh();
+  const on = defaultsOn(line);
+  const soft = weekDoses(line, 'light', on, { startPpm: 12, tapAdjust: true });
+  close(soft.calimagic[1], 1.8 - tapReduction(12, line.products.calimagic.calmag));
+  assert.equal(soft.calimagic[0], 0);
+  const hard = weekDoses(line, 'light', on, { startPpm: 2000, tapAdjust: true });
+  assert.deepEqual(hard.calimagic, Array(13).fill(0));
+  assert.deepEqual(hard.floramicro, line.schedules.light.floramicro);
+});
+
+test('tap adjust off leaves cal-mag exactly as scheduled', () => {
+  const line = gh();
+  const doses = weekDoses(line, 'medium', defaultsOn(line), { startPpm: 500, tapAdjust: false });
+  assert.deepEqual(doses.calimagic, line.schedules.medium.calimagic);
+});

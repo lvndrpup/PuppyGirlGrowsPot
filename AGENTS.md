@@ -26,7 +26,7 @@ changes were built, because a later change can rewrite an earlier one's requirem
 ## Commands
 - Tests: `node --test` (Node 20 or later, no install step)
 - One test file: `node --test tests/calc.test.js`
-- Preview: `npx -y http-server site -p 8080 -c-1`, then open <http://localhost:8080>. The service worker needs
+- Preview: `npx -y http-server site -p 8137 -c-1`, then open <http://localhost:8137>. The service worker needs
   `localhost` or HTTPS, not `file://`.
 - OpenSpec: `npx @fission-ai/openspec@2.3.0 <command>`, e.g. `validate --strict`, `list`, `archive <name>`
 

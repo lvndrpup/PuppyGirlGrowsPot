@@ -1,0 +1,42 @@
+// Visitor settings, kept only in this browser.
+import { cleanVolume } from './calc.js';
+
+export const KEY = 'pggp:settings:v1';
+const INTENSITIES = ['light', 'medium', 'aggressive'];
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/** Settings for `line`, from storage where valid, defaults everywhere else. Never throws. */
+export function loadSettings(line, storage) {
+  let saved = {};
+  try {
+    const parsed = JSON.parse(storage.getItem(KEY));
+    if (isObject(parsed)) saved = parsed;
+  } catch { /* unreadable or blocked storage: defaults */ }
+
+  const savedOn = isObject(saved.on) && isObject(saved.on[line.id]) ? saved.on[line.id] : {};
+  const on = {};
+  for (const [id, p] of Object.entries(line.products)) {
+    on[id] = typeof savedOn[id] === 'boolean' ? savedOn[id] : p.on;
+  }
+  const startPpm = Number(saved.startPpm);
+  const week = Number(saved.week);
+
+  return {
+    lineId: line.id,
+    intensity: INTENSITIES.includes(saved.intensity) && line.schedules[saved.intensity] ? saved.intensity : 'light',
+    week: Number.isInteger(week) && week >= 0 && week < line.weeks.length ? week : 0,
+    volume: cleanVolume(saved.volume),
+    unit: saved.unit === 'gal' ? 'gal' : 'L',
+    startPpm: Number.isFinite(startPpm) && startPpm >= 0 && saved.startPpm !== null && saved.startPpm !== '' ? startPpm : 12,
+    tapAdjust: saved.tapAdjust === true,
+    // Keep other lines' choices so switching lines later doesn't lose them.
+    on: { ...(isObject(saved.on) ? saved.on : {}), [line.id]: on },
+  };
+}
+
+/** Saves settings; a full or blocked storage is ignored rather than breaking the page. */
+export function saveSettings(settings, storage) {
+  try {
+    storage.setItem(KEY, JSON.stringify(settings));
+  } catch { /* private mode or full: the page still works, it just won't remember */ }
+}
