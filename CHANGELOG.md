@@ -11,8 +11,8 @@ counts as major, minor and patch for this site.
   in the footer, and a party popper when everything in tonight's mix is ticked off. Phones get a little less tape.
 
 ### Changed
-- On a phone's home screen the app is now called "Puppy Grows" (it was "Grows Pot"). An installed icon
-  updates on its own within about a day.
+- On a phone's home screen the app is now called "Puppy Grows" (it was "Grows Pot"). An installed icon on Android
+  usually updates on its own within a day; on an iPhone, remove it and add it again.
 - On a wide screen the page is now a dashboard: the week chart and your settings on the left, tonight's mix and its
   N-P-K on the right, staying in view while you scroll. Text grows a little on big monitors. Phones look the same.
 
