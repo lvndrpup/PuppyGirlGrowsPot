@@ -139,7 +139,8 @@ Revised on 2026-12-03 after the phone prototypes in `docs/mockups/feed-prototype
 the **Lavender teal** palette: page `#eee8ff` with `#9d86f055` dots, ink `#35296e`, teal shadows `#3fb3a6`,
 selected `#7a5ce6`, title bars `#b8ebe4` → `#e2d8ff`. Bottle colours stay as they are in the line data. Mouse
 users get a paw-print pointer (`pointer: fine` only). The prototype's new behaviour (week chart picker, strength
-nudge, tick-off, quick volumes, PPM gauge, N-P-K) is not part of this change; it gets its own.
+nudge, tick-off, quick volumes, PPM gauge, N-P-K) is not part of this change; it gets its own. The footer has no
+88×31 buttons for now (Lavender, 2026-12-03); they can come back with the generated assets.
 
 ### Neocities, as far as the free plan goes
 - **Auto-deploy:** a GitHub Actions workflow runs the tests on every pull request. On a push to `main` it runs
