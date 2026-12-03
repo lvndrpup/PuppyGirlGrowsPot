@@ -8,4 +8,4 @@
 
 - [x] 2.1 `node --test` passes; doses and `tests/fixtures/` unchanged
 - [x] 2.2 Page checked at 375 px and desktop; CHANGELOG entry; issue #14 closed by the PR
-- [ ] 2.3 Adversarial review
+- [x] 2.3 Adversarial review

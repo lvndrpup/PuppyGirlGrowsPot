@@ -253,7 +253,7 @@ test('Flora targets follow the schedule: estimate without water, ±10%, to 10 pp
   assert.deepEqual(t[0], [420, 510]); // G1 medium estimates 464
   assert.deepEqual(t[9], [740, 900]); // B6 medium estimates 819
   assert.deepEqual(t[12], [0, 200]); // flush: nothing in the schedule
-  assert.ok(weekTargets(line, 'aggressive')[9][0] > t[9][0]);
+  weekTargets(line, 'aggressive').forEach(([lo], i) => { if (i < 12) assert.ok(lo > t[i][0], `week ${i + 1}`); });
 });
 
 test('a by-the-book feed lands on target every week with RO water', () => {
