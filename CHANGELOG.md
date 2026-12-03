@@ -8,6 +8,9 @@ counts as major, minor and patch for this site.
 ### Added
 - Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
 
+- Pick your nutrients: General Hydroponics Flora series, or CANNA COCO from CANNA's official US chart (V26.06).
+  Manufacturer charts are labelled "not tested here" and link their source. Your choice and each line's switches
+  are remembered.
 - "How you grow": pick rockwool, coco coir, clay pebbles or DWC / NFT, and autoflower or photoperiod. The pH
   target, grow notes and week plan follow, with each source and how sure it is. Doses stay the same for every medium.
 

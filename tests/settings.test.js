@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { KEY, loadSettings, saveSettings } from '../site/js/settings.js';
+import { KEY, loadSettings, saveSettings, savedLineId } from '../site/js/settings.js';
 import { gh, memoryStorage } from './helpers.js';
 
 test('first visit gets the defaults', () => {
@@ -104,4 +104,13 @@ test('medium and grow style: defaults, saved choices, and junk', () => {
   const junk = memoryStorage({ [KEY]: JSON.stringify({ medium: 'soil', style: 'sideways' }) });
   assert.equal(loadSettings(gh(), junk).medium, 'rockwool');
   assert.equal(loadSettings(gh(), junk).style, 'auto');
+});
+
+test('the last nutrient line used comes back, and junk gives none', () => {
+  const store = memoryStorage();
+  assert.equal(savedLineId(store), null);
+  saveSettings({ ...loadSettings(gh(), store), lineId: 'canna-coco' }, store);
+  assert.equal(savedLineId(store), 'canna-coco');
+  assert.equal(savedLineId(memoryStorage({ [KEY]: 'not json' })), null);
+  assert.equal(savedLineId(memoryStorage({ [KEY]: '{"lineId":7}' })), null);
 });

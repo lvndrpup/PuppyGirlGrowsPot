@@ -1,6 +1,6 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
 import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from './calc.js';
-import { loadSettings, saveSettings } from './settings.js';
+import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -243,6 +243,15 @@ function renderMix(doses, ppm) {
 // ---------- N-P-K ----------
 
 function renderNpk(doses) {
+  // N-P-K needs every bottle's label analysis; a missing one is never guessed as 0.
+  if (!Object.keys(doses).every((id) => line.products[id].analysis)) {
+    const why = `N-P-K needs each bottle's label analysis, and ${line.name} doesn't have it yet.`;
+    $('npkRatio').textContent = '–';
+    $('npk').replaceChildren(el('p', { className: 'hint', textContent: why }));
+    $('npkLegend').replaceChildren();
+    $('npkChart').replaceChildren();
+    return;
+  }
   const now = npk(line, doses, settings.week);
   const nonZero = now.filter((x) => x > 0);
   const base = now[0] > 0 ? now[0] : Math.min(...nonZero);
@@ -365,9 +374,9 @@ function buildControls() {
   });
   ppmIn.addEventListener('change', () => { ppmIn.value = settings.startPpm; });
 
-  const names = calmagIds().map((id) => line.products[id].name);
-  $('tapAdjustLabel').textContent = `Hard tap water: cut ${names.join(' / ') || 'cal-mag'} by what the water already has`;
-  $('tapAdjust').disabled = names.length === 0;
+  $('lineSel').addEventListener('change', () => {
+    loadLine($('lineSel').value).catch(fail);
+  });
   $('tapAdjust').addEventListener('change', () => { settings.tapAdjust = $('tapAdjust').checked; update(); });
 
   $('reset').addEventListener('click', () => { done.clear(); update(); });
@@ -383,6 +392,10 @@ function renderGrow() {
   chips('styles', STYLES, (v) => v === settings.style, (v) => { settings.style = v; });
   const m = medium();
   $('lineName').textContent = `${line.name} · for ${m.name}`;
+  const s = line.source;
+  $('lineSource').replaceChildren(line.status === 'manufacturer'
+    ? el('span', {}, "Manufacturer's chart, not tested here: ", link({ href: s.url, label: `${s.title}, ${s.version}` }))
+    : el('span', { textContent: 'The schedule Lavender feeds with.' }));
   $('adjust').replaceChildren(
     el('li', {}, `pH ${phRange(m.phTarget)} for ${m.name} (${m.confidence} confidence): `, ...m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)])),
     el('li', { textContent: line.weekPlan[settings.style] }),
@@ -406,22 +419,40 @@ function renderNotes() {
 
 // ---------- start ----------
 
+/** Loads a nutrient line and shows it with the visitor's settings for that line. */
+async function loadLine(id) {
+  const next = await loadJson(`data/lines/${encodeURIComponent(id)}.json`);
+  if (!next?.weeks?.length || !next.products || !next.schedules || !Array.isArray(next.mixOrder) || !next.media?.length || !next.weekPlan?.auto || !next.weekPlan?.photo) {
+    throw new Error(`data/lines/${id}.json is missing weeks, products, schedules, mixOrder, media or weekPlan`);
+  }
+  const unknown = next.media.find((m) => !media?.[m]?.phTarget);
+  if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);
+  line = next;
+  settings = loadSettings(line, store);
+  done.clear();
+  $('lineSel').value = line.id;
+  const names = calmagIds().map((p) => line.products[p].name);
+  $('tapAdjustLabel').textContent = `Hard tap water: cut ${names.join(' / ') || 'cal-mag'} by what the water already has`;
+  $('tapAdjust').disabled = names.length === 0;
+  update();
+}
+
+function fail(err) {
+  console.error(err);
+  showError(`The feeding data couldn't load, so there's no chart to show. Check your connection and reload. (${err.message})`);
+}
+
 async function start() {
   try {
-    const lines = await loadJson('data/lines.json');
+    let lines;
+    [lines, media] = await Promise.all([loadJson('data/lines.json'), loadJson('data/media.json')]);
     if (!Array.isArray(lines) || !lines[0]?.id) throw new Error('data/lines.json lists no nutrient lines');
-    [line, media] = await Promise.all([loadJson(`data/lines/${encodeURIComponent(lines[0].id)}.json`), loadJson('data/media.json')]);
-    if (!line?.weeks?.length || !line.products || !line.schedules || !Array.isArray(line.mixOrder) || !line.media?.length || !line.weekPlan?.auto || !line.weekPlan?.photo) {
-      throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules, mixOrder, media or weekPlan`);
-    }
-    const unknown = line.media.find((id) => !media?.[id]?.phTarget);
-    if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);
-    settings = loadSettings(line, store);
+    $('lineSel').replaceChildren(...lines.map((l) => el('option', { value: l.id, textContent: l.name })));
+    const saved = savedLineId(store);
     buildControls();
-    update();
+    await loadLine(lines.some((l) => l.id === saved) ? saved : lines[0].id);
   } catch (err) {
-    console.error(err);
-    showError(`The feeding data couldn't load, so there's no chart to show. Check your connection and reload. (${err.message})`);
+    fail(err);
   }
 }
 
