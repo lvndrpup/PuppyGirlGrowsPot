@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -215,4 +215,34 @@ test('top-up: no water at all, or a missing number, gives nothing to show', () =
   for (const k of ['leftGal', 'nowPpm', 'addGal']) {
     for (const bad of [NaN, -1, Infinity]) assert.equal(topUp({ ...tank, [k]: bad }), null, `${k} ${bad}`);
   }
+});
+
+const steps = { left: 2, add: 3, unit: 'gal', nowPpm: 300, waterPpm: 12, target: [400, 500], order: ['a', 'ph', 'x', 'b'],
+  perGal: { a: 2, b: 1 }, factors: { a: 100, b: 50 }, extraPerGal: { x: 2 } };
+
+test('top-up steps: bottles in mixing order with pH, every-fill extras dosed for the added water only', () => {
+  const t = topUpSteps(steps);
+  const k = (450 - 127.2) / 250;
+  assert.deepEqual(t.steps.map((s) => s.id ?? 'ph'), ['a', 'ph', 'x', 'b']);
+  close(t.steps[0].ml, 2 * k * 5);
+  close(t.steps[2].ml, 2 * 3); // 2 mL/gal × 3 gal added, not × 5
+  assert.equal(t.enough, false);
+});
+
+test('top-up steps: litres in give the same reservoir as the same water in gallons', () => {
+  const inL = topUpSteps({ ...steps, unit: 'L', left: toLitres(2), add: toLitres(3) });
+  const inGal = topUpSteps(steps);
+  inL.steps.forEach((s, i) => { if (!s.ph) close(s.ml, inGal.steps[i].ml); });
+  close(inL.lands, inGal.lands);
+});
+
+test('top-up steps: strong enough is told apart from a week whose mix adds no PPM', () => {
+  const strong = topUpSteps({ ...steps, left: 4, nowPpm: 900, add: 1 });
+  assert.equal(strong.enough, true);
+  assert.deepEqual(strong.steps.map((s) => s.id ?? 'ph'), ['ph', 'x']); // the extra still goes in the new water
+  const weak = topUpSteps({ ...steps, nowPpm: 100, factors: {}, extraPerGal: {} });
+  assert.equal(weak.enough, false);
+  assert.deepEqual(weak.steps, []);
+  assert.ok(weak.lands < 400);
+  assert.equal(topUpSteps({ ...steps, add: NaN }), null);
 });

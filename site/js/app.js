@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUp, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -342,6 +342,7 @@ function renderWater() {
 // ---------- top-up ----------
 
 let topupScale; // the scale the top-up reading was typed in
+let topupUnit; // the unit the top-up volumes were typed in
 
 function renderTopUp() {
   const w = settings.week, scale = settings.ppmScale;
@@ -353,30 +354,32 @@ function renderTopUp() {
   // A reading already typed follows the meter scale when it changes, instead of being read in the new scale.
   if (topupScale && topupScale !== scale && Number.isFinite(num('tuPpm'))) $('tuPpm').value = ppmNumber(fromScale(num('tuPpm'), topupScale), scale);
   topupScale = scale;
-  const gal = (v) => (settings.unit === 'gal' ? v : toGallons(v));
-  const addGal = gal(num('tuAdd'));
+  // Typed volumes follow a gal/L switch too.
+  if (topupUnit && topupUnit !== settings.unit) {
+    for (const id of ['tuLeft', 'tuAdd']) {
+      if (Number.isFinite(num(id))) $(id).value = round(settings.unit === 'L' ? toLitres(num(id)) : toGallons(num(id)), 2);
+    }
+  }
+  topupUnit = settings.unit;
   const { line: lineDoses, extra } = topupDoses;
-  const t = topUp({
-    leftGal: gal(num('tuLeft')), nowPpm: fromScale(num('tuPpm'), scale), addGal, waterPpm: settings.startPpm,
-    target: line.weeks[w].ppm,
+  const t = topUpSteps({
+    left: num('tuLeft'), add: num('tuAdd'), unit: settings.unit, nowPpm: fromScale(num('tuPpm'), scale),
+    waterPpm: settings.startPpm, target: line.weeks[w].ppm, order: mixOrder(),
     perGal: Object.fromEntries(Object.entries(lineDoses).map(([id, d]) => [id, d[w]])),
     factors: Object.fromEntries(Object.keys(lineDoses).map((id) => [id, line.products[id].ppmPerMlGal])),
+    extraPerGal: Object.fromEntries(Object.entries(extra).map(([id, d]) => [id, d[w]])),
   });
   if (!t) {
     $('tuOut').replaceChildren(el('p', { className: 'hint', textContent: 'Fill in all three to get the top-up.' }));
     return;
   }
-  const out = [];
-  for (const id of mixOrder()) {
-    if (id === 'ph') { out.push(el('p', { className: 'ph', textContent: `then pH the whole reservoir to ${phRange(medium().phTarget)}` })); continue; }
-    // Line bottles come from the top-up; every-fill extras are dosed for the new water, as for any fresh water.
-    const ml = t.ml[id] ?? (extra[id]?.[w] > 0 ? extra[id][w] * addGal : 0);
-    if (ml > 0) out.push(el('p', {}, `${bottle(id).name} `, el('b', { textContent: `${fmtMl(ml)} mL` })));
-  }
-  const plain = !Object.keys(t.ml).length;
+  const lineBottles = t.steps.some((s) => s.id in lineDoses);
+  const note = t.enough ? 'No nutrient bottles needed: with the new water it already lands at or above the middle of the target.'
+    : lineBottles ? null : "Nothing in this week's mix raises the PPM, so the reservoir stays where the new water leaves it.";
   $('tuOut').replaceChildren(
-    ...(plain ? [el('p', { textContent: 'No nutrients needed: with the new water it already lands at or above the middle of the target.' })] : []),
-    ...(out.some((p) => p.className !== 'ph') ? out : []),
+    ...(note ? [el('p', { textContent: note })] : []),
+    ...t.steps.map((s) => (s.ph ? el('p', { className: 'ph', textContent: `then pH the whole reservoir to ${phRange(medium().phTarget)}` })
+      : el('p', {}, `${bottle(s.id).name} `, el('b', { textContent: `${fmtMl(s.ml)} mL` })))),
     el('p', { className: 'lands', textContent: `lands at ≈ ${P(t.lands)} · target ${R(line.weeks[w].ppm)}` }),
   );
 }
