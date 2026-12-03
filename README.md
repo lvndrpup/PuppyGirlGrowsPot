@@ -5,7 +5,7 @@ manufacturer charts for other brands (CANNA COCO so far).
 Live at <https://puppygirlgrowspot.neocities.org>.
 
 Tap any week on the chart of the whole grow and get tonight's mix, in mixing order, measured for your bucket, as a
-checklist you tick off as you pour. Nudge the feed hotter or cooler, switch off the bottles you don't use, set your
+checklist you tick off as you pour, or copy as text for your grow notes. Nudge the feed hotter or cooler, switch off the bottles you don't use, set your
 starting water PPM, and see the estimated PPM and N-P-K against the week's target. Everything is remembered in
 your browser, and the site works offline once you've visited.
 

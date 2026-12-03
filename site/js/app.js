@@ -420,6 +420,9 @@ function buildControls() {
       copiedTimer = setTimeout(() => { $('copy').textContent = 'copy mix'; $('copyStatus').textContent = ''; }, 2000);
     } catch {
       // No clipboard (blocked, or not a secure page): show the text to copy by hand.
+      clearTimeout(copiedTimer);
+      $('copy').textContent = 'copy mix';
+      $('copyStatus').textContent = '';
       $('copyText').value = copyText;
       $('copyFallback').hidden = false;
       $('copyText').focus();
