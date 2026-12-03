@@ -126,3 +126,23 @@ export function mixText({ week, intensity, strength, volume, line, steps, ppm, t
   return [heading, ...steps.map((s) => (s.ph ? `then pH to ${s.ph}` : `${s.name} ${s.ml} mL`)),
     `≈ ${ppm} (target ${target})`].join('\n');
 }
+
+/**
+ * Doses to top up a part-empty reservoir. Volumes in gallons, PPM on the 500 scale; `perGal` is this week's
+ * mL per gallon for each line bottle, `factors` their PPM per mL/gal (null counts as 0). Every bottle is scaled by
+ * one factor, keeping this week's ratio, so the whole reservoir lands mid-target with the new water counted at
+ * `waterPpm`. Returns { ml: { id: mL }, lands } (ml empty when plain water is enough), or null for bad numbers.
+ */
+export function topUp({ leftGal, nowPpm, addGal, waterPpm, target: [lo, hi], perGal, factors }) {
+  const ok = (n) => Number.isFinite(n) && n >= 0;
+  if (![leftGal, nowPpm, addGal].every(ok) || leftGal + addGal <= 0) return null;
+  const total = leftGal + addGal;
+  const plain = (nowPpm * leftGal + waterPpm * addGal) / total;
+  const mixPpm = Object.entries(perGal).reduce((s, [id, ml]) => s + ml * (factors[id] ?? 0), 0);
+  const need = (lo + hi) / 2 - plain;
+  if (need <= 0 || mixPpm <= 0) return { ml: {}, lands: plain };
+  const k = need / mixPpm; // share of a full-strength dose, per gallon of the whole reservoir
+  const ml = {};
+  for (const [id, perGalMl] of Object.entries(perGal)) if (perGalMl > 0) ml[id] = perGalMl * k * total;
+  return { ml, lands: plain + k * mixPpm };
+}

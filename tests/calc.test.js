@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -185,4 +185,34 @@ test('meter scales: starting water typed on a 700 or EC meter goes back to the 5
   close(fromScale(0.4, 'ec'), 200);
   assert.equal(fromScale(300, '500'), 300);
   for (const s of ['500', '700', 'ec']) close(fromScale(toScale(321, s), s), 321);
+});
+
+const tank = { leftGal: 2, nowPpm: 300, addGal: 3, waterPpm: 12, target: [400, 500], perGal: { a: 2, b: 1 }, factors: { a: 100, b: 50 } };
+
+test('top-up: this week\'s ratio, scaled by one factor so the whole reservoir lands mid-target', () => {
+  // Plain water would land at (2 × 300 + 3 × 12) / 5 = 127.2; the mix adds 250 ppm per full-strength gallon.
+  const t = topUp(tank);
+  const k = (450 - 127.2) / 250;
+  close(t.ml.a, 2 * k * 5);
+  close(t.ml.b, 1 * k * 5);
+  close(t.ml.a / t.ml.b, 2);
+  close(t.lands, 450);
+});
+
+test('top-up: a reservoir already at or above the middle gets plain water, and says where it lands', () => {
+  const t = topUp({ ...tank, leftGal: 4, nowPpm: 900, addGal: 1 });
+  assert.deepEqual(t.ml, {});
+  close(t.lands, (4 * 900 + 12) / 5);
+});
+
+test('top-up: a week with nothing to add (or no PPM in the mix) gets plain water', () => {
+  assert.deepEqual(topUp({ ...tank, perGal: {} }).ml, {});
+  assert.deepEqual(topUp({ ...tank, factors: { a: 0, b: null } }).ml, {});
+});
+
+test('top-up: no water at all, or a missing number, gives nothing to show', () => {
+  assert.equal(topUp({ ...tank, leftGal: 0, addGal: 0 }), null);
+  for (const k of ['leftGal', 'nowPpm', 'addGal']) {
+    for (const bad of [NaN, -1, Infinity]) assert.equal(topUp({ ...tank, [k]: bad }), null, `${k} ${bad}`);
+  }
 });

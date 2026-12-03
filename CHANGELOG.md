@@ -11,6 +11,8 @@ counts as major, minor and patch for this site.
   the text shows in a box to copy yourself.
 - Pick your meter's scale on the water card: 500, 700 or EC. Targets, estimates, the gauge, the charts, the
   copied mix and your starting water all show in it. Doses don't change; 500 is still the default.
+- "top up a reservoir": say how much is left, its PPM now and how much water you're adding, and get this week's
+  mix scaled so the whole reservoir lands in the middle of the target, with a reminder to change it all every so often.
 
 ## [1.2.0] - 2026-12-03
 ### Added
