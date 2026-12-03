@@ -37,6 +37,12 @@ for (const file of lineFiles()) {
     }
   });
 
+  test(`${file}: has one to three schedules, named light, medium or aggressive`, () => {
+    const names = Object.keys(line.schedules);
+    assert.ok(names.length > 0);
+    for (const n of names) assert.ok(['light', 'medium', 'aggressive'].includes(n), n);
+  });
+
   test(`${file}: mixOrder lists every product once, plus ph`, () => {
     assert.deepEqual([...line.mixOrder].sort(), [...ids, 'ph'].sort());
   });

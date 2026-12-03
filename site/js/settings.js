@@ -23,7 +23,9 @@ export function loadSettings(line, storage) {
 
   return {
     lineId: line.id,
-    intensity: INTENSITIES.includes(saved.intensity) && line.schedules[saved.intensity] ? saved.intensity : 'light',
+    // Not every line publishes all three schedules: fall back to the first one it has.
+    intensity: INTENSITIES.includes(saved.intensity) && line.schedules[saved.intensity]
+      ? saved.intensity : INTENSITIES.find((i) => line.schedules[i]),
     week: Number.isInteger(week) && week >= 0 && week < line.weeks.length ? week : 0,
     volume: cleanVolume(saved.volume),
     unit: saved.unit === 'gal' ? 'gal' : 'L',
