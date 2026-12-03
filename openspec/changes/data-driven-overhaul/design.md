@@ -134,6 +134,13 @@ preview, because it reads best on a phone. All of it is in `site/css/site.css`, 
 stylesheet change. Weeks sit on a path from seed to flush, the current week glows, the mix is numbered bubbles,
 and the full chart is behind a "show the whole chart" button.
 
+Revised on 2026-12-03 after the phone prototypes in `docs/mockups/feed-prototype.html`: the look becomes
+**"Blend"** (Grow Quest's soft colours inside old-web windows: thick outlines, offset shadows, a dotted page) in
+the **Lavender teal** palette: page `#eee8ff` with `#9d86f055` dots, ink `#35296e`, teal shadows `#3fb3a6`,
+selected `#7a5ce6`, title bars `#b8ebe4` → `#e2d8ff`. Bottle colours stay as they are in the line data. Mouse
+users get a paw-print pointer (`pointer: fine` only). The prototype's new behaviour (week chart picker, strength
+nudge, tick-off, quick volumes, PPM gauge, N-P-K) is not part of this change; it gets its own.
+
 ### Neocities, as far as the free plan goes
 - **Auto-deploy:** a GitHub Actions workflow runs the tests on every pull request. On a push to `main` it runs
   them again and then deploys `site/` with `bcomnes/deploy-to-neocities`, pinned to a release. Cleanup stays
