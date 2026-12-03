@@ -20,7 +20,7 @@
   "targetsFromSchedule": 10,
   "notes": [
     "GH prints a total PPM for each week: 200–400 for the seedling, 500–800 through grow and bloom, 400–600 to ripen. This site's PPM factors estimate about 1.4–1.5 times that for the same doses, so the target here is the chart's own doses ± 10%, like the tested schedule. If your 500-scale meter reads near GH's numbers, you mixed it right.",
-    "GH: add FloraMicro to fresh water first. GH adds CALiMAGic (5 mL/gal, first two weeks) only for coco or RO water, so it starts off here.",
+    "GH: add FloraMicro to fresh water first, then CALiMAGic if you use it. GH adds CALiMAGic (5 mL/gal, first two weeks) only for coco or RO water, so it starts off here.",
     "Flush week: GH uses FloraKleen at 10 mL/gal. Switch on the FloraKleen extra to see the dose.",
     "This chart has no Armor Si, Ripen or Purpinator. GH's \"Expert\" version on the same PDF adds Diamond Nectar, FloraBlend, Flora Nectar and dry KoolBloom, which aren't on this site."
   ],
@@ -213,8 +213,8 @@
     }
   },
   "mixOrder": [
-    "calimagic",
     "floramicro",
+    "calimagic",
     "floragro",
     "florabloom",
     "liquid-koolbloom",

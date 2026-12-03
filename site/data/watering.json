@@ -3,17 +3,17 @@
     "name": "drain to waste",
     "summary": "Drain to waste: mix fresh for every watering and let the extra run off.",
     "notes": [
-      { "text": "Let 5–25% run off each time you water.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
-      { "text": "Give plain pH-adjusted water once a week.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
-      { "text": "Keep the nutrient solution below 75 °F (24 °C) and aerated.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+      { "text": "GH: let 5–25% run off each time you water.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
+      { "text": "GH: give plain pH-adjusted water once a week.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
+      { "text": "GH: keep the nutrient solution below 75 °F (24 °C) and aerated.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
     ]
   },
   "recirculating": {
     "name": "recirculating",
     "summary": "Recirculating: the same solution goes round again, so it drifts. Top it up between changes.",
     "notes": [
-      { "text": "Change the whole reservoir every 7–10 days, and top up with plain water in between.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
-      { "text": "Keep the nutrient solution below 75 °F (24 °C) and aerated.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+      { "text": "GH: change the whole reservoir every 7–10 days, and top up with plain water in between (from the recirculating tips on page 2 of the PDF).", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" },
+      { "text": "GH: keep the nutrient solution below 75 °F (24 °C) and aerated.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
     ]
   }
 }

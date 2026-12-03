@@ -272,3 +272,13 @@ test('lines without targetsFromSchedule keep their written targets', () => {
   delete line.targetsFromSchedule;
   assert.deepEqual(weekTargets(line, 'light'), line.weeks.map((w) => w.ppm));
 });
+
+test("GH's drain-to-waste chart: B6 by the book is on target, and the flush keeps GH's 0–200", () => {
+  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
+  const t = weekTargets(line, 'medium');
+  const on = new Set(Object.keys(line.products).filter((id) => line.products[id].on));
+  const est = estimatedPpm(line, weekDoses(line, 'medium', on, { startPpm: 12, tapAdjust: false }), 12);
+  assert.equal(line.weeks[8].label, 'B6');
+  assert.ok(est[8] >= t[8][0] && est[8] <= t[8][1], `${est[8]} vs ${t[8]}`);
+  assert.deepEqual(t[11], [0, 200]);
+});

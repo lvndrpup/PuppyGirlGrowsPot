@@ -12,4 +12,4 @@
 
 - [x] 3.1 `node --test` passes; the tested schedule and its fixture unchanged
 - [ ] 3.2 Page checked at 375 px and desktop; CHANGELOG and README
-- [ ] 3.3 Adversarial review
+- [x] 3.3 Adversarial review
