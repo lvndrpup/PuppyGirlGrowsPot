@@ -121,6 +121,8 @@ test('CANNA COCO as charted, with water at the 200 ppm CANNA assumes, lands insi
     const [lo, hi] = line.weeks[w].ppm;
     assert.ok(v >= lo && v <= hi, `${line.weeks[w].label}: ${v} not in ${lo}–${hi}`);
   });
+});
+
 test('extraDoses: per-fill extras that are on, by stage; as-needed and off extras never', () => {
   const line = { weeks: [{ stage: 'grow' }, { stage: 'bloom' }, { stage: 'bloom' }] };
   const extras = {
