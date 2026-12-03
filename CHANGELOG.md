@@ -14,6 +14,10 @@ counts as major, minor and patch for this site.
   mixes to, plus or minus 10%, and it moves with light, medium or aggressive. Before, the targets came from a
   separate table that disagreed with the doses, so a feed by the book often showed "off target" (late bloom read
   far under). Doses are unchanged. CANNA COCO keeps CANNA's own targets.
+- The hard tap water switch is easier to see: a bigger box in its own outlined row that fills in when it's on,
+  with a bold "✓ On" note saying how much cal-mag it takes off. In tonight's mix, a cut cal-mag shows a
+  "hard water cut" badge and its usual dose struck through next to the new one. Doses are unchanged.
+- The stars under the title are wider, so they no longer look crammed.
 
 ## [1.3.0] - 2026-12-03
 ### Added
