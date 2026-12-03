@@ -17,6 +17,7 @@ const svg = (tag, attrs, parent) => {
 };
 const round = (n, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toString();
 const fmtMl = (ml) => (ml >= 100 ? round(ml, 0) : ml >= 10 ? round(ml, 1) : round(ml, 2));
+const phRange = ([lo, hi]) => `${lo.toFixed(1)}–${hi.toFixed(1)}`;
 const weekName = (w) => `${w.stage === 'grow' ? 'Grow' : 'Bloom'} week ${w.label.slice(1)}`;
 // N, P and K series colours, checked for colour-blind separation.
 const NPK = [['N', '#0f9b7a'], ['P', '#6d4fd8'], ['K', '#d9721c']];
@@ -207,7 +208,7 @@ function renderMix(doses, ppm) {
   }
   const items = steps.filter((s) => !s.ph);
   $('list').replaceChildren(...steps.map((s) => {
-    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${medium().phTarget[0]}–${medium().phTarget[1]}` });
+    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${phRange(medium().phTarget)}` });
     const ticked = done.has(s.id);
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
@@ -381,7 +382,7 @@ function renderNotes() {
   const m = medium();
   const sources = m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)]);
   $('notes').replaceChildren(
-    el('li', {}, `Target pH ${m.phTarget[0]}–${m.phTarget[1]} for ${m.name.toLowerCase()}. Adjust with pH Up / Down. `,
+    el('li', {}, `Target pH ${phRange(m.phTarget)} for ${m.name.toLowerCase()}. Adjust with pH Up / Down. `,
       el('small', {}, '(', ...sources, ')')),
     ...m.notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
     ...line.notes.map((n) => el('li', { textContent: n })),
