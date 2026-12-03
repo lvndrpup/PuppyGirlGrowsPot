@@ -6,6 +6,8 @@ What changed on the live site, newest first. Format: [Keep a Changelog](https://
 ### Added
 - Pick your week and get that week's mix in mixing order, measured for your water, with the PPM target and estimate.
 - Switch any nutrient on or off. Floralicious Plus and Purpinator start off. Your choices are remembered.
+- Works offline after one visit, and can be added to a phone's home screen.
+- Link previews, icons, a 404 page, `robots.txt` and a sitemap.
 - "Adjust CALiMAGic for my water" now lowers CALiMAGic every week by what your starting water already covers.
 
 ### Changed

@@ -21,5 +21,15 @@ remembered in your browser, and the site works offline once you've visited.
 - Preview: `npx -y http-server site -p 8137 -c-1`, then open <http://localhost:8137>.
 - Work goes through OpenSpec (`openspec/`) and pull requests. Rules for people and agents: [AGENTS.md](AGENTS.md).
 
+## Deploying
+Every push to `main` runs the tests, then publishes `site/` to Neocities. Files that exist only on Neocities are
+never deleted. Deploying needs a Neocities API key, set up once:
+
+1. On Neocities, sign in and open **Settings → Manage Site Settings → API**, then generate an API key.
+2. On GitHub, open this repo's **Settings → Secrets and variables → Actions → New repository secret**.
+3. Name it `NEOCITIES_API_TOKEN` and paste the key.
+
+Until the secret exists, the deploy step is skipped with a notice, and the tests still run.
+
 ## License
 None yet: all rights reserved.

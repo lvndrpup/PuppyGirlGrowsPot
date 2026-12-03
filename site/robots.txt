@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://puppygirlgrowspot.neocities.org/sitemap.xml

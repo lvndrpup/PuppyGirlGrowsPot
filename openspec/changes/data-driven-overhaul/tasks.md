@@ -53,10 +53,10 @@ scripts are `.js` ES modules; only `site/` is deployed; deploy cleanup off; Char
 
 ## 5. Neocities extras and deploy
 
-- [ ] 5.1 (offline not checkable in the in-app browser, which blocks service workers; check on the live site) Old link redirect page, `not_found.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js` (stale-while-revalidate), icons and `og.png`, meta tags. Check offline reload in the browser and the redirect.
-- [ ] 5.2 `.github/workflows/site.yml`: `node --test` on PRs and pushes; on push to `main`, deploy `site/` with `bcomnes/deploy-to-neocities@v3.0.7`, `cleanup: false`, skipped with a notice when `NEOCITIES_API_TOKEN` is missing. Commit `feat: offline, previews and auto-deploy`.
+- [x] 5.1 (offline not checkable in the in-app browser, which blocks service workers; check on the live site) Old link redirect page, `not_found.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js` (stale-while-revalidate), icons and `og.png`, meta tags. Check offline reload in the browser and the redirect.
+- [x] 5.2 `.github/workflows/site.yml`: `node --test` on PRs and pushes; on push to `main`, deploy `site/` with `bcomnes/deploy-to-neocities@v3.0.7`, `cleanup: false`, skipped with a notice when `NEOCITIES_API_TOKEN` is missing. Commit `feat: offline, previews and auto-deploy`.
 
 ## 6. Docs and PR
 
-- [ ] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
-- [ ] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
+- [x] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
+- [x] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
