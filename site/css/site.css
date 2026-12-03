@@ -135,7 +135,10 @@ svg [role=button]:focus-visible .hit { stroke: var(--pink-deep); stroke-width: 2
   @keyframes pop { from { transform: scale(0) rotate(-30deg); } }
 }
 .count { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .85rem; margin: .3rem 0 0; }
-#reset { font-size: .75rem; min-height: 2rem; }
+#reset, #copy { font-size: .75rem; min-height: 2rem; }
+.count .btns { display: flex; gap: .35rem; }
+#copyText { width: 100%; font: .8rem/1.4 ui-monospace, monospace; border-radius: 10px; padding: .5rem; resize: vertical; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- N-P-K ---------- */
 .npk-big { font-size: 1.4rem; font-weight: 900; letter-spacing: .5px; margin: 0; }
@@ -173,6 +176,6 @@ footer .moon { display: block; width: 3.5rem; height: auto; margin: 0 auto -.2re
 
 @media print {
   body { background: #fff; }
-  footer, .later, .taped::before, .stars, .party, .full summary, #reset, .progress { display: none; }
+  footer, .later, .taped::before, .stars, .party, .full summary, #reset, #copy, #copyFallback, .progress { display: none; }
   .card { box-shadow: none; border-color: #ccc; }
 }
