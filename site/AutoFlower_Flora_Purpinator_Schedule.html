@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flora Trio + Purpinator — GH-style Pastel Schedule</title>
+
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tables.css">
+<link rel="stylesheet" href="css/water_facts.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/main.js" defer></script>
+
+<style>
+
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>Lavenders General Hydroponics Coco Coir Nutrient Schedule</h1>
+</header>
+
+<div class="container">
+
+  <section class="card">
+    <h2>Overview & Instructions</h2>
+    <ol>
+      <li>Add nutrients to water in this order: <strong>Armor Si → CALiMAGic → FloraMicro → FloraGro → FloraBloom → Liquid KoolBloom → Floralicious Plus → Purpinator → Measure and adjust the PH of the solution → Rapid Start</strong>.</li>
+      <li>Target hydro pH: 5.8–6.2. Adjust with pH Up/Down as needed.</li>
+      <li>Use the scale inputs to get mL per <strong>L</strong> or per <strong>US gal</strong>, and toggle your preferred unit.</li>
+      <li>Cells with "–" mean no dose recommended for that stage.</li>
+      https://spectrumanalytic.com/doc/library/articles/ca_basics
+
+    </ol>
+    <div class="note">Photoperiod plants: repeat Grow Week 4 until desired height, then switch to Bloom Week 1. Autoflowers: repeat Grow Week 4 until buds appear, then start Bloom Week 1.</div>
+<div class="legend">
+  <div class="item"><span class="sw" style="background:#9b7ff7"></span>FloraMicro</div>        <!-- lavender magenta tint -->
+  <div class="item"><span class="sw" style="background:#63d7be"></span>FloraGro</div>          <!-- pastel green -->
+  <div class="item"><span class="sw" style="background:#ff9fc8"></span>FloraBloom</div>        <!-- soft pink -->
+  <div class="item"><span class="sw" style="background:#ff9f66"></span>CALiMAGic</div>         <!-- creamy orange -->
+  <div class="item"><span class="sw" style="background:#ffe88a"></span>Floralicious Plus</div> <!-- pale yellow -->
+  <div class="item"><span class="sw" style="background:#b9f7d8"></span>Liquid KoolBloom</div>  <!-- mint-teal tone -->
+  <div class="item"><span class="sw" style="background:#7fb4ff"></span>Armor Si</div>          <!-- light periwinkle -->
+  <div class="item"><span class="sw" style="background:#7cff9e"></span>Rapid Start</div>       <!-- pastel violet -->
+  <div class="item"><span class="sw" style="background:#ff7c7c"></span>Ripen</div>             <!-- pinkish-lavender -->
+  <div class="item"><span class="sw" style="background:#c6a7ff"></span>Purpinator (ranges)</div><!-- true lavender -->
+</div>
+  </section>
+
+<section class="two-col-layout charts-section">
+  <!-- Left column: Nutrient scaling -->
+  <div class="card">
+    <h2>Scale Your Nutrients</h2>
+    <div class="controls">
+      <label>Liters: <input id="volL" type="number" min="0.1" step="0.1" value="1" onchange="syncInputs('L')" /></label>
+      <label>Gallons (US): <input id="volGal" type="number" min="0.1" step="0.1" value="1" onchange="syncInputs('G')" /></label>
+      <button onclick="resetScale()" class="small-btn">Reset to 1 L / 0.264 gal</button>
+
+      <label style="margin-left:0.5rem; cursor:pointer; user-select:none;">
+        <input type="checkbox" id="unitToggle" onchange="renderTable()">
+         Show mL / US gal
+      </label>
+      <label style="margin-left:0.5rem;">Starting Water PPM: 
+        <input id="startPPM" type="number" min="0" step="1" value="12"
+         style="width:80px; margin-left:0.5rem;"
+          oninput="renderTable();" />
+      </label>
+      <label>
+      Feed Intensity:
+      <select id="feedIntensitySelect">
+        <option value="light" selected>Light</option>
+        <option value="medium">Medium</option>
+        <option value="aggressive">Aggressive</option>
+      </select>
+    </label>
+    </div>
+    <div class="note">Starting water PPM is assumed to be around <strong>12 ppm</strong> for distilled or RO water. 
+    Adjust only if using tap or well water. This small contribution is automatically factored into the PPM estimates.</div>
+  </div>
+
+  <!-- Right column: Water nutrient facts -->
+  <div class="card water-facts" id="waterFactsCard">
+    <h3>Water Nutrient Facts</h3>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>Starting Water PPM (500 scale)</td><td id="wf-ppm">12</td></tr>
+      <tr><td>Approx. Calcium Contribution (ppm)</td><td id="wf-ca">3</td></tr>
+      <tr><td>Approx. Magnesium Contribution (ppm)</td><td id="wf-mg">1</td></tr>
+      <tr><td>CALiMAGic Adjustment Factor</td><td class="highlight" id="wf-adjust">– 0.1 mL / gal recommended</td></tr>
+      <tr><td>Notes</td><td id="wf-note">Minimal impact on total PPM — no further correction needed.</td></tr>
+    </table>
+    <label>
+  <input type="checkbox" id="adjustCaliToggle">
+  Show CALiMAGic adjusted for tap water
+</label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Feeding Chart</h2>
+  <div class="table-wrap">
+    <table class="gh-table" id="feedTable">
+      <caption>Grow (4 weeks) → Bloom (9 weeks) — PPM ranges included</caption>
+      <thead>
+        <tr>
+          <th class="left stage-left">Stage / Week</th>
+          <!-- Grow weeks (W1-W4) - marked as grow-week -->
+          <th class="grow-week">W1<br><span class="stage-sub">Seedling / Clone</span></th>
+          <th class="grow-week">W2<br><span class="stage-sub">Early Growth</span></th>
+          <th class="grow-week">W3<br><span class="stage-sub">Early Growth</span></th>
+          <th class="grow-week">W4<br><span class="stage-sub">Late Growth</span></th>
+          <!-- Bloom weeks (W1-W9) - marked as bloom-week -->
+          <th class="bloom-week">W1<br><span class="stage-sub">Early Bloom</span></th>
+          <th class="bloom-week">W2<br><span class="stage-sub">Early Bloom</span></th>
+          <th class="bloom-week">W3<br><span class="stage-sub">Mid Bloom</span></th>
+          <th class="bloom-week">W4<br><span class="stage-sub">Mid Bloom</span></th>
+          <th class="bloom-week">W5<br><span class="stage-sub">Mid Bloom</span></th>
+          <th class="bloom-week">W6<br><span class="stage-sub">Late Bloom</span></th>
+          <th class="bloom-week">W7<br><span class="stage-sub">Late Bloom</span></th>
+          <th class="bloom-week">W8<br><span class="stage-sub">Ripen</span></th>
+          <th class="bloom-week">W9<br><span class="stage-sub">Flush</span></th>
+        </tr>
+        <tr class="ppm-row">
+          <th class="left">PPM Range (500 scale)</th>
+          <th>400-500</th>
+          <th>700-900</th>
+          <th>1100-1400</th>
+          <th>1200-1500</th>
+          <th>1100-1500</th>
+          <th>1100-1500</th>
+          <th>1200-1500</th>
+          <th>1200-1500</th>
+          <th>1200-1500</th>
+          <th>1300-1600</th>
+          <th>1300-1600</th>
+          <th>800-1100</th>
+          <th>0-200</th>
+        </tr>
+        <!-- NEW ESTIMATED PPM ROW (inserted beneath PPM Range) -->
+        <tr class="estimated-row" id="estimatedPPMRow">
+          <th class="left">Estimated PPM (500 scale)</th>
+          <th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th><th>–</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-floramicro"><td class="left">FloraMicro</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-floragro"><td class="left">FloraGro</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-florabloom"><td class="left">FloraBloom</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-calimagic"><td class="left">CALiMAGic</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-armor-si"><td class="left">Armor Si</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-floralicious-plus"><td class="left">Floralicious Plus</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-liquid-koolbloom"><td class="left">Liquid KoolBloom</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-rapid-start"><td class="left">Rapid Start</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-ripen"><td class="left">Ripen</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+        <tr class="row-purpinator"><td class="left">Purpinator</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td><td data-mlgal>–</td></tr>
+      </tbody>
+
+    </table>
+  </div>
+  <p style="margin-top:.6rem;font-size:0.9rem;color:var(--muted)">
+    Note: Toggle above lets you view either mL per L or mL per US gal. “–” means none recommended for that stage. *Adjust as needed.
+  </p>
+</section>
+
+
+
+
+<section class="two-col-layout charts-section">
+  <!-- Left column: PPM Target Graph -->
+  <div class="card chart-card">
+    <h2>PPM Target Graph</h2>
+    <div class="canvas-holder" style="height:260px;">
+      <canvas id="ppmTargetChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Right column: Nutrient Graph -->
+  <div class="card chart-card">
+    <h2>Nutrient Graph</h2>
+    <div class="canvas-holder" style="height:260px;">
+      <canvas id="nutChart"></canvas>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>

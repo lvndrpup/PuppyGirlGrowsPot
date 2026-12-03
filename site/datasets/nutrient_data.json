@@ -1,0 +1,110 @@
+{
+  "products": {
+    "FloraMicro": {
+      "density_g_per_ml": 1.15,
+      "guaranteed_analysis": {
+        "N": 5.0,
+        "K2O": 1.0,
+        "Ca": 5.0,
+        "Fe": 0.1,
+        "Mn": 0.05,
+        "Zn": 0.015,
+        "B": 0.01,
+        "Cu": 0.005,
+        "Mo": 0.0008,
+        "Co": 0.0005
+      }
+    },
+    "FloraGro": {
+      "density_g_per_ml": 1.15,
+      "guaranteed_analysis": {
+        "N": 2.0,
+        "P2O5": 1.0,
+        "K2O": 6.0,
+        "Mg": 0.5,
+        "S": 0.5
+      }
+    },
+    "FloraBloom": {
+      "density_g_per_ml": 1.15,
+      "guaranteed_analysis": {
+        "N": 0.0,
+        "P2O5": 5.0,
+        "K2O": 4.0,
+        "Mg": 1.5,
+        "S": 1.0
+      }
+    },
+    "CALiMAGic": {
+      "density_g_per_ml": 1.10,
+      "guaranteed_analysis": {
+        "N": 1.0,
+        "Ca": 5.0,
+        "Mg": 1.5,
+        "Fe": 0.1
+      }
+    },
+    "ArmorSi": {
+      "density_g_per_ml": 1.30,
+      "guaranteed_analysis": {
+        "K2O": 4.0
+      }
+    },
+    "LiquidKoolBloom": {
+      "density_g_per_ml": 1.15,
+      "guaranteed_analysis": {
+        "P2O5": 10.0,
+        "K2O": 10.0,
+        "Mg": 0.1,
+        "S": 0.1
+      }
+    },
+    "FloraliciousPlus": {
+      "density_g_per_ml": 1.10,
+      "guaranteed_analysis": {
+        "N": 2.0,
+        "P2O5": 0.8,
+        "K2O": 0.02
+      }
+    },
+    "RapidStart": {
+      "density_g_per_ml": 1.05,
+      "guaranteed_analysis": {
+        "N": 1.0,
+        "P2O5": 0.5,
+        "K2O": 1.0,
+        "Mo": 0.001
+      }
+    },
+    "Ripen": {
+      "density_g_per_ml": 1.15,
+      "guaranteed_analysis": {
+        "N": 0.5,
+        "P2O5": 7.0,
+        "K2O": 6.0,
+        "Mg": 0.25,
+        "S": 0.30,
+        "Cl": 0.75
+      }
+    },
+    "Purpinator": {
+      "density_g_per_ml": 1.05,
+      "guaranteed_analysis": {
+        "N": 0.0,
+        "P2O5": 2.0,
+        "K2O": 4.0
+      }
+    }
+  },
+  "element_conversion_factors": {
+    "P2O5_to_P": 0.436,
+    "K2O_to_K": 0.830,
+    "MgO_to_Mg": 0.603,
+    "SO3_to_S": 0.400
+  },
+  "water_baseline": {
+    "ppm_baseline": 230,
+    "Ca_approx_ppm": 80,
+    "Mg_approx_ppm": 20
+  }
+}
