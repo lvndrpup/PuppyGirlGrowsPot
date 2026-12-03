@@ -54,6 +54,10 @@ for (const file of lineFiles()) {
     assert.equal(line.ppmScale, 500);
   });
 
+  test(`${file}: targetsFromSchedule, if given, is a percent from 1 to 50`, () => {
+    if ('targetsFromSchedule' in line) assert.ok(Number.isFinite(line.targetsFromSchedule) && line.targetsFromSchedule >= 1 && line.targetsFromSchedule <= 50);
+  });
+
   test(`${file}: a starting water PPM, if the chart assumes one, is a number`, () => {
     if ('waterPpm' in line) assert.ok(Number.isFinite(line.waterPpm) && line.waterPpm >= 0);
   });

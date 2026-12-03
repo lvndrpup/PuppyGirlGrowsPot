@@ -95,6 +95,20 @@ export function estimatedPpm(line, doses, startPpm) {
 }
 
 /**
+ * Each week's PPM target [lo, hi] for a feed. With `targetsFromSchedule` (a percent), it's the schedule's own
+ * estimate at 100% with the line's default bottles and no starting water, ± that percent, to the nearest 10 ppm;
+ * a week whose schedule adds nothing keeps its written target. Otherwise the written targets.
+ */
+export function weekTargets(line, intensity) {
+  const band = line.targetsFromSchedule;
+  if (band === undefined) return line.weeks.map((w) => w.ppm);
+  const on = new Set(Object.keys(line.products).filter((id) => line.products[id].on));
+  const est = estimatedPpm(line, weekDoses(line, intensity, on, { startPpm: 0, tapAdjust: false }), 0);
+  const r10 = (v) => Math.round(v / 10) * 10;
+  return line.weeks.map((w, i) => (est[i] > 0 ? [r10(est[i] * (1 - band / 100)), r10(est[i] * (1 + band / 100))] : w.ppm));
+}
+
+/**
  * N, P2O5 and K2O in mg/L (ppm) for one week, as labels list them: mL/gal x g/mL x label % x 10 (mg per g per %)
  * / 3.78541 L per gal. Assumes label percentages are by weight, the usual way.
  */

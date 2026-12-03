@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps, weekTargets } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -245,4 +245,30 @@ test('top-up steps: strong enough is told apart from a week whose mix adds no PP
   assert.deepEqual(weak.steps, []);
   assert.ok(weak.lands < 400);
   assert.equal(topUpSteps({ ...steps, add: NaN }), null);
+});
+
+test('Flora targets follow the schedule: estimate without water, ±10%, to 10 ppm; the flush keeps 0–200', () => {
+  const line = gh();
+  const t = weekTargets(line, 'medium');
+  assert.deepEqual(t[0], [420, 510]); // G1 medium estimates 464
+  assert.deepEqual(t[9], [740, 900]); // B6 medium estimates 819
+  assert.deepEqual(t[12], [0, 200]); // flush: nothing in the schedule
+  assert.ok(weekTargets(line, 'aggressive')[9][0] > t[9][0]);
+});
+
+test('a by-the-book feed lands on target every week with RO water', () => {
+  const line = gh();
+  const on = new Set(Object.keys(line.products).filter((id) => line.products[id].on));
+  for (const feed of ['light', 'medium', 'aggressive']) {
+    const est = estimatedPpm(line, weekDoses(line, feed, on, { startPpm: 12, tapAdjust: false }), 12);
+    weekTargets(line, feed).forEach(([lo, hi], i) => {
+      if (est[i] > 12) assert.ok(est[i] >= lo && est[i] <= hi, feed + ' week ' + (i + 1) + ': ' + est[i] + ' vs ' + lo + '–' + hi);
+    });
+  }
+});
+
+test('lines without targetsFromSchedule keep their written targets', () => {
+  const line = gh();
+  delete line.targetsFromSchedule;
+  assert.deepEqual(weekTargets(line, 'light'), line.weeks.map((w) => w.ppm));
 });
