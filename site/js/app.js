@@ -255,7 +255,7 @@ function renderMix(doses, ppm) {
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
       el('span', { className: 'nm' }, s.p.name, s.was !== null ? el('small', { className: 'cut', textContent: 'hard water cut' }) : null,
         s.p.ppmPerMlGal === null ? el('small', { textContent: ' (PPM not counted)' }) : null),
-      el('b', {}, s.was !== null ? el('s', { textContent: `${fmtMl(s.was)}` }) : null, `${fmtMl(s.ml)} mL`));
+      el('b', {}, s.was !== null ? el('s', {}, el('span', { className: 'sr-only', textContent: 'usually ' }), `${fmtMl(s.was)}`, el('span', { className: 'sr-only', textContent: ' mL, now ' })) : null, `${fmtMl(s.ml)} mL`));
     item.dataset.key = `tick:${s.id}`;
     item.setAttribute('role', 'checkbox');
     item.setAttribute('aria-checked', String(ticked));
