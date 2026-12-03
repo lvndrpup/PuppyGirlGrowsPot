@@ -1,5 +1,5 @@
 // Visitor settings, kept only in this browser.
-import { cleanVolume } from './calc.js';
+import { cleanVolume, PPM_SCALES } from './calc.js';
 
 export const KEY = 'pggp:settings:v1';
 const INTENSITIES = ['light', 'medium', 'aggressive'];
@@ -37,6 +37,8 @@ export function loadSettings(line, storage, extras = {}) {
     unit: saved.unit === 'gal' ? 'gal' : 'L',
     startPpm: typeof saved.startPpm === 'number' && Number.isFinite(saved.startPpm) && saved.startPpm >= 0 ? saved.startPpm : 12,
     tapAdjust: saved.tapAdjust === true,
+    // The meter's scale; startPpm stays on the 500 scale whichever is picked.
+    ppmScale: PPM_SCALES.includes(saved.ppmScale) ? saved.ppmScale : '500',
     medium: line.media.includes(saved.medium) ? saved.medium : line.media[0],
     style: saved.style === 'photo' ? 'photo' : 'auto',
     // Strength nudge: 50-150% in steps of 10.

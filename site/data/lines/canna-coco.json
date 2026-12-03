@@ -13,6 +13,7 @@
     "ppmScale": "500 (EC × 500)"
   },
   "media": ["coco"],
+  "ppmScale": 500,
   "waterPpm": 200,
   "notes": [
     "PPM targets are CANNA's EC total × 500, plus or minus 100 ppm. They include water at about EC 0.4 (200 ppm) before nutrients: CANNA says to bring softer water up to that with CANNA CalMag Agent (0–4 mL/gal), which isn't in this list.",

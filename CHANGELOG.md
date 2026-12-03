@@ -9,6 +9,8 @@ counts as major, minor and patch for this site.
 - "copy mix" copies tonight's mix as plain text for your grow notes or a message: week, strength, volume,
   each bottle in mixing order with its amount, the pH step and the PPM estimate. If your browser blocks copying,
   the text shows in a box to copy yourself.
+- Pick your meter's scale on the water card: 500, 700 or EC. Targets, estimates, the gauge, the charts, the
+  copied mix and your starting water all show in it. Doses don't change; 500 is still the default.
 
 ## [1.2.0] - 2026-12-03
 ### Added

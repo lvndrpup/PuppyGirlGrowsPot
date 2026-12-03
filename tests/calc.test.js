@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -148,7 +148,7 @@ test('mixOrderWith slots extras that are on around the line bottles and pH', () 
 
 const mix = {
   week: 'Grow week 3', intensity: 'light', strength: 100, volume: '5 gal', line: 'General Hydroponics Flora series',
-  steps: [{ name: 'FloraMicro', ml: '19' }, { ph: '5.5–6.0' }, { name: 'Rapid Start', ml: '5' }], ppm: 1296.6, lo: 1000, hi: 1400,
+  steps: [{ name: 'FloraMicro', ml: '19' }, { ph: '5.5–6.0' }, { name: 'Rapid Start', ml: '5' }], ppm: '1297 ppm', target: '1000–1400',
 };
 
 test('mix text: heading, products in order with the pH step, then the estimate', () => {
@@ -169,4 +169,20 @@ test('mix text: the nudge shows in the heading only when it is not 100%', () => 
 test('mix text: nothing to pour gives the heading and plain water, no pH line or estimate', () => {
   assert.equal(mixText({ ...mix, steps: [{ ph: '5.5–6.0' }] }),
     'Grow week 3 · light · 5 gal · General Hydroponics Flora series\nNothing to add this week: plain pH-adjusted water.');
+});
+
+test('meter scales: 500 as is, 700 is × 1.4 in whole ppm, EC is ÷ 500 to two decimals', () => {
+  assert.equal(fmtPpm(473, '500'), '473 ppm');
+  assert.equal(fmtPpm(473, '700'), '662 ppm');
+  assert.equal(fmtPpm(473, 'ec'), '0.95 EC');
+  assert.equal(fmtPpmRange([400, 500], '700'), '560–700');
+  assert.equal(fmtPpmRange([400, 500], 'ec'), '0.80–1.00');
+  assert.equal(fmtPpmRange([400, 500], '500'), '400–500');
+});
+
+test('meter scales: starting water typed on a 700 or EC meter goes back to the 500 scale', () => {
+  close(fromScale(140, '700'), 100);
+  close(fromScale(0.4, 'ec'), 200);
+  assert.equal(fromScale(300, '500'), 300);
+  for (const s of ['500', '700', 'ec']) close(fromScale(toScale(321, s), s), 321);
 });

@@ -126,3 +126,13 @@ test('extras start at their defaults, are remembered, and are the same for every
   assert.deepEqual(loadSettings(other, store, extras).extras, { a: true, b: true });
   assert.deepEqual(loadSettings(gh(), memoryStorage({ [KEY]: '{"extras":{"a":"yes","zz":true}}' }), extras).extras, { a: false, b: true });
 });
+
+test('meter scale: 500 by default, a saved choice comes back, junk falls back to 500', () => {
+  assert.equal(loadSettings(gh(), memoryStorage()).ppmScale, '500');
+  for (const v of ['700', 'ec']) {
+    assert.equal(loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': JSON.stringify({ ppmScale: v }) })).ppmScale, v);
+  }
+  for (const v of [700, 'EC', 'tds', null]) {
+    assert.equal(loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': JSON.stringify({ ppmScale: v }) })).ppmScale, '500', String(v));
+  }
+});
