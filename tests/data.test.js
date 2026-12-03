@@ -180,3 +180,8 @@ test("a medium's own watering, if it has one, is in watering.json", () => {
   for (const [id, m] of Object.entries(media)) if ('watering' in m) assert.ok(watering[m.watering], id);
   assert.equal(media['water-culture'].watering, 'recirculating');
 });
+
+test("GH's drain-to-waste notes don't compare against GH's printed totals", () => {
+  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
+  for (const n of line.notes) assert.doesNotMatch(n, /GH prints|printed|1\.4/, n);
+});

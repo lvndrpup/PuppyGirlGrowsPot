@@ -8,8 +8,7 @@ counts as major, minor and patch for this site.
 ### Added
 - GH's own drain-to-waste chart (Flora Series "Simple Drain To Waste") as a nutrients pick, labelled "not tested
   here" with the PDF linked: 12 weeks, FloraMicro, Gro and Bloom with Liquid KoolBloom, Floralicious Plus and Rapid
-  Start. CALiMAGic starts off, since GH adds it only for coco or RO water. Its target follows its own doses, and the
-  notes give GH's printed PPM. Your usual Flora schedule is unchanged.
+  Start. CALiMAGic starts off, since GH adds it only for coco or RO water. Its target follows its own doses. Your usual Flora schedule is unchanged.
 - "Watering" on the how-you-grow card: drain to waste or recirculating, remembered. The grow notes follow it:
   runoff and a weekly plain-water feed, or changing the reservoir every 7–10 days. DWC / NFT is always recirculating.
 
