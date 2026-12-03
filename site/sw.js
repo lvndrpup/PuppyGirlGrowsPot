@@ -6,9 +6,9 @@ const FILES = [
   './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js',
   'data/lines.json', 'data/media.json', 'data/extras.json', 'data/lines/general-hydroponics.json', 'data/lines/canna-coco.json', 'data/lines/gh-flora-6-part.json', 'data/lines/gh-flora-3-part.json', 'data/watering.json', 'manifest.webmanifest',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
-  'icons/icon-calendar.png', 'icons/icon-bucket.png', 'icons/icon-water-tap.png', 'icons/icon-beaker.png',
+  'icons/icon-calendar.png', 'icons/icon-watering-can.png', 'icons/icon-water-drop.png', 'icons/icon-topup.png', 'icons/icon-beaker.png',
   'icons/icon-npk.png', 'icons/icon-chart.png', 'icons/icon-ingredients.png', 'icons/icon-sparkle.png',
-  'icons/icon-notebook.png', 'icons/icon-plant.png', 'icons/icon-party.png', 'icons/divider-stars.png',
+  'icons/icon-notebook.png', 'icons/icon-rockwool.png', 'icons/icon-party.png', 'icons/divider-stars.png',
   'icons/sticker-moon.png', 'icons/tape-lavender.png', 'icons/tape-teal.png', 'icons/tape-pink.png',
 ];
 

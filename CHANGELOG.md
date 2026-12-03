@@ -23,6 +23,8 @@ counts as major, minor and patch for this site.
   in grow, 6 in bloom weeks 1–5, 20 from bloom week 6 through the flush, as GH's chart says) instead of the
   old ramp of 1.5 to 15. If you had it on, it stays on. It now counts toward N-P-K.
 - Coco's runoff tip moved to the drain-to-waste notes, so it now shows for every medium watered that way.
+- New icons: a watering can for "feed", a rockwool cube for "how you grow", a water drop for "your water" and a
+  tub with a drop for "top up a reservoir", and the footer moon no longer has a face.
 
 ### Fixed
 - The stars under the title are no longer squashed: a clean, wider cut of the star divider at its real

@@ -18,10 +18,12 @@ $data = $bmp.LockBits($rect, 'ReadWrite', ([System.Drawing.Imaging.PixelFormat]:
 $px = New-Object byte[] ($W * $W * 4)
 [System.Runtime.InteropServices.Marshal]::Copy($data.Scan0, $px, 0, $px.Length)
 
-# Flood fill from the border through near-white (or already transparent) pixels; the dark outline stops it.
+# Flood fill from the border through near-white, grey (Meshy's page and its specks) or transparent pixels;
+# the coloured outline and teal shadow stop it.
 function Test-Bg([int]$i) {
   $b = $px[$i]; $gg = $px[$i + 1]; $r = $px[$i + 2]; $a = $px[$i + 3]
-  return ($a -lt 40) -or (($r -gt 225) -and ($gg -gt 225) -and ($b -gt 225))
+  $spread = [math]::Max([math]::Max($r, $gg), $b) - [math]::Min([math]::Min($r, $gg), $b)
+  return ($a -lt 40) -or (($r -gt 225) -and ($gg -gt 225) -and ($b -gt 225)) -or ($spread -lt 18)
 }
 $seen = New-Object bool[] ($W * $W)
 $stack = New-Object System.Collections.Generic.Stack[int]
