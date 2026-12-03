@@ -126,6 +126,13 @@ with `"type": "module"` and no dependencies lets Node import them in tests.
 - If a data file fails to load, the page says so in plain words instead of showing an empty table.
 - System font stack instead of Google Fonts.
 
+### Look
+Chosen on 2026-12-02 from `docs/mockups/style-directions.html`: **C, "Grow Quest"**, with A's old-web touches
+in the footer (scrolling ticker, 88×31 buttons). It was picked as the default while Lavender looked at the
+preview, because it reads best on a phone. All of it is in `site/css/site.css`, so moving to A or B is a
+stylesheet change. Weeks sit on a path from seed to flush, the current week glows, the mix is numbered bubbles,
+and the full chart is behind a "show the whole chart" button.
+
 ### Neocities, as far as the free plan goes
 - **Auto-deploy:** a GitHub Actions workflow runs the tests on every pull request. On a push to `main` it runs
   them again and then deploys `site/` with `bcomnes/deploy-to-neocities`, pinned to a release. Cleanup stays

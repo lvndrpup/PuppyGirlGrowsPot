@@ -1,7 +1,35 @@
 # PuppyGirl Grows Pot
 
-A coco-coir feeding calculator for the General Hydroponics Flora series, made for autoflowers.
-Live at <https://puppygirlgrowspot.neocities.org>.
+A hydro feeding calculator for the General Hydroponics Flora series, made for autoflowers (the schedule is tuned
+for coco coir). Live at <https://puppygirlgrowspot.neocities.org>.
 
-This first commit is the live site exactly as it was served on 2026-12-02, kept as the "before" for the
-overhaul in `openspec/changes/data-driven-overhaul/`.
+Pick your week and get that week's mix, in mixing order, measured for your water. Switch off the nutrients you
+don't use, set your starting water PPM, and see the estimated PPM against the week's target. Everything is
+remembered in your browser, and the site works offline once you've visited.
+
+## Where things stand
+- Built: General Hydroponics Flora series with its add-ons, light / medium / aggressive schedules, nutrient
+  switches, volume in L or US gal, tap-water cal-mag adjustment, PPM and dose charts, offline mode.
+- Planned: any brand with preset setups ([#1](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/1)), extras
+  outside GH such as water conditioner or algae control ([#2](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/2)),
+  adjustments for medium and grow style such as rockwool ([#3](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/3)).
+
+## Working on it
+- Everything the site serves is in `site/`: plain HTML, CSS and JavaScript, no build step.
+- Nutrient lines are JSON files in `site/data/lines/`. Adding a brand means adding a file; `node --test` checks it.
+- Tests: `node --test` (Node 20 or later, nothing to install).
+- Preview: `npx -y http-server site -p 8137 -c-1`, then open <http://localhost:8137>.
+- Work goes through OpenSpec (`openspec/`) and pull requests. Rules for people and agents: [AGENTS.md](AGENTS.md).
+
+## Deploying
+Every push to `main` runs the tests, then publishes `site/` to Neocities. Files that exist only on Neocities are
+never deleted. Deploying needs a Neocities API key, set up once:
+
+1. On Neocities, sign in and open **Settings → Manage Site Settings → API**, then generate an API key.
+2. On GitHub, open this repo's **Settings → Secrets and variables → Actions → New repository secret**.
+3. Name it `NEOCITIES_API_TOKEN` and paste the key.
+
+Until the secret exists, the deploy step is skipped with a notice, and the tests still run.
+
+## License
+None yet: all rights reserved.
