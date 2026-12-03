@@ -324,7 +324,9 @@ function renderWater() {
   ppmIn.inputMode = settings.ppmScale === 'ec' ? 'decimal' : 'numeric';
   $('startLbl').textContent = settings.ppmScale === 'ec' ? 'start EC' : 'start PPM';
   chips('scales', [['500', '500'], ['700', '700'], ['EC', 'ec']], (v) => v === settings.ppmScale, (v) => { settings.ppmScale = v; });
-  chips('waterPicks', WATER.map(([v, label]) => [label, v]), (v) => v === settings.startPpm, (v) => { settings.startPpm = v; });
+  chips('waterPicks', WATER.map(([v, label]) => [label, v]), 
+    // Compared as the meter shows them, so typing the chip's number on a 700 or EC meter lights the chip.
+    (v) => ppmNumber(v, settings.ppmScale) === ppmNumber(settings.startPpm, settings.ppmScale), (v) => { settings.startPpm = v; });
   const ppm = settings.startPpm;
   $('waterHas').textContent = `Water at ${P(ppm)} has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
   $('tapAdjust').checked = settings.tapAdjust;

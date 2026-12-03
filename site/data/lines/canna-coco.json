@@ -9,8 +9,7 @@
     "url": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-coco.pdf",
     "retrieved": "2026-12-03",
     "hostedBy": "official",
-    "units": "mL per US gallon, as printed",
-    "ppmScale": "500 (EC × 500)"
+    "units": "mL per US gallon, as printed"
   },
   "media": ["coco"],
   "ppmScale": 500,
