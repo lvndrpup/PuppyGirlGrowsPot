@@ -1,4 +1,4 @@
-/* PuppyGirl Grows Pot: "Grow Quest" look. Pastel lavender, glossy Y2K bubbles, old-web footer. */
+/* PuppyGirl Grows Pot: "Grow Quest" look. Pastel lavender, glossy bubbles, a quiet old-web footer. */
 :root {
   --bg: #f8f7ff;
   --ink: #2d2250;
@@ -41,9 +41,6 @@ a { color: var(--lav-deep); }
 }
 .tag { margin: .3rem 0 0; font-weight: 600; color: var(--muted); }
 .line-name { margin: .5rem auto 0; display: inline-block; font-size: .85rem; padding: .25rem .8rem; border-radius: 999px; background: #ffffffb0; color: var(--muted); }
-.spark { position: absolute; color: var(--pink); font-size: 1.4rem; animation: twinkle 2.4s ease-in-out infinite; }
-.s1 { top: 1.2rem; left: 12%; } .s2 { top: 3rem; right: 10%; animation-delay: .8s; } .s3 { bottom: .5rem; left: 22%; animation-delay: 1.6s; font-size: 1rem; }
-@keyframes twinkle { 50% { opacity: .25; transform: scale(.8) rotate(20deg); } }
 
 /* ---------- layout ---------- */
 main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2rem; display: grid; gap: 1.2rem; }
@@ -166,20 +163,13 @@ tbody .rowhead .dot { display: inline-block; width: .7rem; height: .7rem; border
 
 /* ---------- old-web footer ---------- */
 footer { text-align: center; padding: 1rem 1rem 2rem; color: var(--muted); font-size: .85rem; }
-.ticker { overflow: hidden; background: #1d1540; color: #7cff9e; font-family: "Courier New", monospace; padding: .35rem 0; border-radius: 6px; max-width: 1100px; margin: 0 auto 1rem; }
-.ticker span { display: inline-block; white-space: nowrap; padding-left: 100%; animation: scroll 26s linear infinite; }
-@keyframes scroll { to { transform: translateX(-100%); } }
 .buttons88 { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: .8rem; }
 .b88 {
   width: 88px; height: 31px; display: grid; place-items: center; font: 700 9px/1.05 "Courier New", monospace; text-align: center;
   border: 1px solid #fff; outline: 1px solid #0003; text-decoration: none;
 }
-.b-a { background: var(--lav-deep); color: #fff; } .b-b { background: var(--mint); color: #12392f; } .b-c { background: var(--pink); color: var(--ink); }
+.b-a { background: var(--lav-deep); color: #fff; } .b-c { background: var(--pink); color: var(--ink); }
 
-@media (prefers-reduced-motion: reduce) {
-  .spark, .ticker span { animation: none; }
-  .ticker span { padding-left: 0; }
-}
 @media (max-width: 560px) {
   .card { padding: 1rem .85rem; }
   .vol { flex-wrap: wrap; }
@@ -188,7 +178,7 @@ footer { text-align: center; padding: 1rem 1rem 2rem; color: var(--muted); font-
 }
 @media print {
   body { background: #fff; }
-  .hero .spark, footer, .setup, .charts, .full summary { display: none; }
+  footer, .setup, .charts, .full summary { display: none; }
   .card { box-shadow: none; }
   details.full > * { display: block; }
 }

@@ -127,8 +127,9 @@ with `"type": "module"` and no dependencies lets Node import them in tests.
 - System font stack instead of Google Fonts.
 
 ### Look
-Chosen on 2026-12-02 from `docs/mockups/style-directions.html`: **C, "Grow Quest"**, with A's old-web touches
-in the footer (scrolling ticker, 88×31 buttons). It was picked as the default while Lavender looked at the
+Chosen on 2026-12-02 from `docs/mockups/style-directions.html`: **C, "Grow Quest"**, kept tasteful: the original
+header tagline, a single 88×31 Neocities button, and no ticker, animated sparkles or extra puppy jokes (Lavender
+found those over the top). It was picked as the default while Lavender looked at the
 preview, because it reads best on a phone. All of it is in `site/css/site.css`, so moving to A or B is a
 stylesheet change. Weeks sit on a path from seed to flush, the current week glows, the mix is numbered bubbles,
 and the full chart is behind a "show the whole chart" button.

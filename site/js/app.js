@@ -171,7 +171,7 @@ function renderMix(doses, ppm) {
     el('h3', {}, `${week.stage === 'grow' ? 'Grow' : 'Bloom'} week ${week.label.slice(1)} · ${week.name}`),
     el('p', { className: 'meta', textContent: `${intensity} feed · for ${volumeText()} of water` }),
     n ? el('ol', { className: 'steps' }, ...steps)
-      : el('p', { className: 'empty', textContent: onSet().size ? 'Nothing to add this week. Plain pH\'d water. 💧' : 'All your nutrients are switched off. Switch some on in "My nutrients".' }),
+      : el('p', { className: 'empty', textContent: onSet().size ? 'Nothing to add this week: plain pH-adjusted water.' : 'All your nutrients are switched off. Switch some on in "My nutrients".' }),
     el('p', { className: `ppm ${cls}` }, el('span', { textContent: `≈ ${Math.round(ppm[w])} ppm` }), ` ${text}`),
   );
 }
