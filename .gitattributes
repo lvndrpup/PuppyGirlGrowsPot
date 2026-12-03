@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+# Generated or vendored: collapsed in GitHub diffs, not hand-reviewed.
+.claude/skills/openspec*/** linguist-generated=true
+.agents/skills/** linguist-generated=true
+site/js/vendor/** linguist-vendored=true linguist-generated=true
+tests/fixtures/** linguist-generated=true
