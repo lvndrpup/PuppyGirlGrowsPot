@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, weekTargets, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -59,6 +59,8 @@ const bottle = (id) => line.products[id] ?? extras[id];
 const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 // PPM as the visitor's meter reads it; every PPM in the data and settings is on the 500 scale.
 const P = (ppm) => fmtPpm(ppm, settings.ppmScale);
+/** This week's targets for the chosen feed: the line's own, or its schedule's (nutrient-lines spec). */
+const targets = () => weekTargets(line, settings.intensity);
 const R = (range) => fmtPpmRange(range, settings.ppmScale);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
@@ -118,7 +120,8 @@ function renderWeekChart(ppm) {
 
   const root = $('weekChart');
   root.replaceChildren();
-  const max = Math.max(...weeks.map((wk) => wk.ppm[1]), ...ppm) * 1.12;
+  const tg = targets();
+  const max = Math.max(...tg.map((t) => t[1]), ...ppm) * 1.12;
   const GAP = 8;
   const nGrow = weeks.filter((wk) => wk.stage === 'grow').length;
   const colW = (330 - GAP) / weeks.length;
@@ -148,10 +151,10 @@ function renderWeekChart(ppm) {
   }
 
   weeks.forEach((wk, i) => {
-    const x = cx(i), sel = i === settings.week, v = ppm[i], [lo, hi] = wk.ppm;
+    const x = cx(i), sel = i === settings.week, v = ppm[i], [lo, hi] = tg[i];
     const g = svg('g', {
       role: 'button', tabindex: 0, 'data-week': i, 'aria-pressed': String(sel),
-      'aria-label': `${weekName(wk)}, ${wk.name}, about ${P(v)}, target ${R(wk.ppm)}`,
+      'aria-label': `${weekName(wk)}, ${wk.name}, about ${P(v)}, target ${R(tg[i])}`,
     }, root);
     svg('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': 0.35 }, g);
     svg('path', { d: roundedBar(x + colW * 0.32, y(v), colW * 0.36, BASE - y(v), 4), fill: 'currentColor' }, g);
@@ -160,7 +163,7 @@ function renderWeekChart(ppm) {
     }
     svg('text', { x: x + colW / 2, y: BASE + 13, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400, 'font-size': sel ? 11 : 9 }, g).textContent = wk.label.slice(1);
     if (sel) svg('rect', { x: x + 1, y: TOP - 6, width: colW - 2, height: H + 23, rx: 6, fill: 'none', class: 'sel' }, g);
-    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${P(v)} · target ${R(wk.ppm)}`;
+    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${P(v)} · target ${R(tg[i])}`;
     svg('rect', { class: 'hit', x, y: 0, width: colW, height: BASE + 34 }, g);
     g.addEventListener('click', () => pickWeek(i, false));
     g.addEventListener('keydown', (e) => {
@@ -190,7 +193,7 @@ function renderFeed() {
 
 function renderMix(doses, ppm) {
   const w = settings.week;
-  const [lo, hi] = line.weeks[w].ppm;
+  const [lo, hi] = targets()[w];
   const v = ppm[w];
 
   const gauge = $('gauge');
@@ -364,7 +367,7 @@ function renderTopUp() {
   const { line: lineDoses, extra } = topupDoses;
   const t = topUpSteps({
     left: num('tuLeft'), add: num('tuAdd'), unit: settings.unit, nowPpm: fromScale(num('tuPpm'), scale),
-    waterPpm: settings.startPpm, target: line.weeks[w].ppm, order: mixOrder(),
+    waterPpm: settings.startPpm, target: targets()[w], order: mixOrder(),
     perGal: Object.fromEntries(Object.entries(lineDoses).map(([id, d]) => [id, d[w]])),
     factors: Object.fromEntries(Object.keys(lineDoses).map((id) => [id, line.products[id].ppmPerMlGal])),
     extraPerGal: Object.fromEntries(Object.entries(extra).map(([id, d]) => [id, d[w]])),
@@ -380,7 +383,7 @@ function renderTopUp() {
     ...(note ? [el('p', { textContent: note })] : []),
     ...t.steps.map((s) => (s.ph ? el('p', { className: 'ph', textContent: `then pH the whole reservoir to ${phRange(medium().phTarget)}` })
       : el('p', {}, `${bottle(s.id).name} `, el('b', { textContent: `${fmtMl(s.ml)} mL` })))),
-    el('p', { className: 'lands', textContent: `lands at ≈ ${P(t.lands)} · target ${R(line.weeks[w].ppm)}` }),
+    el('p', { className: 'lands', textContent: `lands at ≈ ${P(t.lands)} · target ${R(targets()[w])}` }),
   );
 }
 
@@ -415,10 +418,11 @@ function renderFullChart(doses, ppm) {
   const head = el('tr', {}, el('th', { scope: 'col', className: 'rowhead', textContent: 'Nutrient' }),
     ...line.weeks.map((w, i) => el('th', { scope: 'col', className: `${w.stage}${i === settings.week ? ' now' : ''}` },
       w.label, el('small', { textContent: w.name }))));
+  const tg = targets();
   const target = el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} target` }),
-    ...line.weeks.map((w) => el('td', { textContent: R(w.ppm) })));
+    ...tg.map((t) => el('td', { textContent: R(t) })));
   const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} estimate` }),
-    ...ppm.map((v, i) => el('td', { className: ppmClass(v, line.weeks[i].ppm), textContent: ppmNumber(v, settings.ppmScale) })));
+    ...ppm.map((v, i) => el('td', { className: ppmClass(v, tg[i]), textContent: ppmNumber(v, settings.ppmScale) })));
   const rows = mixOrder().filter((id) => doses[id]).map((id) => {
     const p = bottle(id);
     return el('tr', { style: `--c:${p.color}` }, el('th', { scope: 'row', className: 'rowhead' }, el('i', { className: 'dot' }), p.name),

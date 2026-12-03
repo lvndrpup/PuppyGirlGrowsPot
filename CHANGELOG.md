@@ -5,6 +5,11 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Changed
+- General Hydroponics Flora's PPM targets now follow its own schedule: each week's target is what the schedule
+  mixes to, plus or minus 10%, and it moves with light, medium or aggressive. Before, the targets came from a
+  separate table that disagreed with the doses, so a feed by the book often showed "off target" (late bloom read
+  far under). Doses are unchanged. CANNA COCO keeps CANNA's own targets.
 
 ## [1.3.0] - 2026-12-03
 ### Added
