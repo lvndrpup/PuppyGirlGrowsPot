@@ -104,3 +104,14 @@ export function npk(line, doses, week) {
     return sum + (d[week] * p.densityGPerMl * (p.analysis[key] ?? 0) * 10) / GAL_TO_L;
   }, 0));
 }
+
+/**
+ * Tonight's mix as plain text to paste into notes. `steps` are what the checklist shows, in mixing order:
+ * { name, ml } with ml already formatted, or { ph: '5.5–6.0' }. The nudge shows only when it isn't 100%.
+ */
+export function mixText({ week, intensity, strength, volume, line, steps, ppm, lo, hi }) {
+  const heading = [week, strength === 100 ? intensity : `${intensity} ${strength}%`, volume, line].join(' · ');
+  if (!steps.some((s) => !s.ph)) return `${heading}\nNothing to add this week: plain pH-adjusted water.`;
+  return [heading, ...steps.map((s) => (s.ph ? `then pH to ${s.ph}` : `${s.name} ${s.ml} mL`)),
+    `≈ ${Math.round(ppm)} ppm (target ${lo}–${hi})`].join('\n');
+}
