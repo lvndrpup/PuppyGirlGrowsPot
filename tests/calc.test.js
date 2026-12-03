@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -144,4 +144,29 @@ test('mixOrderWith slots extras that are on around the line bottles and pH', () 
   const extras = { w: { mixSlot: 'water' }, pre: { mixSlot: 'beforePh' }, post: { mixSlot: 'afterPh' }, off: { mixSlot: 'water' } };
   assert.deepEqual(mixOrderWith(line, extras, { w: true, pre: true, post: true, off: false }), ['w', 'a', 'b', 'pre', 'ph', 'c', 'post']);
   assert.deepEqual(mixOrderWith(line, extras, {}), ['a', 'b', 'ph', 'c']);
+});
+
+const mix = {
+  week: 'Grow week 3', intensity: 'light', strength: 100, volume: '5 gal', line: 'General Hydroponics Flora series',
+  steps: [{ name: 'FloraMicro', ml: '19' }, { ph: '5.5–6.0' }, { name: 'Rapid Start', ml: '5' }], ppm: 1296.6, lo: 1000, hi: 1400,
+};
+
+test('mix text: heading, products in order with the pH step, then the estimate', () => {
+  assert.equal(mixText(mix), [
+    'Grow week 3 · light · 5 gal · General Hydroponics Flora series',
+    'FloraMicro 19 mL',
+    'then pH to 5.5–6.0',
+    'Rapid Start 5 mL',
+    '≈ 1297 ppm (target 1000–1400)',
+  ].join('\n'));
+});
+
+test('mix text: the nudge shows in the heading only when it is not 100%', () => {
+  assert.match(mixText({ ...mix, intensity: 'medium', strength: 110 }).split('\n')[0], /· medium 110% ·/);
+  assert.doesNotMatch(mixText(mix).split('\n')[0], /%/);
+});
+
+test('mix text: nothing to pour gives the heading and plain water, no pH line or estimate', () => {
+  assert.equal(mixText({ ...mix, steps: [{ ph: '5.5–6.0' }] }),
+    'Grow week 3 · light · 5 gal · General Hydroponics Flora series\nNothing to add this week: plain pH-adjusted water.');
 });

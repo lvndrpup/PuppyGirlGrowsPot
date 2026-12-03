@@ -2,8 +2,8 @@
 
 ## 1. Text of the mix
 
-- [ ] 1.1 Add tests in `tests/calc.test.js` for `mixText`: heading with and without the nudge, mixing order with the pH line, nothing to pour; verify they fail first
-- [ ] 1.2 Add `mixText` to `site/js/calc.js` and verify `node --test` passes
+- [x] 1.1 Add tests in `tests/calc.test.js` for `mixText`: heading with and without the nudge, mixing order with the pH line, nothing to pour; verify they fail first
+- [x] 1.2 Add `mixText` to `site/js/calc.js` and verify `node --test` passes
 
 ## 2. Copy button
 
