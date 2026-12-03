@@ -192,6 +192,10 @@ function renderMix(doses, ppm) {
   gauge.setAttribute('aria-label', `About ${Math.round(v)} ppm against a target of ${lo} to ${hi}`);
   $('ppmTxt').textContent = `≈ ${Math.round(v)} ppm ${v < lo ? '↓ under' : v > hi ? '↑ over' : '✓ on target'}`;
   $('ppmTarget').textContent = `target ${lo}–${hi}`;
+  // Some charts' targets include a set starting water: say so when the visitor's water is softer.
+  $('ppmHint').textContent = line.waterPpm > settings.startPpm
+    ? `${line.name}'s targets assume your water is about ${line.waterPpm} ppm before nutrients, and yours is ${round(settings.startPpm, 0)}, so the estimate reads about ${round(line.waterPpm - settings.startPpm, 0)} ppm low. See the grow notes.`
+    : '';
 
   const ppmOf = (id) => doses[id][w] * line.products[id].ppmPerMlGal;
   const total = Object.keys(doses).reduce((s, id) => s + ppmOf(id), 0);
@@ -420,8 +424,11 @@ function renderNotes() {
 // ---------- start ----------
 
 /** Loads a nutrient line and shows it with the visitor's settings for that line. */
+let loading = 0; // so a slow earlier load can't replace a later choice
 async function loadLine(id) {
+  const ticket = ++loading;
   const next = await loadJson(`data/lines/${encodeURIComponent(id)}.json`);
+  if (ticket !== loading) return;
   if (!next?.weeks?.length || !next.products || !next.schedules || !Array.isArray(next.mixOrder) || !next.media?.length || !next.weekPlan?.auto || !next.weekPlan?.photo) {
     throw new Error(`data/lines/${id}.json is missing weeks, products, schedules, mixOrder, media or weekPlan`);
   }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from '../site/js/calc.js';
-import { gh } from './helpers.js';
+import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 const defaultsOn = (line) => new Set(Object.entries(line.products).filter(([, p]) => p.on).map(([id]) => id));
@@ -111,4 +111,14 @@ test('N-P-K: mL/gal x density x label % x 10 / 3.78541, summed over the bottles 
   close(p, (2 * 1.15 * 5 * 10) / GAL_TO_L);
   close(k, (1 * 1.15 * 1 * 10 + 2 * 1.15 * 4 * 10) / GAL_TO_L);
   assert.deepEqual(npk(line, {}, 0), [0, 0, 0]);
+});
+
+test('CANNA COCO as charted, with water at the 200 ppm CANNA assumes, lands inside every week\'s target', () => {
+  const line = readJson('site/data/lines/canna-coco.json');
+  const on = new Set(Object.keys(line.products));
+  const doses = weekDoses(line, 'medium', on, { startPpm: line.waterPpm, tapAdjust: false });
+  estimatedPpm(line, doses, line.waterPpm).forEach((v, w) => {
+    const [lo, hi] = line.weeks[w].ppm;
+    assert.ok(v >= lo && v <= hi, `${line.weeks[w].label}: ${v} not in ${lo}–${hi}`);
+  });
 });

@@ -20,7 +20,9 @@ copies no artwork or wording.
   G1–G4 and B1–B7. One schedule, keyed `medium`.
 - Ranges on the chart (Cannazym 9.5–18.9, CannaBoost 7.5–15.0) use the lower dose, with the upper in the notes.
   CalMag Agent (0–4 mL/gal, by water) is left out and explained in the notes.
-- PPM targets: CANNA's EC total × 500 ± 100. PPM factors from CANNA's EC column: A and B 35.5 each, PK 13/14 44,
+- PPM targets: CANNA's EC total × 500 ± 100. That total includes water at EC 0.4 (200 ppm), so the line says
+  `"waterPpm": 200`; when the visitor's starting water is lower, the gauge says the estimate reads low by the
+  difference. A test checks that the charted doses with 200 ppm water land inside every week's target. PPM factors from CANNA's EC column: A and B 35.5 each, PK 13/14 44,
   the rest 0. These are derived, and the notes say so.
 - CANNA doesn't publish label analyses or densities, so the line has none, and the N-P-K cards say so.
 

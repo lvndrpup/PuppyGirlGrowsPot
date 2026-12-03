@@ -13,8 +13,9 @@
     "ppmScale": "500 (EC × 500)"
   },
   "media": ["coco"],
+  "waterPpm": 200,
   "notes": [
-    "PPM targets are CANNA's EC total × 500, plus or minus 100 ppm. They assume your water is about EC 0.4 (200 ppm) before nutrients: CANNA says to bring it there with CANNA CalMag Agent (0–4 mL/gal), which isn't in this list.",
+    "PPM targets are CANNA's EC total × 500, plus or minus 100 ppm. They include water at about EC 0.4 (200 ppm) before nutrients: CANNA says to bring softer water up to that with CANNA CalMag Agent (0–4 mL/gal), which isn't in this list.",
     "PPM factors are worked out from CANNA's EC column: COCO A and B about 35.5 ppm per mL/gal each, PK 13/14 about 44. CANNA's EC doesn't change with Rhizotonic, Cannazym or CannaBoost, so they count as 0.",
     "Rooting is days 1–5 and Vegetative I days 6–25; every other step is one week.",
     "Add COCO A, stir, then COCO B. Never mix A and B concentrates together.",
@@ -22,7 +23,7 @@
   ],
   "weekPlan": {
     "auto": "CANNA publishes no autoflower schedule. This chart starts from a one-week-old cutting or seedling; for a longer flowering phase, CANNA says to repeat Generative I (bloom weeks 1–3).",
-    "photo": "Switch to 12 hours of light at Vegetative II (grow week 3), as the chart shows. For a longer flowering phase, repeat Generative I (bloom weeks 1–3)."
+    "photo": "Switch to 12 hours of light at Vegetative II (the G3 column, after day 25), as the chart shows. For a longer flowering phase, repeat Generative I (bloom weeks 1–3)."
   },
   "links": [
     { "label": "CANNA COCO grow schedule (US, V26.06)", "href": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-coco.pdf" },

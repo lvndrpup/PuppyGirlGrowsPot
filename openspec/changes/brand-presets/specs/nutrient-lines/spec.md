@@ -39,3 +39,11 @@ instead of showing numbers.
 #### Scenario: CANNA COCO
 - **WHEN** the line is CANNA COCO
 - **THEN** the N-P-K card says it needs label analyses that CANNA COCO doesn't have
+
+### Requirement: Charts that assume a starting water
+A line MAY give `waterPpm`, the starting water its targets include. When the visitor's starting PPM is lower, the
+page SHALL say the estimate reads low by the difference.
+
+#### Scenario: RO water with CANNA COCO
+- **WHEN** the line is CANNA COCO and the starting PPM is 12
+- **THEN** the gauge says CANNA's targets assume about 200 ppm water and the estimate reads about 188 ppm low

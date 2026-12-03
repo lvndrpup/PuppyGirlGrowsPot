@@ -50,6 +50,10 @@ for (const file of lineFiles()) {
     assert.ok(['official', 'retailer'].includes(s.hostedBy), 'source.hostedBy');
   });
 
+  test(`${file}: a starting water PPM, if the chart assumes one, is a number`, () => {
+    if ('waterPpm' in line) assert.ok(Number.isFinite(line.waterPpm) && line.waterPpm >= 0);
+  });
+
   test(`${file}: has one to three schedules, named light, medium or aggressive`, () => {
     const names = Object.keys(line.schedules);
     assert.ok(names.length > 0);
