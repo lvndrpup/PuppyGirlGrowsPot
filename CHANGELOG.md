@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-03
 ### Added
 - Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
 - Extras for any nutrients: Hydroguard (every fill) and FloraKleen (when needed), off until you switch them on.
@@ -54,5 +56,6 @@ The first numbered release: the rebuilt calculator. The site before it was never
   The doses themselves are unchanged.
 - The water card showed its note twice.
 
-[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/releases/tag/v1.0.0
