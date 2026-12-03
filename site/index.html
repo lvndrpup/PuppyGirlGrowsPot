@@ -69,6 +69,16 @@
     <p class="hint" id="tapNote"></p>
   </section>
 
+  <section class="card" aria-labelledby="topupTitle">
+    <h2 id="topupTitle"><span>top up a reservoir</span></h2>
+    <p class="hint">Refilling instead of mixing fresh? This week's mix, scaled so the whole reservoir lands mid-target.</p>
+    <div class="row"><label class="lbl" for="tuLeft">left in it</label><input id="tuLeft" type="number" min="0" step="0.5" inputmode="decimal"><span id="tuUnitLeft"></span></div>
+    <div class="row"><label class="lbl" for="tuPpm" id="tuPpmLbl">its PPM now</label><input id="tuPpm" type="number" min="0" step="1" inputmode="numeric"></div>
+    <div class="row"><label class="lbl" for="tuAdd">adding</label><input id="tuAdd" type="number" min="0" step="0.5" inputmode="decimal"><span id="tuUnitAdd"></span></div>
+    <div class="topup" id="tuOut" aria-live="polite"></div>
+    <p class="hint">Topping up can't fix an unbalanced reservoir: plants use some nutrients faster than others, so it drifts. Change the whole reservoir every so often.</p>
+  </section>
+
   <div class="side">
   <section class="card taped tape-teal wide-only" aria-labelledby="mixTitle">
     <h2 id="mixTitle"><span><img class="ico" src="icons/icon-beaker.png" alt="" width="24" height="24">tonight's mix</span><small id="volTxt"></small></h2>

@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +30,7 @@ let media; // growing media from data/media.json, keyed by id
 let extras; // bottles for any line, from data/extras.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
+let topupDoses; // this week's line and extra doses, kept so the top-up card can redraw on its own
 let copyText = ''; // tonight's mix as text, rebuilt with the checklist so the two always match
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const store = storage ?? { getItem: () => null, setItem: () => {} };
@@ -68,7 +69,9 @@ function update(focusWeek = false) {
   const lineDoses = weekDoses(line, settings.intensity, onSet(), {
     startPpm: settings.startPpm, tapAdjust: settings.tapAdjust, strength: settings.strength,
   });
-  const doses = { ...lineDoses, ...extraDoses(line, extras, settings.extras) };
+  const extraMap = extraDoses(line, extras, settings.extras);
+  const doses = { ...lineDoses, ...extraMap };
+  topupDoses = { line: lineDoses, extra: extraMap };
   const ppm = estimatedPpm({ ...line, products: { ...line.products, ...extras } }, doses, settings.startPpm);
   renderWeekChart(ppm);
   renderFeed();
@@ -77,6 +80,7 @@ function update(focusWeek = false) {
   renderMix(doses, ppm);
   renderNpk(lineDoses);
   renderWater();
+  renderTopUp();
   renderIngredients();
   renderFullChart(doses, ppm);
   if (focusWeek) $('weekChart').querySelector(`[data-week="${settings.week}"]`)?.focus();
@@ -335,6 +339,51 @@ function renderWater() {
     : `Rough guides: RO ≈ ${P(12)}, soft tap ≈ ${P(100)}, hard tap ≈ ${P(300)}. Use your meter's reading if you have one.`;
 }
 
+// ---------- top-up ----------
+
+let topupScale; // the scale the top-up reading was typed in
+let topupUnit; // the unit the top-up volumes were typed in
+
+function renderTopUp() {
+  const w = settings.week, scale = settings.ppmScale;
+  $('tuUnitLeft').textContent = $('tuUnitAdd').textContent = settings.unit;
+  $('tuPpmLbl').textContent = scale === 'ec' ? 'its EC now' : 'its PPM now';
+  $('tuPpm').step = scale === 'ec' ? '0.01' : '1';
+  $('tuPpm').inputMode = scale === 'ec' ? 'decimal' : 'numeric';
+  const num = (id) => ($(id).value.trim() === '' ? NaN : parseFloat($(id).value));
+  // A reading already typed follows the meter scale when it changes, instead of being read in the new scale.
+  if (topupScale && topupScale !== scale && Number.isFinite(num('tuPpm'))) $('tuPpm').value = ppmNumber(fromScale(num('tuPpm'), topupScale), scale);
+  topupScale = scale;
+  // Typed volumes follow a gal/L switch too.
+  if (topupUnit && topupUnit !== settings.unit) {
+    for (const id of ['tuLeft', 'tuAdd']) {
+      if (Number.isFinite(num(id))) $(id).value = round(settings.unit === 'L' ? toLitres(num(id)) : toGallons(num(id)), 2);
+    }
+  }
+  topupUnit = settings.unit;
+  const { line: lineDoses, extra } = topupDoses;
+  const t = topUpSteps({
+    left: num('tuLeft'), add: num('tuAdd'), unit: settings.unit, nowPpm: fromScale(num('tuPpm'), scale),
+    waterPpm: settings.startPpm, target: line.weeks[w].ppm, order: mixOrder(),
+    perGal: Object.fromEntries(Object.entries(lineDoses).map(([id, d]) => [id, d[w]])),
+    factors: Object.fromEntries(Object.keys(lineDoses).map((id) => [id, line.products[id].ppmPerMlGal])),
+    extraPerGal: Object.fromEntries(Object.entries(extra).map(([id, d]) => [id, d[w]])),
+  });
+  if (!t) {
+    $('tuOut').replaceChildren(el('p', { className: 'hint', textContent: 'Fill in all three to get the top-up.' }));
+    return;
+  }
+  const lineBottles = t.steps.some((s) => s.id in lineDoses);
+  const note = t.enough ? 'No nutrient bottles needed: with the new water it already lands at or above the middle of the target.'
+    : lineBottles ? null : "Nothing in this week's mix raises the PPM, so the reservoir stays where the new water leaves it.";
+  $('tuOut').replaceChildren(
+    ...(note ? [el('p', { textContent: note })] : []),
+    ...t.steps.map((s) => (s.ph ? el('p', { className: 'ph', textContent: `then pH the whole reservoir to ${phRange(medium().phTarget)}` })
+      : el('p', {}, `${bottle(s.id).name} `, el('b', { textContent: `${fmtMl(s.ml)} mL` })))),
+    el('p', { className: 'lands', textContent: `lands at ≈ ${P(t.lands)} · target ${R(line.weeks[w].ppm)}` }),
+  );
+}
+
 // ---------- ingredients ----------
 
 function renderIngredients() {
@@ -415,6 +464,8 @@ function buildControls() {
     update();
   });
   ppmIn.addEventListener('change', () => { ppmIn.value = waterValue(); });
+
+  for (const id of ['tuLeft', 'tuPpm', 'tuAdd']) $(id).addEventListener('input', renderTopUp);
 
   $('lineSel').addEventListener('change', () => {
     loadLine($('lineSel').value).catch(fail);

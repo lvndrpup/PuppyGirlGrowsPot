@@ -126,3 +126,44 @@ export function mixText({ week, intensity, strength, volume, line, steps, ppm, t
   return [heading, ...steps.map((s) => (s.ph ? `then pH to ${s.ph}` : `${s.name} ${s.ml} mL`)),
     `≈ ${ppm} (target ${target})`].join('\n');
 }
+
+/**
+ * Doses to top up a part-empty reservoir. Volumes in gallons, PPM on the 500 scale; `perGal` is this week's
+ * mL per gallon for each line bottle, `factors` their PPM per mL/gal (null counts as 0). Every bottle is scaled by
+ * one factor, keeping this week's ratio, so the whole reservoir lands mid-target with the new water counted at
+ * `waterPpm`. Returns { ml: { id: mL }, lands, enough }, or null for bad numbers. `enough` is true when plain water
+ * already lands at or above the middle; ml is also empty when this week's mix adds no PPM, with `enough` false.
+ */
+export function topUp({ leftGal, nowPpm, addGal, waterPpm, target: [lo, hi], perGal, factors }) {
+  const ok = (n) => Number.isFinite(n) && n >= 0;
+  if (![leftGal, nowPpm, addGal].every(ok) || leftGal + addGal <= 0) return null;
+  const total = leftGal + addGal;
+  const plain = (nowPpm * leftGal + waterPpm * addGal) / total;
+  const mixPpm = Object.entries(perGal).reduce((s, [id, ml]) => s + ml * (factors[id] ?? 0), 0);
+  const need = (lo + hi) / 2 - plain;
+  if (need <= 0 || mixPpm <= 0) return { ml: {}, lands: plain, enough: need <= 0 };
+  const k = need / mixPpm; // share of a full-strength dose, per gallon of the whole reservoir
+  const ml = {};
+  for (const [id, perGalMl] of Object.entries(perGal)) if (perGalMl > 0) ml[id] = perGalMl * k * total;
+  return { ml, lands: plain + k * mixPpm, enough: false };
+}
+
+/**
+ * The top-up as the page lists it. `left` and `add` are in `unit` ('L' or 'gal'), PPM on the 500 scale.
+ * `order` is the mixing order with 'ph'; `perGal` and `factors` are the line bottles this week (as for topUp);
+ * `extraPerGal` the every-fill extras this week, dosed for the added water only, as for any fresh water.
+ * Returns { steps: [{ id, ml } | { ph: true }], lands, enough }, steps empty when nothing is poured, or null.
+ */
+export function topUpSteps({ left, add, unit, nowPpm, waterPpm, target, order, perGal, factors, extraPerGal }) {
+  const gal = (v) => (unit === 'gal' ? v : toGallons(v));
+  const addGal = gal(add);
+  const t = topUp({ leftGal: gal(left), nowPpm, addGal, waterPpm, target, perGal, factors });
+  if (!t) return null;
+  const steps = [];
+  for (const id of order) {
+    if (id === 'ph') { steps.push({ ph: true }); continue; }
+    const ml = t.ml[id] ?? (extraPerGal[id] > 0 ? extraPerGal[id] * addGal : 0);
+    if (ml > 0) steps.push({ id, ml });
+  }
+  return { steps: steps.some((s) => !s.ph) ? steps : [], lands: t.lands, enough: t.enough };
+}
