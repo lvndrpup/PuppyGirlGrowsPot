@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, weekTargets, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, targetsWithExtras, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -65,12 +65,9 @@ const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 // PPM as the visitor's meter reads it; every PPM in the data and settings is on the 500 scale.
 const P = (ppm) => fmtPpm(ppm, settings.ppmScale);
 /** This week's targets for the chosen feed: the line's own, or its schedule's (nutrient-lines spec). */
-// PPM the switched-on every-fill extras add each week. Targets include it, so adding one doesn't read as off target.
+// PPM the switched-on every-fill extras add each week; the targets include it.
 const extraPpm = () => estimatedPpm(withExtras(), extraDoses(line, extras, settings.extras), 0);
-const targets = () => {
-  const add = extraPpm().map((v) => Math.round(v / 10) * 10);
-  return weekTargets(line, settings.intensity).map(([lo, hi], i) => [lo + add[i], hi + add[i]]);
-};
+const targets = () => targetsWithExtras(line, settings.intensity, extras, settings.extras);
 const R = (range) => fmtPpmRange(range, settings.ppmScale);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 

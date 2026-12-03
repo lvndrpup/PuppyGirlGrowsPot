@@ -10,7 +10,9 @@ counts as major, minor and patch for this site.
   with light, medium and aggressive. Targets follow each chart's own doses.
 - Under the light / medium / aggressive buttons, GH's tip on which feed suits you: how often you water, pot size,
   how fast the pots dry and how many plants.
-- Terpinator as an extra (off to start), dosed by GH's chart week by week.
+- Terpinator as an extra (off to start), dosed by GH's chart week by week, flush included.
+- Switching on an extra that adds PPM, like Purpinator, raises that week's target by the same amount, so a mix by
+  the book still reads "on target".
 - "Watering" on the how-you-grow card: drain to waste or recirculating, remembered. The grow notes follow it:
   runoff and a weekly plain-water feed, or changing the reservoir every 7–10 days. DWC / NFT is always recirculating.
 
@@ -18,7 +20,7 @@ counts as major, minor and patch for this site.
 - The tested schedule is now named "General Hydroponics Flora 10-part", since it's GH's 10-part chart, with
   GH's PDF linked. Its other doses are unchanged.
 - **Dose change:** Purpinator moved from the Flora bottles to the extras, dosed by GH's Purpinator chart (2 mL/gal
-  in grow, 6 in bloom weeks 1–5, 20 from bloom week 6) instead of the old ramp of 1.5 to 15. If you had it on, it
+  in grow, 6 in bloom weeks 1–5, 20 from bloom week 6 through the flush, as GH's chart says) instead of the old ramp of 1.5 to 15. If you had it on, it
   stays on. It now counts toward N-P-K.
 - Coco's runoff tip moved to the drain-to-waste notes, so it now shows for every medium watered that way.
 

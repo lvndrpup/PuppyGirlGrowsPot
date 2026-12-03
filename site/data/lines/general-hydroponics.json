@@ -8,7 +8,7 @@
   "notes": [
     "PPM is on the 500 scale (EC × 500), the scale General Hydroponics' own Flora feed charts print.",
     "Each week's PPM target is what this schedule mixes to at 100%, plus or minus 10%, not counting your starting water, so it moves with light, medium or aggressive.",
-    "This follows GH's 10-part Flora chart, as Lavender feeds it."
+    "This follows GH's 10-part Flora chart, the schedule tested on this site."
   ],
   "feedGuide": {
     "light": "GH: light suits more than 5 waterings a day, small pots or blocks (4–6 inch, 1 gal), fast drybacks and lots of small plants (sea of green).",

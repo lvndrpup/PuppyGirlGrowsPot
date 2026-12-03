@@ -12,5 +12,5 @@
 ## 3. Check
 
 - [x] 3.1 `node --test` passes; the fixture change for Purpinator is on purpose
-- [ ] 3.2 Page checked at 375 px and desktop; CHANGELOG
-- [ ] 3.3 Adversarial review
+- [x] 3.2 Page checked at 375 px and desktop; CHANGELOG
+- [x] 3.3 Adversarial review

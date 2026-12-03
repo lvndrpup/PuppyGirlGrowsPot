@@ -200,3 +200,10 @@ test("Purpinator is an extra now, off to start, dosed by week from GH's chart", 
   assert.deepEqual(Object.values(p.byWeek), [2, 2, 2, 2, 6, 6, 6, 6, 6, 20, 20, 20, 20]);
   assert.ok(!('purpinator' in gh().products));
 });
+
+test("Terpinator is an extra, off to start, dosed by week from GH's chart, flush included", () => {
+  const t = extras.terpinator;
+  assert.equal(t.on, false);
+  assert.equal(t.ppmPerMlGal, null);
+  assert.deepEqual(Object.values(t.byWeek), [5, 5, 5, 5, 10, 10, 15, 15, 25, 25, 25, 25, 25]);
+});

@@ -110,6 +110,15 @@ export function weekTargets(line, intensity) {
 }
 
 /**
+ * weekTargets plus the PPM the switched-on every-fill extras add (to the nearest 10), so adding one on purpose
+ * doesn't read as off target.
+ */
+export function targetsWithExtras(line, intensity, extras, on) {
+  const add = estimatedPpm({ ...line, products: { ...line.products, ...extras } }, extraDoses(line, extras, on), 0);
+  return weekTargets(line, intensity).map(([lo, hi], i) => [lo + Math.round(add[i] / 10) * 10, hi + Math.round(add[i] / 10) * 10]);
+}
+
+/**
  * N, P2O5 and K2O in mg/L (ppm) for one week, as labels list them: mL/gal x g/mL x label % x 10 (mg per g per %)
  * / 3.78541 L per gal. Assumes label percentages are by weight, the usual way.
  */

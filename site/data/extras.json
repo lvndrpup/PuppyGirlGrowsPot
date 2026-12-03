@@ -34,7 +34,7 @@
     "doseBasis": "perFill",
     "stages": ["grow", "bloom"],
     "mixSlot": "beforePh",
-    "note": "Bloom enhancer. GH's chart gives 2–5 mL/gal in grow, 6–15 in bloom weeks 1–5 and 20–30 from bloom week 6; this list uses the low end.",
+    "note": "Bloom enhancer. GH's chart gives 2–5 mL/gal in grow, 6–15 in bloom weeks 1–5 and 20–30 from bloom week 6, through the flush; this list uses the low end.",
     "source": { "label": "GH's Purpinator feed chart", "href": "https://generalhydroponics.com/cdn/shop/files/Purpinator_Feedchart_US_022022-1-1_a25ad96f-2de4-400f-812b-5fdea4fc2090.pdf?v=10859177042387464048" }
   },
   "terpinator": {
