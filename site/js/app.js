@@ -65,6 +65,8 @@ function update() {
 function buildSetup() {
   $('lineName').textContent = `${line.name} · for ${line.medium}`;
 
+  // A closed <details> stays hidden when printed, so open the full chart first.
+  addEventListener('beforeprint', () => { document.querySelector('details.full').open = true; });
   document.querySelectorAll('input[name=intensity]').forEach((input) => {
     input.checked = input.value === settings.intensity;
     input.disabled = !line.schedules[input.value];

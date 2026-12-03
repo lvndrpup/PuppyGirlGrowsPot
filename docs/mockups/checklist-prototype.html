@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist prototype with three skins (throwaway)</title>
+<style>
+  /* Paw cursor for mouse users only; phones never see it. Hotspot at the toe tips. */
+  @media (pointer: fine) {
+    html, button, label, .item { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Cg fill='%23c2307a' stroke='white' stroke-width='3'%3E%3Cellipse cx='32' cy='42' rx='13' ry='11'/%3E%3Ccircle cx='15' cy='27' r='6.5'/%3E%3Ccircle cx='25' cy='16' r='6.5'/%3E%3Ccircle cx='39' cy='16' r='6.5'/%3E%3Ccircle cx='49' cy='27' r='6.5'/%3E%3C/g%3E%3C/svg%3E") 14 6, pointer; }
+  }
+  body { margin: 0; padding: 1.2rem; background: #ecebf2; font-family: system-ui, sans-serif; color: #222; }
+  .wrap { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+  .side { max-width: 34ch; font-size: .9rem; line-height: 1.5; color: #444; }
+  .side h1 { font-size: 1.15rem; color: #222; margin: 0 0 .4rem; }
+  .skins { display: flex; gap: .4rem; flex-wrap: wrap; margin: .8rem 0; }
+  .skins button { font: inherit; padding: .5rem .8rem; border-radius: 999px; border: 2px solid #c9bff0; background: #fff; }
+  .skins button[aria-pressed=true] { background: #6d4fd8; color: #fff; border-color: #6d4fd8; }
+  .phone { width: 360px; height: 740px; border: 9px solid #1d1d1f; border-radius: 34px; overflow: auto; position: relative; }
+
+  /* ----- shared structure ----- */
+  .app { min-height: 100%; padding: 14px; box-sizing: border-box; }
+  .brand { font-weight: 900; font-size: 20px; text-align: center; }
+  .tag { font-size: 11px; text-align: center; margin: 2px 0 12px; }
+  .panel { margin-bottom: 10px; }
+  .panel-title { display: none; }
+  .stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stepper button { width: 48px; height: 48px; font-size: 22px; flex: none; }
+  .wk { text-align: center; } .wk b { display: block; font-size: 21px; } .wk span { font-size: 12px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  .chips button { padding: 7px 11px; font-size: 13px; }
+  .progress { height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0 10px; }
+  .progress i { display: block; height: 100%; width: 0; transition: width .25s; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 12px; margin-bottom: 7px; font-size: 15px; user-select: none; }
+  .item .box { width: 26px; height: 26px; flex: none; display: grid; place-items: center; font-size: 15px; font-weight: 900; }
+  .item b { margin-left: auto; font-size: 17px; white-space: nowrap; }
+  .item.done { opacity: .5; } .item.done .nm { text-decoration: line-through; }
+  .ph { text-align: center; font-size: 13px; font-weight: 700; margin: 4px 0 10px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-top: 6px; }
+  .ppm { padding: 6px 10px; font-weight: 700; color: #fff; }
+  .reset { font-size: 12px; padding: 6px 10px; }
+  .b88s { display: none; }
+
+  /* ----- skin: Grow Quest ----- */
+  .quest { font-family: "Trebuchet MS", system-ui; color: #2d2250;
+    background: radial-gradient(circle at 10% 0, #ffd3e1, transparent 40%), radial-gradient(circle at 100% 25%, #c6f5d6, transparent 40%), radial-gradient(circle at 50% 100%, #dcd0ff, transparent 50%), #f8f7ff; }
+  .quest .brand { background: linear-gradient(90deg, #6d4fd8, #e0569b, #2fa98f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .quest .tag { color: #5f5582; }
+  .quest .panel { background: #ffffffd9; border-radius: 22px; padding: 12px; box-shadow: 0 6px 18px #6d4fd826; }
+  .quest button { border: 2px solid #e3dcff; background: #fff; border-radius: 999px; color: inherit; font-family: inherit; }
+  .quest .stepper button { background: radial-gradient(circle at 35% 30%, #fff, #e6d6ff); border: 0; box-shadow: 0 2px 5px #0002; }
+  .quest .chips button[aria-pressed=true] { background: linear-gradient(#fff8, #fff0), #a391f7; color: #fff; border-color: #6d4fd8; }
+  .quest .progress { background: #efeaff; } .quest .progress i { background: linear-gradient(90deg, #63d7be, #a391f7); }
+  .quest .item { border-radius: 999px; background: linear-gradient(#ffffffa0, #ffffff10), var(--c); box-shadow: inset 0 2px 2px #fff9, 0 2px 4px #0001; }
+  .quest .item .box { border-radius: 50%; background: #fff; }
+  .quest .item.done .box { background: #2b8a74; color: #fff; }
+  .quest .ph { color: #6d4fd8; }
+  .quest .ppm { background: #2b8a74; border-radius: 999px; } .quest .ppm.out { background: #c2307a; }
+
+  /* ----- skin: Old Web ----- */
+  .web { font-family: "Trebuchet MS", system-ui; color: #222; background-color: #241a4d;
+    background-image: radial-gradient(#ffffff45 1px, transparent 1.5px), radial-gradient(#c9b9ff40 1px, transparent 1.5px);
+    background-size: 30px 30px, 47px 53px; background-position: 0 0, 13px 19px; }
+  .web .brand { color: #ffd6f5; text-shadow: 2px 2px 0 #6d4fd8; }
+  .web .tag { color: #cfc3ff; }
+  .web .panel { background: #f3effe; border: 2px solid; border-color: #fff #6b5aa8 #6b5aa8 #fff; }
+  .web .panel-title { display: flex; justify-content: space-between; background: linear-gradient(90deg, #8b6ff0, #e98cc0); color: #fff; font: 700 12px/1 system-ui; padding: 5px 7px; }
+  .web .panel-body { padding: 9px; }
+  .web button { background: #e6e0fa; border: 2px solid; border-color: #fff #8a7cc0 #8a7cc0 #fff; border-radius: 0; font-family: inherit; color: #222; }
+  .web button:active, .web button[aria-pressed=true] { border-color: #8a7cc0 #fff #fff #8a7cc0; background: #d6ccf7; font-weight: 700; }
+  .web .progress { background: #fff; border: 1px solid #8a7cc0; border-radius: 0; height: 14px; }
+  .web .progress i { background: repeating-linear-gradient(90deg, #6d4fd8 0 10px, transparent 10px 12px); }
+  .web .item { background: #fff; border: 1px solid #c9bdf0; border-left: 10px solid var(--c); padding: 10px; }
+  .web .item .box { border: 2px solid; border-color: #8a7cc0 #fff #fff #8a7cc0; background: #fff; }
+  .web .item.done .box { color: #2b8a74; }
+  .web .ph { color: #6d4fd8; }
+  .web .ppm { background: #2b8a74; } .web .ppm.out { background: #c2307a; }
+  .web .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+  .web .b88 { width: 88px; height: 31px; display: grid; place-items: center; font: 700 8px/1.05 "Courier New", monospace; text-align: center; border: 1px solid #fff; }
+
+  /* ----- skin: Blend (Quest bubbles inside old-web windows) ----- */
+  .blend { font-family: "Trebuchet MS", system-ui; color: #2d2250; background-color: #f6f2ff;
+    background-image: radial-gradient(#a391f733 1.2px, transparent 1.6px); background-size: 22px 22px; }
+  .blend .brand { color: #6d4fd8; text-shadow: 2px 2px 0 #ffd3e1; }
+  .blend .tag { color: #5f5582; }
+  .blend .panel { background: #fff; border: 2px solid #2d2250; border-radius: 14px; box-shadow: 4px 4px 0 #2d2250; overflow: hidden; }
+  .blend .panel-title { display: flex; justify-content: space-between; background: #ffd3e1; border-bottom: 2px solid #2d2250; font: 700 12px/1 system-ui; padding: 6px 9px; }
+  .blend .panel-body { padding: 10px; }
+  .blend button { border: 2px solid #2d2250; background: #fff; border-radius: 999px; box-shadow: 2px 2px 0 #2d2250; font-family: inherit; color: inherit; }
+  .blend button:active { transform: translate(2px, 2px); box-shadow: none; }
+  .blend .chips button[aria-pressed=true] { background: #a391f7; color: #fff; }
+  .blend .progress { background: #fff; border: 2px solid #2d2250; height: 12px; } .blend .progress i { background: #63d7be; }
+  .blend .item { border-radius: 14px; border: 2px solid #2d2250; background: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 2px 2px 0 #2d2250; }
+  .blend .item .box { border-radius: 8px; border: 2px solid #2d2250; background: #fff; }
+  .blend .item.done { box-shadow: none; transform: translate(2px, 2px); }
+  .blend .ph { color: #6d4fd8; }
+  .blend .ppm { background: #2b8a74; border-radius: 999px; border: 2px solid #2d2250; } .blend .ppm.out { background: #c2307a; }
+  .blend .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+  .blend .b88 { width: 88px; height: 31px; display: grid; place-items: center; font: 700 8px/1.05 "Courier New", monospace; text-align: center; border: 2px solid #2d2250; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h1>Checklist prototype: tap it</h1>
+    <p>Throwaway, but it works: the real GH schedule with your defaults (Floralicious and Purpinator off). Tap the
+    nutrients as they go in the bucket, change the week with ‹ ›, and pick a volume.</p>
+    <p><b>Try the skins.</b> The real site could keep a switcher like this, remembered per visitor.</p>
+    <div class="skins" id="skins">
+      <button data-skin="quest" aria-pressed="true">Grow Quest</button>
+      <button data-skin="web" aria-pressed="false">Old Web</button>
+      <button data-skin="blend" aria-pressed="false">Blend</button>
+    </div>
+    <p>On a computer, the pointer is a paw. 🐾</p>
+  </div>
+
+  <div class="phone"><div class="app quest" id="app">
+    <div class="brand">PuppyGirl Grows Pot</div>
+    <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+
+    <section class="panel"><div class="panel-title"><span>🗓 week &amp; water</span><span>_ □ ×</span></div><div class="panel-body">
+      <div class="stepper">
+        <button id="prev" aria-label="Previous week">‹</button>
+        <div class="wk"><b id="wkName"></b><span id="wkSub"></span></div>
+        <button id="next" aria-label="Next week">›</button>
+      </div>
+      <div class="chips" id="vols"></div>
+      <div class="chips" id="ints"></div>
+    </div></section>
+
+    <section class="panel"><div class="panel-title"><span>🧪 tonight's mix</span><span>_ □ ×</span></div><div class="panel-body">
+      <div class="progress"><i id="bar"></i></div>
+      <div id="list"></div>
+      <div class="foot"><span id="count"></span><span class="ppm" id="ppm"></span></div>
+      <div class="foot"><span></span><button class="reset" id="reset">start over</button></div>
+    </div></section>
+
+    <div class="b88s">
+      <span class="b88" style="background:#6d4fd8;color:#fff">GROWN IN<br>ROCKWOOL</span>
+      <span class="b88" style="background:#ff9fc8;color:#2d2250">ON<br>NEOCITIES</span>
+    </div>
+  </div></div>
+</div>
+
+<script>
+const LINE = {
+  "id": "general-hydroponics",
+  "name": "General Hydroponics Flora series",
+  "medium": "rockwool",
+  "phTarget": [5.8, 6.2],
+  "notes": [
+    "Target pH 5.8–6.2. Adjust with pH Up / Down.",
+    "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1.",
+    "Autoflowers: repeat grow week 4 until buds appear, then start bloom week 1."
+  ],
+  "links": [
+    { "label": "Calcium basics (Spectrum Analytic)", "href": "https://spectrumanalytic.com/doc/library/articles/ca_basics" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone", "ppm": [400, 500] },
+    { "label": "G2", "stage": "grow", "name": "Early Growth", "ppm": [700, 900] },
+    { "label": "G3", "stage": "grow", "name": "Early Growth", "ppm": [1100, 1400] },
+    { "label": "G4", "stage": "grow", "name": "Late Growth", "ppm": [1200, 1500] },
+    { "label": "B1", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B2", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B3", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B4", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B5", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B6", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B7", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B8", "stage": "bloom", "name": "Ripen", "ppm": [800, 1100] },
+    { "label": "B9", "stage": "bloom", "name": "Flush", "ppm": [0, 200] }
+  ],
+  "products": {
+    "armor-si": { "name": "Armor Si", "color": "#7fb4ff", "ppmPerMlGal": 18, "on": true, "densityGPerMl": 1.3, "analysis": { "K2O": 4 } },
+    "calimagic": { "name": "CALiMAGic", "color": "#ff9f66", "ppmPerMlGal": 125, "on": true, "densityGPerMl": 1.1, "analysis": { "N": 1, "Ca": 5, "Mg": 1.5, "Fe": 0.1 }, "calmag": { "caPpmPerMlGal": 96, "mgPpmPerMlGal": 29 } },
+    "floramicro": { "name": "FloraMicro", "color": "#9b7ff7", "ppmPerMlGal": 115, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 5, "K2O": 1, "Ca": 5, "Fe": 0.1, "Mn": 0.05, "Zn": 0.015, "B": 0.01, "Cu": 0.005, "Mo": 0.0008, "Co": 0.0005 } },
+    "floragro": { "name": "FloraGro", "color": "#63d7be", "ppmPerMlGal": 63, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 2, "P2O5": 1, "K2O": 6, "Mg": 0.5, "S": 0.5 } },
+    "florabloom": { "name": "FloraBloom", "color": "#ff9fc8", "ppmPerMlGal": 46, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 0, "P2O5": 5, "K2O": 4, "Mg": 1.5, "S": 1 } },
+    "ripen": { "name": "Ripen", "color": "#ff7c7c", "ppmPerMlGal": 32, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 0.5, "P2O5": 7, "K2O": 6, "Mg": 0.25, "S": 0.3, "Cl": 0.75 } },
+    "liquid-koolbloom": { "name": "Liquid KoolBloom", "color": "#b9f7d8", "ppmPerMlGal": 53, "on": true, "densityGPerMl": 1.15, "analysis": { "P2O5": 10, "K2O": 10, "Mg": 0.1, "S": 0.1 } },
+    "floralicious-plus": { "name": "Floralicious Plus", "color": "#ffe88a", "ppmPerMlGal": 0, "on": false, "densityGPerMl": 1.1, "analysis": { "N": 2, "P2O5": 0.8, "K2O": 0.02 } },
+    "purpinator": { "name": "Purpinator", "color": "#c6a7ff", "ppmPerMlGal": 29, "on": false, "densityGPerMl": 1.05, "analysis": { "N": 0, "P2O5": 2, "K2O": 4 } },
+    "rapid-start": { "name": "Rapid Start", "color": "#7cff9e", "ppmPerMlGal": 38, "on": true, "densityGPerMl": 1.05, "analysis": { "N": 1, "P2O5": 0.5, "K2O": 1, "Mo": 0.001 } }
+  },
+  "mixOrder": ["armor-si", "calimagic", "floramicro", "floragro", "florabloom", "ripen", "liquid-koolbloom", "floralicious-plus", "purpinator", "ph", "rapid-start"],
+  "schedules": {
+    "light": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1, 1, 0, 0],
+      "floramicro": [1.7, 2.8, 3.8, 4.7, 3.8, 3.8, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 0],
+      "floragro": [1.7, 3.8, 5.7, 5.7, 3.8, 3.8, 4, 4, 4, 2, 2.3, 1.3, 0],
+      "florabloom": [1.7, 1.9, 2.8, 3.8, 5.7, 5.7, 5.3, 5.3, 5.3, 2.7, 2.7, 2, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.8, 0, 0],
+      "floralicious-plus": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "medium": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1, 1, 0, 0],
+      "floramicro": [1.9, 2.8, 4.7, 5.7, 4.7, 4.7, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 0],
+      "floragro": [1.9, 4.7, 5.7, 6.6, 3.8, 3.8, 4.7, 4.7, 4.7, 2.3, 2.3, 1.5, 0],
+      "florabloom": [1.9, 2.3, 2.8, 3.8, 6.6, 6.6, 6.1, 6.1, 6.1, 2.8, 2.8, 2.3, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.9, 0, 0],
+      "floralicious-plus": [0, 1, 1, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "aggressive": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, 0],
+      "floramicro": [2.5, 3.8, 5.7, 7.6, 5.7, 5.7, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 0],
+      "floragro": [2.5, 5.5, 7.6, 8.5, 4.7, 4.7, 5.7, 5.7, 5.7, 2.8, 2.8, 1.9, 0],
+      "florabloom": [2.5, 2.8, 3.8, 4.7, 8.5, 8.5, 7.6, 7.6, 7.6, 3.8, 3.8, 2.8, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 0, 0],
+      "floralicious-plus": [0, 1, 1.5, 2, 2, 2, 2, 2, 1.5, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    }
+  }
+};
+const state = { week: 5, intensity: 'medium', gal: 5, done: new Set() };
+const $ = (id) => document.getElementById(id);
+const on = Object.keys(LINE.products).filter((id) => LINE.products[id].on);
+const fmt = (n) => (n >= 10 ? n.toFixed(1) : n.toFixed(2)).replace(/\.?0+$/, '');
+
+function render() {
+  const w = LINE.weeks[state.week];
+  $('wkName').textContent = `${w.stage === 'grow' ? 'Grow' : 'Bloom'} week ${w.label.slice(1)}`;
+  $('wkSub').textContent = `${w.name.toLowerCase()} · ${state.intensity} feed`;
+  const sched = LINE.schedules[state.intensity];
+  const steps = [];
+  for (const id of LINE.mixOrder) {
+    if (id === 'ph') { if (steps.length) steps.push({ ph: true }); continue; }
+    if (!on.includes(id) || !sched[id][state.week]) continue;
+    steps.push({ id, name: LINE.products[id].name, color: LINE.products[id].color, ml: sched[id][state.week] * state.gal });
+  }
+  const items = steps.filter((s) => !s.ph);
+  $('list').replaceChildren(...steps.map((s, i) => {
+    const d = document.createElement('div');
+    if (s.ph) { d.className = 'ph'; d.textContent = `💧 now pH to ${LINE.phTarget[0]}–${LINE.phTarget[1]}`; return d; }
+    const done = state.done.has(s.id);
+    d.className = `item${done ? ' done' : ''}`; d.style.setProperty('--c', s.color);
+    d.setAttribute('role', 'checkbox'); d.setAttribute('aria-checked', done); d.tabIndex = 0;
+    d.innerHTML = `<span class="box">${done ? '✓' : ''}</span><span class="nm"></span><b>${fmt(s.ml)} mL</b>`;
+    d.querySelector('.nm').textContent = s.name;
+    const toggle = () => { done ? state.done.delete(s.id) : state.done.add(s.id); render(); };
+    d.onclick = toggle; d.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };
+    return d;
+  }));
+  const n = items.filter((s) => state.done.has(s.id)).length;
+  $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
+  $('count').textContent = items.length ? (n === items.length ? 'all in! 🎉' : `${n} of ${items.length} in`) : 'plain pH-adjusted water';
+  const ppm = Math.round(12 + on.reduce((s, id) => s + sched[id][state.week] * LINE.products[id].ppmPerMlGal, 0));
+  const [lo, hi] = w.ppm;
+  $('ppm').textContent = `≈ ${ppm} ppm ${ppm >= lo && ppm <= hi ? '✓' : '·'} ${lo}–${hi}`;
+  $('ppm').className = `ppm${ppm >= lo && ppm <= hi ? '' : ' out'}`;
+  chips('vols', [[0.264, '1 L'], [1, '1 gal'], [5, '5 gal'], [10, '10 gal']], state.gal, (v) => { state.gal = v; });
+  chips('ints', [['light', 'light'], ['medium', 'medium'], ['aggressive', 'aggressive']], state.intensity, (v) => { state.intensity = v; state.done.clear(); });
+  $('prev').disabled = state.week === 0; $('next').disabled = state.week === LINE.weeks.length - 1;
+}
+function chips(id, opts, cur, set) {
+  $(id).replaceChildren(...opts.map(([v, label]) => {
+    const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', v === cur);
+    b.onclick = () => { set(v); render(); }; return b;
+  }));
+}
+$('prev').onclick = () => { state.week--; state.done.clear(); render(); };
+$('next').onclick = () => { state.week++; state.done.clear(); render(); };
+$('reset').onclick = () => { state.done.clear(); render(); };
+document.querySelectorAll('#skins button').forEach((b) => b.onclick = () => {
+  $('app').className = `app ${b.dataset.skin}`;
+  document.querySelectorAll('#skins button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+render();
+</script>
+</body>
+</html>

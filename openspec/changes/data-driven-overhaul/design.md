@@ -127,12 +127,17 @@ with `"type": "module"` and no dependencies lets Node import them in tests.
 - System font stack instead of Google Fonts.
 
 ### Look
-Chosen on 2026-12-02 from `docs/mockups/style-directions.html`: **C, "Grow Quest"**, kept tasteful: the original
-header tagline, a single 88×31 Neocities button, and no ticker, animated sparkles or extra puppy jokes (Lavender
-found those over the top). It was picked as the default while Lavender looked at the
-preview, because it reads best on a phone. All of it is in `site/css/site.css`, so moving to A or B is a
-stylesheet change. Weeks sit on a path from seed to flush, the current week glows, the mix is numbered bubbles,
-and the full chart is behind a "show the whole chart" button.
+**"Blend" in the Lavender teal palette**, picked by Lavender on 2026-12-03 after the phone prototypes in
+`docs/mockups/feed-prototype.html` (an earlier pick, Grow Quest from `docs/mockups/style-directions.html`, was
+replaced). Blend puts soft pastel bubbles inside old-web windows: thick ink outlines, flat offset shadows, a dotted
+page, and each card's heading as a title bar. Palette: page `#eee8ff` with `#9d86f055` dots, ink `#35296e`,
+teal shadows `#3fb3a6`, selected `#7a5ce6`, title bars `#b8ebe4` → `#e2d8ff`. Bottle colours stay as they are
+in the line data. Mouse users get a paw-print pointer (`pointer: fine` only). Kept tasteful: the original header
+tagline, no ticker, animated sparkles or extra puppy jokes (Lavender found those over the top), and a plain footer
+with no 88×31 buttons for now; they can come back with the generated assets. All of it is in `site/css/site.css`.
+Weeks sit on a path from seed to flush, the current week is ringed, the mix is numbered bubbles, and the full chart
+is behind a "show the whole chart" button. The prototype's new behaviour (week chart picker, strength nudge,
+tick-off, quick volumes, PPM gauge, N-P-K) is not part of this change; it gets its own.
 
 ### Neocities, as far as the free plan goes
 - **Auto-deploy:** a GitHub Actions workflow runs the tests on every pull request. On a push to `main` it runs
