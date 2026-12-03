@@ -41,6 +41,8 @@ export function loadSettings(line, storage, extras = {}) {
     ppmScale: PPM_SCALES.includes(saved.ppmScale) ? saved.ppmScale : '500',
     medium: line.media.includes(saved.medium) ? saved.medium : line.media[0],
     style: saved.style === 'photo' ? 'photo' : 'auto',
+    // How the solution is used; a medium like DWC that's always recirculating overrides it on the page.
+    watering: saved.watering === 'recirculating' ? 'recirculating' : 'drainToWaste',
     // Strength nudge: 50-150% in steps of 10.
     strength: Number.isInteger(strength) && strength >= 50 && strength <= 150 && strength % 10 === 0 ? strength : 100,
     bucket: cleanVolume(saved.bucket, 3.5),

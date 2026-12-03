@@ -136,3 +136,12 @@ test('meter scale: 500 by default, a saved choice comes back, junk falls back to
     assert.equal(loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': JSON.stringify({ ppmScale: v }) })).ppmScale, '500', String(v));
   }
 });
+
+test('watering: drain to waste by default, remembered, and junk falls back', () => {
+  const store = memoryStorage();
+  const s = loadSettings(gh(), store);
+  assert.equal(s.watering, 'drainToWaste');
+  saveSettings({ ...s, watering: 'recirculating' }, store);
+  assert.equal(loadSettings(gh(), store).watering, 'recirculating');
+  assert.equal(loadSettings(gh(), memoryStorage({ [KEY]: JSON.stringify({ watering: 'sideways' }) })).watering, 'drainToWaste');
+});
