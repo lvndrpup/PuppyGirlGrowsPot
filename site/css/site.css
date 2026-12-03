@@ -77,6 +77,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 .75rem 1.5rem; display: grid
 .adjust:empty { display: none; }
 .adjust { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .8rem; color: var(--muted); line-height: 1.5; }
 .water-has { font-size: .85rem; margin: .5rem 0 .2rem; padding: .5rem .6rem; background: #f1fbf9; border: 2px solid #b8ebe4; border-radius: 10px; }
+.calmag-warn { font-size: .85rem; margin: .5rem 0 .2rem; padding: .5rem .6rem; background: #fff0f5; border: 2px solid #ff9fc8; border-radius: 10px; }
 .error { background: #fff0f5; border: 2px solid var(--pink-deep); color: #7a1446; padding: 1rem; border-radius: var(--radius); font-weight: 600; }
 
 /* ---------- controls ---------- */

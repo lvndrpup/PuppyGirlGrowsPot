@@ -11,7 +11,7 @@
     "hostedBy": "official",
     "units": "mL per US gallon (3.79 L), as printed"
   },
-  "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
+  "media": ["rockwool", "coco", "clay-pebbles", "water-culture", "soil"],
   "ppmScale": 500,
   "targetsFromSchedule": 10,
   "notes": ["GH's 3-part chart: FloraMicro, FloraGro and FloraBloom only.", "PPM targets are worked out from this chart's doses, the same way as the rest of the site, for a 500-scale meter."],

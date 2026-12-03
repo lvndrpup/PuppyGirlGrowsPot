@@ -11,12 +11,11 @@ your browser, and the site works offline once you've visited.
 
 ## Where things stand
 - Built: General Hydroponics Flora 10-part with its add-ons, GH's own Flora 3-part and 6-part charts and CANNA COCO (manufacturer charts), GH's tip on which feed suits you, extras for any line (Hydroguard, FloraKleen, Purpinator, Terpinator, Athena Cleanse, a water conditioner), with a note when two don't go together, light / medium / aggressive schedules and a ±10%
-  strength nudge, bottle switches, quick volumes and your bucket size, tap-water cal-mag adjustment, a PPM gauge,
-  N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool, coco coir, clay pebbles,
-  DWC / NFT) for a sourced pH target and tips, autoflower or photoperiod for the week plan, and drain to waste or recirculating for the watering tips.
+  strength nudge, bottle switches, quick volumes and your bucket size, tap-water cal-mag adjustment and a soft-water
+  cal-mag reminder, a PPM gauge, N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool,
+  coco coir, clay pebbles, DWC / NFT, soil) for a sourced pH target and tips, autoflower or photoperiod for the week plan, and drain to waste or recirculating for the watering tips.
 - Planned: any brand with preset setups ([#1](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/1)), extras
-  outside GH such as water conditioner or algae control ([#2](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/2)),
-  the rest of medium and grow style, such as soil and system schedules ([#3](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/3)).
+  outside GH such as water conditioner or algae control ([#2](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/2)).
 
 ## Working on it
 - Everything the site serves is in `site/`: plain HTML, CSS and JavaScript, no build step.

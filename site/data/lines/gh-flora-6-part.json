@@ -11,7 +11,7 @@
     "hostedBy": "official",
     "units": "mL per US gallon (3.79 L), as printed"
   },
-  "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
+  "media": ["rockwool", "coco", "clay-pebbles", "water-culture", "soil"],
   "ppmScale": 500,
   "targetsFromSchedule": 10,
   "notes": ["GH's 6-part chart: the three base bottles plus CALiMAGic, Floralicious Plus and Liquid KoolBloom. GH says to adjust CALiMAGic as needed: with harder tap water, turn on the hard-water switch.", "PPM targets are worked out from this chart's doses, the same way as the rest of the site, for a 500-scale meter."],
