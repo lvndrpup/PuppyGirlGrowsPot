@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from '../site/js/calc.js';
 import { gh } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -78,4 +78,37 @@ test('typed volume keeps its unit; a bad one falls back to 1 L, never 1 gal', ()
     assert.deepEqual(volumeFromInput(bad, 'gal'), { volume: 1, unit: 'L' }, bad);
     assert.deepEqual(volumeFromInput(bad, 'L'), { volume: 1, unit: 'L' }, bad);
   }
+});
+
+test('strength scales every dose; 100 or left out means as scheduled', () => {
+  const line = gh(); const on = defaultsOn(line); const water = { startPpm: 12, tapAdjust: false };
+  const plain = weekDoses(line, 'medium', on, water);
+  assert.deepEqual(weekDoses(line, 'medium', on, { ...water, strength: 100 }), plain);
+  const hot = weekDoses(line, 'medium', on, { ...water, strength: 120 });
+  for (const id of Object.keys(plain)) plain[id].forEach((d, w) => close(hot[id][w], d * 1.2));
+});
+
+test('strength scales after the tap-water cut, not before', () => {
+  const line = gh(); const on = defaultsOn(line); const water = { startPpm: 300, tapAdjust: true };
+  const cut = weekDoses(line, 'medium', on, water);
+  const hot = weekDoses(line, 'medium', on, { ...water, strength: 150 });
+  for (const id of Object.keys(cut)) cut[id].forEach((d, w) => close(hot[id][w], d * 1.5));
+});
+
+test('a strength that is not a positive number is refused, not guessed', () => {
+  const line = gh(); const on = defaultsOn(line);
+  for (const strength of [0, -10, NaN, '120']) {
+    assert.throws(() => weekDoses(line, 'medium', on, { startPpm: 12, tapAdjust: false, strength }), /strength/);
+  }
+});
+
+test('N-P-K: mL/gal x density x label % x 10 / 3.78541, summed over the bottles that are on', () => {
+  const line = gh();
+  // 1 mL/gal of FloraMicro (5-0-1, 1.15 g/mL) and 2 mL/gal of FloraBloom (0-5-4, 1.15 g/mL)
+  const doses = { floramicro: [1], florabloom: [2] };
+  const [n, p, k] = npk(line, doses, 0);
+  close(n, (1 * 1.15 * 5 * 10) / GAL_TO_L);
+  close(p, (2 * 1.15 * 5 * 10) / GAL_TO_L);
+  close(k, (1 * 1.15 * 1 * 10 + 2 * 1.15 * 4 * 10) / GAL_TO_L);
+  assert.deepEqual(npk(line, {}, 0), [0, 0, 0]);
 });

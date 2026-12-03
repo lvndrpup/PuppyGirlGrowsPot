@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { toLitres, toGallons, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from './calc.js';
 import { loadSettings, saveSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,21 +8,27 @@ const el = (tag, props = {}, ...kids) => {
   node.append(...kids.filter((k) => k !== null && k !== undefined));
   return node;
 };
+const SVG = 'http://www.w3.org/2000/svg';
+const svg = (tag, attrs, parent) => {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  parent?.append(node);
+  return node;
+};
 const round = (n, dp = 1) => (Math.round(n * 10 ** dp) / 10 ** dp).toString();
 const fmtMl = (ml) => (ml >= 100 ? round(ml, 0) : ml >= 10 ? round(ml, 1) : round(ml, 2));
+const weekName = (w) => `${w.stage === 'grow' ? 'Grow' : 'Bloom'} week ${w.label.slice(1)}`;
+// N, P and K series colours, checked for colour-blind separation.
+const NPK = [['N', '#0f9b7a'], ['P', '#6d4fd8'], ['K', '#d9721c']];
+const STAGES = { grow: ['GROW', '#63d7be'], bloom: ['BLOOM', '#ff9fc8'] };
+// Rough starting PPMs for the water quick picks.
+const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
 
 let line;
 let settings;
-const charts = {};
+const done = new Set(); // ingredients ticked off tonight; not remembered between visits
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const store = storage ?? { getItem: () => null, setItem: () => {} };
-
-function weekIcon(week, i) {
-  if (/flush/i.test(week.name)) return '💧';
-  if (/ripen/i.test(week.name)) return '💜';
-  if (week.stage === 'bloom') return '🌸';
-  return i === 0 ? '🌱' : '🌿';
-}
 
 async function loadJson(url) {
   const res = await fetch(url);
@@ -40,144 +46,259 @@ function showError(message) {
 // ---------- state ----------
 
 const onSet = () => new Set(Object.entries(settings.on[line.id]).filter(([, v]) => v).map(([id]) => id));
-const volumeIn = (unit) => (unit === settings.unit ? settings.volume : unit === 'L' ? toLitres(settings.volume) : toGallons(settings.volume));
 const amount = (mlPerGal) => scaledDose(mlPerGal, settings.volume, settings.unit);
-const volumeText = () => `${round(settings.volume, 2)} ${settings.unit === 'gal' ? 'gal' : 'L'}`;
+const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(settings.volume));
+const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
-function current() {
-  const doses = weekDoses(line, settings.intensity, onSet(), { startPpm: settings.startPpm, tapAdjust: settings.tapAdjust });
-  return { doses, ppm: estimatedPpm(line, doses, settings.startPpm) };
-}
-
-function update() {
+function update(focusWeek = false) {
+  // Rebuilt controls carry a data-key so keyboard focus survives the redraw.
+  const key = document.activeElement?.dataset?.key;
   saveSettings(settings, store);
-  const { doses, ppm } = current();
-  renderPath(ppm);
+  const doses = weekDoses(line, settings.intensity, onSet(), {
+    startPpm: settings.startPpm, tapAdjust: settings.tapAdjust, strength: settings.strength,
+  });
+  const ppm = estimatedPpm(line, doses, settings.startPpm);
+  renderWeekChart(ppm);
+  renderFeed();
   renderMix(doses, ppm);
-  renderFullChart(doses, ppm);
+  renderNpk(doses);
   renderWater();
-  renderCharts(doses, ppm);
+  renderIngredients();
+  renderFullChart(doses, ppm);
+  if (focusWeek) $('weekChart').querySelector(`[data-week="${settings.week}"]`)?.focus();
+  else if (key) document.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
 }
 
-// ---------- setup controls (built once) ----------
+function pickWeek(i, focus) {
+  settings.week = i;
+  done.clear();
+  update(focus);
+}
 
-function buildSetup() {
-  $('lineName').textContent = `${line.name} · for ${line.medium}`;
+function chips(host, options, isOn, choose) {
+  $(host).replaceChildren(...options.map(([label, value]) => {
+    const b = el('button', { type: 'button', textContent: label });
+    b.dataset.key = `${host}:${label}`;
+    b.setAttribute('aria-pressed', String(isOn(value)));
+    b.addEventListener('click', () => { choose(value); update(); });
+    return b;
+  }));
+}
 
-  // A closed <details> stays hidden when printed, so open the full chart first.
-  addEventListener('beforeprint', () => { document.querySelector('details.full').open = true; });
-  document.querySelectorAll('input[name=intensity]').forEach((input) => {
-    input.checked = input.value === settings.intensity;
-    input.disabled = !line.schedules[input.value];
-    input.addEventListener('change', () => { settings.intensity = input.value; update(); });
-  });
+// ---------- week chart: the week picker ----------
 
-  const volL = $('volL');
-  const volGal = $('volGal');
-  const showVolumes = () => {
-    volL.value = round(volumeIn('L'), 2);
-    volGal.value = round(volumeIn('gal'), 3);
-  };
-  const onVolume = (unit, input) => {
-    Object.assign(settings, volumeFromInput(input.value, unit));
-    // Mirror into the other field only; leave the one being typed in alone.
-    (unit === 'L' ? volGal : volL).value = unit === 'L' ? round(volumeIn('gal'), 3) : round(volumeIn('L'), 2);
-    update();
-  };
-  volL.addEventListener('input', () => onVolume('L', volL));
-  volGal.addEventListener('input', () => onVolume('gal', volGal));
-  [volL, volGal].forEach((i) => i.addEventListener('change', showVolumes));
-  showVolumes();
+function roundedBar(x, y, w, h, r) {
+  r = Math.min(r, h, w / 2);
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
 
-  const ppmIn = $('startPpm');
-  ppmIn.value = settings.startPpm;
-  ppmIn.addEventListener('input', () => {
-    const n = parseFloat(ppmIn.value);
-    settings.startPpm = Number.isFinite(n) && n >= 0 ? n : 12;
-    update();
-  });
-  ppmIn.addEventListener('change', () => { ppmIn.value = settings.startPpm; });
+function renderWeekChart(ppm) {
+  const weeks = line.weeks;
+  const w = weeks[settings.week];
+  $('wkName').textContent = weekName(w);
+  $('wkSub').textContent = `· ${w.name}`;
 
-  const switches = $('productSwitches');
-  for (const id of line.mixOrder) {
-    if (id === 'ph') continue;
-    const p = line.products[id];
-    const box = el('input', { type: 'checkbox', checked: settings.on[line.id][id] });
-    box.addEventListener('change', () => { settings.on[line.id][id] = box.checked; update(); });
-    switches.append(el('label', { className: 'switch', style: `--c:${p.color}` }, box, el('span', { className: 'dot' }), el('span', { textContent: p.name })));
+  const root = $('weekChart');
+  root.replaceChildren();
+  const max = Math.max(...weeks.map((wk) => wk.ppm[1]), ...ppm) * 1.12;
+  const GAP = 8;
+  const nGrow = weeks.filter((wk) => wk.stage === 'grow').length;
+  const colW = (330 - GAP) / weeks.length;
+  const cx = (i) => i * colW + (i >= nGrow ? GAP : 0);
+  const TOP = 20, H = 86, BASE = TOP + H;
+  const y = (v) => BASE - (v / max) * H;
+
+  for (const [stage, [label, colour]] of Object.entries(STAGES)) {
+    const idx = weeks.map((wk, i) => (wk.stage === stage ? i : -1)).filter((i) => i >= 0);
+    if (!idx.length) continue;
+    const x0 = cx(idx[0]), x1 = cx(idx.at(-1)) + colW, mid = (x0 + x1) / 2, pw = label.length * 7.5 + 16;
+    svg('rect', { x: x0, y: TOP - 4, width: x1 - x0, height: H + 4, rx: 6, fill: colour, 'fill-opacity': 0.22 }, root);
+    svg('path', { d: `M${x0 + 2},17 V10 H${x1 - 2} V17`, fill: 'none', stroke: 'currentColor', 'stroke-opacity': 0.35 }, root);
+    svg('rect', { x: mid - pw / 2, y: 1, width: pw, height: 17, rx: 8.5, fill: colour, stroke: 'currentColor', 'stroke-width': 1.5 }, root);
+    svg('text', { x: mid, y: 13.5, 'text-anchor': 'middle', 'font-weight': 900, 'font-size': 10, 'letter-spacing': 2.5 }, root).textContent = label;
   }
 
-  const names = calmagIds().map((id) => line.products[id].name);
-  $('tapAdjustLabel').textContent = `Adjust ${names.join(' / ') || 'cal-mag'} for my water`;
-  const tap = $('tapAdjust');
-  tap.disabled = names.length === 0;
-  tap.checked = settings.tapAdjust;
-  tap.addEventListener('change', () => { settings.tapAdjust = tap.checked; update(); });
+  // Phase names under the week numbers, one per run of same-named weeks.
+  const short = (n) => n.toLowerCase().replace(' / clone', '').replace(/ (growth|bloom)$/, '');
+  for (let i = 0; i < weeks.length;) {
+    let j = i;
+    while (j + 1 < weeks.length && weeks[j + 1].name === weeks[i].name && weeks[j + 1].stage === weeks[i].stage) j++;
+    const x0 = cx(i) + 1, x1 = cx(j) + colW - 1;
+    svg('path', { d: `M${x0},${BASE + 20} H${x1}`, stroke: 'currentColor', 'stroke-opacity': 0.3 }, root);
+    svg('text', { x: (x0 + x1) / 2, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: 0.8 }, root).textContent = short(weeks[i].name);
+    i = j + 1;
+  }
 
-  $('notes').replaceChildren(
-    ...line.notes.map((n) => el('li', { textContent: n })),
-    ...(line.links || []).map((l) => el('li', {}, el('a', { href: l.href, textContent: l.label, rel: 'noopener' }))),
-  );
+  weeks.forEach((wk, i) => {
+    const x = cx(i), sel = i === settings.week, v = ppm[i], [lo, hi] = wk.ppm;
+    const g = svg('g', {
+      role: 'button', tabindex: 0, 'data-week': i, 'aria-pressed': String(sel),
+      'aria-label': `${weekName(wk)}, ${wk.name}, about ${Math.round(v)} ppm, target ${lo} to ${hi}`,
+    }, root);
+    svg('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': 0.35 }, g);
+    svg('path', { d: roundedBar(x + colW * 0.32, y(v), colW * 0.36, BASE - y(v), 4), fill: 'currentColor' }, g);
+    if (v < lo || v > hi) {
+      svg('text', { x: x + colW / 2, y: y(Math.max(v, hi)) - 3, 'text-anchor': 'middle', 'font-size': 8, class: 'off' }, g).textContent = v > hi ? '▲' : '▼';
+    }
+    svg('text', { x: x + colW / 2, y: BASE + 13, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400, 'font-size': sel ? 11 : 9 }, g).textContent = wk.label.slice(1);
+    if (sel) svg('rect', { x: x + 1, y: TOP - 6, width: colW - 2, height: H + 23, rx: 6, fill: 'none', class: 'sel' }, g);
+    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${Math.round(v)} ppm · target ${lo}–${hi}`;
+    svg('rect', { class: 'hit', x, y: 0, width: colW, height: BASE + 34 }, g);
+    g.addEventListener('click', () => pickWeek(i, false));
+    g.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickWeek(i, true); }
+    });
+  });
+  svg('line', { x1: 0, x2: 330, y1: BASE, y2: BASE, stroke: 'currentColor', 'stroke-opacity': 0.3 }, root);
 }
 
-// ---------- week path ----------
+// ---------- feed: strength, nudge, water ----------
 
-function renderPath(ppm) {
-  const path = $('weekPath');
-  path.replaceChildren(...line.weeks.map((w, i) => {
-    const btn = el('button', {
-      type: 'button',
-      className: `node ${w.stage}${i === settings.week ? ' now' : ''}${i < settings.week ? ' done' : ''}`,
-      title: `${w.label} · ${w.name} · ~${Math.round(ppm[i])} ppm`,
-    }, el('span', { className: 'icon', textContent: weekIcon(w, i), ariaHidden: 'true' }), el('span', { className: 'wk', textContent: w.label }));
-    btn.setAttribute('aria-pressed', String(i === settings.week));
-    btn.setAttribute('aria-label', `${w.stage === 'grow' ? 'Grow' : 'Bloom'} week ${w.label.slice(1)}, ${w.name}`);
-    btn.addEventListener('click', () => { settings.week = i; update(); path.querySelectorAll('button')[i].focus(); });
-    return el('li', {}, btn);
-  }));
-  path.children[settings.week]?.scrollIntoView({ block: 'nearest', inline: 'center' });
+function renderFeed() {
+  chips('ints', ['light', 'medium', 'aggressive'].filter((v) => line.schedules[v]).map((v) => [v, v]),
+    (v) => v === settings.intensity, (v) => { settings.intensity = v; done.clear(); });
+  $('strength').textContent = `${settings.strength}%`;
+  $('cooler').disabled = settings.strength <= 50;
+  $('hotter').disabled = settings.strength >= 150;
+  chips('vols', [['1 L', [1, 'L']], ['1 gal', [1, 'gal']], ['5 gal', [5, 'gal']], ['mine', [settings.bucket, settings.bucketUnit]]],
+    ([v, u]) => v === settings.volume && u === settings.unit, ([v, u]) => { settings.volume = v; settings.unit = u; });
+  const bucket = $('bucket');
+  if (document.activeElement !== bucket) bucket.value = settings.bucket;
+  $('bucketUnit').value = settings.bucketUnit;
+  $('volTxt').textContent = `for ${round(gallons(), 2)} gal · ${round(toLitres(gallons()), 1)} L`;
 }
 
-// ---------- this week's mix ----------
-
-function ppmStatus(est, [lo, hi]) {
-  if (est < lo) return ['low', `below the ${lo}–${hi} target`];
-  if (est > hi) return ['high', `above the ${lo}–${hi} target`];
-  return ['ok', `in the ${lo}–${hi} target ✓`];
-}
+// ---------- tonight's mix ----------
 
 function renderMix(doses, ppm) {
   const w = settings.week;
-  const week = line.weeks[w];
+  const [lo, hi] = line.weeks[w].ppm;
+  const v = ppm[w];
+
+  const gauge = $('gauge');
+  gauge.replaceChildren();
+  const max = Math.max(hi * 1.4, v * 1.05);
+  const gx = (n) => Math.min(330, (n / max) * 330);
+  svg('rect', { x: 0, y: 10, width: 330, height: 12, rx: 6, fill: 'currentColor', 'fill-opacity': 0.1 }, gauge);
+  svg('rect', { x: gx(lo), y: 10, width: Math.max(2, gx(hi) - gx(lo)), height: 12, fill: '#0f9b7a', 'fill-opacity': 0.45 }, gauge);
+  svg('path', { d: `M${gx(v)},8 l-6,-8 h12 z`, fill: 'currentColor', stroke: '#fff', 'stroke-width': 2 }, gauge);
+  svg('rect', { x: gx(v) - 1.5, y: 7, width: 3, height: 18, fill: 'currentColor' }, gauge);
+  gauge.setAttribute('aria-label', `About ${Math.round(v)} ppm against a target of ${lo} to ${hi}`);
+  $('ppmTxt').textContent = `≈ ${Math.round(v)} ppm ${v < lo ? '↓ under' : v > hi ? '↑ over' : '✓ on target'}`;
+  $('ppmTarget').textContent = `target ${lo}–${hi}`;
+
+  const ppmOf = (id) => doses[id][w] * line.products[id].ppmPerMlGal;
+  const total = Object.keys(doses).reduce((s, id) => s + ppmOf(id), 0);
+  $('comp').replaceChildren(...line.mixOrder.filter((id) => doses[id]?.[w] > 0).map((id) => {
+    const share = ppmOf(id) / (total || 1);
+    return el('i', { style: `flex:${share};background:${line.products[id].color}`, title: `${line.products[id].name}: ${Math.round(share * 100)}% of the PPM` });
+  }));
+
   const steps = [];
-  let n = 0;
   for (const id of line.mixOrder) {
     if (id === 'ph') {
-      if (steps.length) steps.push(el('li', { className: 'ph' }, `💧 then measure and adjust pH (${line.phTarget[0]}–${line.phTarget[1]})`));
+      if (steps.length) steps.push({ ph: true });
       continue;
     }
-    const d = doses[id]?.[w];
-    if (!d) continue;
-    const p = line.products[id];
-    const adjusted = settings.tapAdjust && p.calmag ? el('small', { textContent: ' (adjusted for your water)' }) : null;
-    steps.push(el('li', { className: 'chip', style: `--c:${p.color}` },
-      el('span', { className: 'n', textContent: ++n }),
-      el('span', { className: 'name' }, p.name, adjusted),
-      el('b', { textContent: `${fmtMl(amount(d))} mL` })));
+    if (doses[id]?.[w] > 0) steps.push({ id, p: line.products[id], ml: amount(doses[id][w]) });
   }
-  const [cls, text] = ppmStatus(ppm[w], week.ppm);
-  const intensity = settings.intensity[0].toUpperCase() + settings.intensity.slice(1);
-  $('mix').replaceChildren(
-    el('h3', {}, `${week.stage === 'grow' ? 'Grow' : 'Bloom'} week ${week.label.slice(1)} · ${week.name}`),
-    el('p', { className: 'meta', textContent: `${intensity} feed · for ${volumeText()} of water` }),
-    n ? el('ol', { className: 'steps' }, ...steps)
-      : el('p', { className: 'empty', textContent: onSet().size ? 'Nothing to add this week: plain pH-adjusted water.' : 'All your nutrients are switched off. Switch some on in "My nutrients".' }),
-    el('p', { className: `ppm ${cls}` }, el('span', { textContent: `≈ ${Math.round(ppm[w])} ppm` }), ` ${text}`),
-  );
+  const items = steps.filter((s) => !s.ph);
+  $('list').replaceChildren(...steps.map((s) => {
+    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${line.phTarget[0]}–${line.phTarget[1]}` });
+    const ticked = done.has(s.id);
+    const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
+      el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
+      el('span', { className: 'nm' }, s.p.name, settings.tapAdjust && s.p.calmag ? el('small', { textContent: ' (less for your water)' }) : null),
+      el('b', { textContent: `${fmtMl(s.ml)} mL` }));
+    item.dataset.key = `tick:${s.id}`;
+    item.setAttribute('role', 'checkbox');
+    item.setAttribute('aria-checked', String(ticked));
+    const toggle = () => {
+      if (ticked) done.delete(s.id); else done.add(s.id);
+      update();
+    };
+    item.addEventListener('click', toggle);
+    item.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    return item;
+  }));
+  const n = items.filter((s) => done.has(s.id)).length;
+  $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
+  $('count').textContent = !onSet().size ? 'All your ingredients are off. Switch some on in "my ingredients".'
+    : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
+      : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
+}
+
+// ---------- N-P-K ----------
+
+function renderNpk(doses) {
+  const now = npk(line, doses, settings.week);
+  const nonZero = now.filter((x) => x > 0);
+  const base = now[0] > 0 ? now[0] : Math.min(...nonZero);
+  $('npkRatio').textContent = nonZero.length ? now.map((x) => round(x / base, 1)).join(' - ') : '0 - 0 - 0';
+  const top = Math.max(1, ...now);
+  $('npk').replaceChildren(...NPK.flatMap(([label, colour], j) => [
+    el('span', {}, el('i', { className: 'dot', style: `background:${colour}` }), label),
+    el('span', { className: 'bar', style: `width:${(now[j] / top) * 100}%;background:${colour}` }),
+    el('span', { textContent: `${Math.round(now[j])} ppm` }),
+  ]));
+  $('npkLegend').replaceChildren(...NPK.map(([label, colour]) => el('span', {}, el('i', { className: 'dot', style: `background:${colour}` }), label)));
+
+  const root = $('npkChart');
+  root.replaceChildren();
+  const series = line.weeks.map((_, i) => npk(line, doses, i));
+  const H = 100, W = 314, step = W / (line.weeks.length - 1);
+  const max = Math.max(1, ...series.flat()) * 1.1;
+  const x = (i) => i * step, y = (v) => H - (v / max) * H;
+  for (const f of [0.5, 1]) svg('line', { x1: 0, x2: W, y1: y(max * f / 1.1), y2: y(max * f / 1.1), stroke: 'currentColor', 'stroke-opacity': 0.12 }, root);
+  svg('line', { x1: x(settings.week), x2: x(settings.week), y1: 0, y2: H, stroke: '#a391f7', 'stroke-width': 2 }, root);
+  NPK.forEach(([, colour], j) => {
+    svg('polyline', { points: series.map((s, i) => `${x(i)},${y(s[j])}`).join(' '), fill: 'none', stroke: colour, 'stroke-width': 2, 'stroke-linejoin': 'round' }, root);
+    svg('circle', { cx: x(settings.week), cy: y(series[settings.week][j]), r: 4.5, fill: colour, stroke: '#fff', 'stroke-width': 2 }, root);
+  });
+  line.weeks.forEach((wk, i) => {
+    if (i % 2 === 0 || i === settings.week) {
+      svg('text', { x: x(i), y: H + 13, 'text-anchor': 'middle', 'font-weight': i === settings.week ? 800 : 400, 'font-size': 9 }, root).textContent = wk.label;
+    }
+    // Pointer-only shortcut: the week chart above is the keyboard way to pick a week.
+    const g = svg('g', { 'aria-hidden': 'true' }, root);
+    svg('title', {}, g).textContent = `${weekName(wk)}\n${NPK.map(([l], j) => `${l} ≈ ${Math.round(series[i][j])} ppm`).join('\n')}`;
+    svg('rect', { class: 'hit', x: x(i) - step / 2, y: 0, width: step, height: H + 16 }, g);
+    g.addEventListener('click', () => pickWeek(i, false));
+  });
+}
+
+// ---------- water ----------
+
+function renderWater() {
+  const ppmIn = $('startPpm');
+  if (document.activeElement !== ppmIn) ppmIn.value = settings.startPpm;
+  chips('waterPicks', WATER.map(([v, label]) => [label, v]), (v) => v === settings.startPpm, (v) => { settings.startPpm = v; });
+  const ppm = settings.startPpm;
+  $('waterHas').textContent = `Water at ${round(ppm, 0)} ppm has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
+  $('tapAdjust').checked = settings.tapAdjust;
+  const cuts = calmagIds().map((id) => `${line.products[id].name} cut by ${round(tapReduction(settings.startPpm, line.products[id].calmag), 2)} mL per gallon.`);
+  $('tapNote').textContent = settings.tapAdjust ? cuts.join(' ')
+    : 'Rough guides: RO ≈ 12, soft tap ≈ 100, hard tap ≈ 300. Use your meter\'s reading if you have one.';
+}
+
+// ---------- ingredients ----------
+
+function renderIngredients() {
+  $('ingredients').replaceChildren(...line.mixOrder.filter((id) => id !== 'ph').map((id) => {
+    const p = line.products[id];
+    const box = el('input', { type: 'checkbox', checked: settings.on[line.id][id] });
+    box.dataset.key = `on:${id}`;
+    box.addEventListener('change', () => { settings.on[line.id][id] = box.checked; done.delete(id); update(); });
+    return el('label', { className: 'toggle' }, el('i', { className: 'dot', style: `background:${p.color}` }), el('span', { textContent: p.name }), box);
+  }));
 }
 
 // ---------- full chart ----------
+
+function ppmClass(v, [lo, hi]) {
+  return v < lo ? 'low' : v > hi ? 'high' : 'ok';
+}
 
 function renderFullChart(doses, ppm) {
   const head = el('tr', {}, el('th', { scope: 'col', className: 'rowhead', textContent: 'Nutrient' }),
@@ -186,65 +307,65 @@ function renderFullChart(doses, ppm) {
   const target = el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: 'PPM target' }),
     ...line.weeks.map((w) => el('td', { textContent: `${w.ppm[0]}–${w.ppm[1]}` })));
   const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: 'PPM estimate' }),
-    ...ppm.map((v, i) => el('td', { className: ppmStatus(v, line.weeks[i].ppm)[0], textContent: Math.round(v) })));
+    ...ppm.map((v, i) => el('td', { className: ppmClass(v, line.weeks[i].ppm), textContent: Math.round(v) })));
   const rows = line.mixOrder.filter((id) => doses[id]).map((id) => {
     const p = line.products[id];
-    return el('tr', { style: `--c:${p.color}` }, el('th', { scope: 'row', className: 'rowhead' }, el('span', { className: 'dot' }), p.name),
+    return el('tr', { style: `--c:${p.color}` }, el('th', { scope: 'row', className: 'rowhead' }, el('i', { className: 'dot' }), p.name),
       ...doses[id].map((d) => el('td', { textContent: d ? fmtMl(amount(d)) : '–' })));
   });
   $('fullChart').replaceChildren(
-    el('caption', { textContent: `mL for ${volumeText()} of water · ${settings.intensity} feed` }),
+    el('caption', { textContent: `mL for ${volumeText()} of water · ${settings.intensity} feed at ${settings.strength}%` }),
     el('thead', {}, head, target, est),
-    el('tbody', {}, ...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: line.weeks.length + 1, textContent: 'All your nutrients are switched off.' }))])),
+    el('tbody', {}, ...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: line.weeks.length + 1, textContent: 'All your ingredients are switched off.' }))])),
   );
 }
 
-// ---------- water card ----------
+// ---------- controls (built once) ----------
 
-function renderWater() {
-  const ppm = settings.startPpm;
-  $('wfPpm').textContent = round(ppm, 1);
-  $('wfCa').textContent = `${round(ppm * 0.52, 1)} ppm`;
-  $('wfMg').textContent = `${round(ppm * 0.17, 1)} ppm`;
-  const ids = calmagIds();
-  $('wfCut').textContent = ids.length
-    ? ids.map((id) => `${round(tapReduction(ppm, line.products[id].calmag), 2)} mL/gal of ${line.products[id].name}`).join(', ')
-    : 'no cal-mag product in this line';
-}
+function buildControls() {
+  $('lineName').textContent = `${line.name} · for ${line.medium}`;
+  // A closed <details> stays hidden when printed, so open the full chart first.
+  addEventListener('beforeprint', () => { document.querySelector('details.full').open = true; });
 
-// ---------- charts ----------
+  $('cooler').addEventListener('click', () => { settings.strength = Math.max(50, settings.strength - 10); update(); });
+  $('hotter').addEventListener('click', () => { settings.strength = Math.min(150, settings.strength + 10); update(); });
 
-function renderCharts(doses, ppm) {
-  if (!window.Chart) return; // still loading; the load listener draws them
-  const labels = line.weeks.map((w) => w.label);
-  const base = {
-    responsive: true, maintainAspectRatio: false, animation: false,
-    interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, boxHeight: 12, usePointStyle: true } } },
-    scales: { y: { beginAtZero: true } },
-  };
-  const draw = (key, canvasId, datasets, yTitle) => {
-    if (charts[key]) {
-      charts[key].data.datasets = datasets;
-      charts[key].options.scales.y.title.text = yTitle;
-      charts[key].update();
-      return;
-    }
-    charts[key] = new window.Chart($(canvasId), {
-      type: 'line', data: { labels, datasets },
-      options: { ...base, scales: { y: { beginAtZero: true, title: { display: true, text: yTitle } } } },
-    });
-  };
-  draw('ppm', 'ppmChart', [
-    { label: 'Target low', data: line.weeks.map((w) => w.ppm[0]), borderColor: '#b9b0d8', borderDash: [6, 4], pointRadius: 0, fill: false },
-    { label: 'Target high', data: line.weeks.map((w) => w.ppm[1]), borderColor: '#b9b0d8', borderDash: [6, 4], pointRadius: 0, fill: '-1', backgroundColor: '#dcd0ff55' },
-    { label: 'Your estimate', data: ppm.map((v) => Math.round(v)), borderColor: '#e0569b', backgroundColor: '#e0569b', tension: 0.3, pointRadius: 3 },
-  ], 'PPM (500 scale)');
-  draw('dose', 'doseChart', line.mixOrder.filter((id) => doses[id]).map((id) => ({
-    label: line.products[id].name,
-    data: doses[id].map((d) => Number(fmtMl(amount(d)))),
-    borderColor: line.products[id].color, backgroundColor: line.products[id].color, tension: 0.3, pointRadius: 2,
-  })), `mL for ${volumeText()}`);
+  const usingBucket = () => settings.volume === settings.bucket && settings.unit === settings.bucketUnit;
+  $('bucket').addEventListener('input', () => {
+    const n = cleanVolume($('bucket').value, NaN);
+    if (Number.isNaN(n)) return; // keep the last good size while typing
+    const follow = usingBucket();
+    settings.bucket = n;
+    if (follow) settings.volume = n;
+    update();
+  });
+  $('bucket').addEventListener('change', () => { $('bucket').value = settings.bucket; });
+  $('bucketUnit').addEventListener('change', () => {
+    const follow = usingBucket();
+    settings.bucketUnit = $('bucketUnit').value === 'L' ? 'L' : 'gal';
+    if (follow) settings.unit = settings.bucketUnit;
+    update();
+  });
+
+  const ppmIn = $('startPpm');
+  ppmIn.addEventListener('input', () => {
+    const n = parseFloat(ppmIn.value);
+    settings.startPpm = Number.isFinite(n) && n >= 0 ? n : 12;
+    update();
+  });
+  ppmIn.addEventListener('change', () => { ppmIn.value = settings.startPpm; });
+
+  const names = calmagIds().map((id) => line.products[id].name);
+  $('tapAdjustLabel').textContent = `Hard tap water: cut ${names.join(' / ') || 'cal-mag'} by what the water already has`;
+  $('tapAdjust').disabled = names.length === 0;
+  $('tapAdjust').addEventListener('change', () => { settings.tapAdjust = $('tapAdjust').checked; update(); });
+
+  $('reset').addEventListener('click', () => { done.clear(); update(); });
+
+  $('notes').replaceChildren(
+    ...line.notes.map((n) => el('li', { textContent: n })),
+    ...(line.links || []).map((l) => el('li', {}, el('a', { href: l.href, textContent: l.label, rel: 'noopener' }))),
+  );
 }
 
 // ---------- start ----------
@@ -258,14 +379,16 @@ async function start() {
       throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules or mixOrder`);
     }
     settings = loadSettings(line, store);
-    buildSetup();
+    buildControls();
     update();
   } catch (err) {
     console.error(err);
     showError(`The feeding data couldn't load, so there's no chart to show. Check your connection and reload. (${err.message})`);
-    return;
   }
-  if (!window.Chart) window.addEventListener('load', () => update(), { once: true });
 }
 
 start();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Offline mode unavailable:', err));
+}

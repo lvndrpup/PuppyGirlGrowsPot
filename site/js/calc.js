@@ -4,8 +4,8 @@
 export const GAL_TO_L = 3.78541;
 
 // Rough share of calcium and magnesium in tap water's PPM (500 scale), carried over from the original site.
-const TAP_CA_SHARE = 0.52;
-const TAP_MG_SHARE = 0.17;
+export const TAP_CA_SHARE = 0.52;
+export const TAP_MG_SHARE = 0.17;
 
 export const toLitres = (gal) => gal * GAL_TO_L;
 export const toGallons = (l) => l / GAL_TO_L;
@@ -40,10 +40,13 @@ export function tapReduction(startPpm, calmag) {
 /**
  * Doses in mL/gal per week for the products that are on, keyed by product id.
  * With tapAdjust, cal-mag products are lowered by the tap reduction, never below 0.
+ * strength is a percentage of the schedule (100 = as written), for feeding a little hotter or cooler.
  */
-export function weekDoses(line, intensity, on, { startPpm, tapAdjust }) {
+export function weekDoses(line, intensity, on, { startPpm, tapAdjust, strength = 100 }) {
   const schedule = line.schedules[intensity];
   if (!schedule) throw new Error(`No "${intensity}" schedule in ${line.id}`);
+  if (typeof strength !== 'number' || !(strength > 0) || !Number.isFinite(strength)) throw new Error(`Bad strength: ${strength}`);
+  const scale = strength / 100;
   const doses = {};
   for (const id of Object.keys(line.products)) {
     if (!on.has(id)) continue;
@@ -53,7 +56,7 @@ export function weekDoses(line, intensity, on, { startPpm, tapAdjust }) {
     }
     const calmag = line.products[id].calmag;
     const cut = tapAdjust && calmag ? tapReduction(startPpm, calmag) : 0;
-    doses[id] = cut ? scheduled.map((d) => Math.max(0, d - cut)) : [...scheduled];
+    doses[id] = scheduled.map((d) => Math.max(0, d - cut) * scale);
   }
   return doses;
 }
@@ -62,4 +65,15 @@ export function weekDoses(line, intensity, on, { startPpm, tapAdjust }) {
 export function estimatedPpm(line, doses, startPpm) {
   return line.weeks.map((_, w) =>
     Object.entries(doses).reduce((sum, [id, d]) => sum + d[w] * line.products[id].ppmPerMlGal, startPpm));
+}
+
+/**
+ * N, P2O5 and K2O in mg/L (ppm) for one week, as labels list them: mL/gal x g/mL x label % x 10 (mg per g per %)
+ * / 3.78541 L per gal. Assumes label percentages are by weight, the usual way.
+ */
+export function npk(line, doses, week) {
+  return ['N', 'P2O5', 'K2O'].map((key) => Object.entries(doses).reduce((sum, [id, d]) => {
+    const p = line.products[id];
+    return sum + (d[week] * p.densityGPerMl * (p.analysis[key] ?? 0) * 10) / GAL_TO_L;
+  }, 0));
 }

@@ -26,7 +26,7 @@ cheap: adding a brand should mean adding a data file, not editing HTML.
   there.
 - **Neocities, as far as the free plan goes:** auto-deploy from GitHub, works offline, installable to a phone
   home screen, link previews, icons, a themed 404 page, robots.txt and a sitemap.
-- **No third parties.** Chart.js is pinned and served from the site; the two unused PDF libraries and the
+- **No third parties.** Charts are drawn by the site itself (no Chart.js); the two unused PDF libraries and the
   Google Fonts call are removed.
 - **Project setup:** a public GitHub repo, OpenSpec (like Packmate-OS), and agent rules adapted from
   Packmate-OS's `AGENTS.md`.

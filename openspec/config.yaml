@@ -4,8 +4,8 @@ context: |
   Project: PuppyGirl Grows Pot, a hydro nutrient feeding calculator (rockwool), live at
   puppygirlgrowspot.neocities.org. Repo: github.com/lvndrpup/PuppyGirlGrowsPot (public).
   Stack: plain static files in site/, no build step, no npm packages in the site. Vanilla ES modules with a
-  .js extension (Neocities' MIME type for .mjs isn't guaranteed). Chart.js is vendored and pinned in
-  site/js/vendor/. No third-party requests from the page: no CDNs, web fonts from elsewhere, or analytics.
+  .js extension (Neocities' MIME type for .mjs isn't guaranteed). Charts are plain SVG drawn by
+  site/js/app.js, with no chart library. No third-party requests from the page: no CDNs, web fonts from elsewhere, or analytics.
   Hosting: Neocities free plan (no custom domain, no server code, only allowed file types). site/ is deployed
   by .github/workflows/site.yml on every push to main; deploy cleanup is off.
   Data: one JSON file per nutrient line in site/data/lines/, listed in site/data/lines.json. Doses are mL per
