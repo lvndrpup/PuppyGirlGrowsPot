@@ -7,6 +7,8 @@ counts as major, minor and patch for this site.
 ## [Unreleased]
 ### Added
 - A little plant icon on the "how you grow" card.
+- Scrapbook touches: a row of stars under the title, washi tape holding a few cards to the page, a sleepy moon
+  in the footer, and a party popper when everything in tonight's mix is ticked off. Phones get a little less tape.
 
 ### Changed
 - On a wide screen the page is now a dashboard: the week chart and your settings on the left, tonight's mix and its

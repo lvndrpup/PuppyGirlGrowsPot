@@ -59,5 +59,7 @@ Lavender teal palette (`docs/mockups/feed-prototype.html`, design.md "Look").
 Meshy turned the Gemini sheet into 38 separate 1024×1024 PNGs on white (kept outside the repo, too big to commit).
 The nine section-title icons are in `site/icons/icon-*.png`, made with
 `powershell -File docs/mockups/cut-icon.ps1 <in.png> <out.png> 64`: it removes the white page around the outline,
-trims, and saves a square transparent PNG (Windows' built-in imaging, nothing to install). The phase icons,
-stickers, mascot, dividers and tiles aren't used yet.
+trims, and saves a square transparent PNG (Windows' built-in imaging, nothing to install). Add `-Wide` to keep
+the trimmed shape, with the size as the width: that made `tape-*.png` (240 wide) and `divider-stars.png` (480 wide).
+Also used: `sticker-moon.png` (footer) and `icon-party.png` ("all in!"), both 128 px. The phase icons, other
+stickers, mascot, paw divider and tiles aren't used yet; the star tile is too busy behind the cards.

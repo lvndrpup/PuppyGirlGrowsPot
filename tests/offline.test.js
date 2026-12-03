@@ -15,3 +15,10 @@ test('every local file the page loads is in the offline cache list', () => {
   const used = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]);
   for (const f of used) assert.ok(files.includes(f), `index.html loads ${f}, which sw.js doesn't cache`);
 });
+
+test('every image the stylesheet loads is in the offline cache list', () => {
+  const css = readFileSync(site('css/site.css'), 'utf8');
+  const used = [...css.matchAll(/url\("\.\.\/([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(used.length, 'expected the stylesheet to load some images');
+  for (const f of used) assert.ok(files.includes(f), `site.css loads ${f}, which sw.js doesn't cache`);
+});
