@@ -91,3 +91,17 @@ test('a line with only some schedules falls back to one it has', () => {
   const store = memoryStorage({ 'pggp:settings:v1': JSON.stringify({ intensity: 'aggressive' }) });
   assert.equal(loadSettings(one, store).intensity, 'medium');
 });
+
+test('medium and grow style: defaults, saved choices, and junk', () => {
+  const s = loadSettings(gh(), memoryStorage());
+  assert.equal(s.medium, 'rockwool');
+  assert.equal(s.style, 'auto');
+  const store = memoryStorage();
+  saveSettings({ ...s, medium: 'coco', style: 'photo' }, store);
+  const back = loadSettings(gh(), store);
+  assert.equal(back.medium, 'coco');
+  assert.equal(back.style, 'photo');
+  const junk = memoryStorage({ [KEY]: JSON.stringify({ medium: 'soil', style: 'sideways' }) });
+  assert.equal(loadSettings(gh(), junk).medium, 'rockwool');
+  assert.equal(loadSettings(gh(), junk).style, 'auto');
+});

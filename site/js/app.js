@@ -51,7 +51,7 @@ const onSet = () => new Set(Object.entries(settings.on[line.id]).filter(([, v]) 
 const amount = (mlPerGal) => scaledDose(mlPerGal, settings.volume, settings.unit);
 const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(settings.volume));
 const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
-const medium = () => media[line.media[0]];
+const medium = () => media[settings.medium];
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
@@ -64,6 +64,8 @@ function update(focusWeek = false) {
   const ppm = estimatedPpm(line, doses, settings.startPpm);
   renderWeekChart(ppm);
   renderFeed();
+  renderGrow();
+  renderNotes();
   renderMix(doses, ppm);
   renderNpk(doses);
   renderWater();
@@ -332,7 +334,6 @@ function renderFullChart(doses, ppm) {
 // ---------- controls (built once) ----------
 
 function buildControls() {
-  $('lineName').textContent = `${line.name} · for ${medium().name.toLowerCase()}`;
   // A closed <details> stays hidden when printed, so open the full chart first.
   addEventListener('beforeprint', () => { document.querySelector('details.full').open = true; });
 
@@ -371,7 +372,22 @@ function buildControls() {
 
   $('reset').addEventListener('click', () => { done.clear(); update(); });
 
-  renderNotes();
+}
+
+// ---------- how you grow: medium and plant type ----------
+
+const STYLES = [['autoflower', 'auto'], ['photoperiod', 'photo']];
+
+function renderGrow() {
+  chips('media', line.media.map((id) => [media[id].name, id]), (id) => id === settings.medium, (id) => { settings.medium = id; });
+  chips('styles', STYLES, (v) => v === settings.style, (v) => { settings.style = v; });
+  const m = medium();
+  $('lineName').textContent = `${line.name} · for ${m.name}`;
+  $('adjust').replaceChildren(
+    el('li', {}, `pH ${phRange(m.phTarget)} for ${m.name} (${m.confidence} confidence): `, ...m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)])),
+    el('li', { textContent: line.weekPlan[settings.style] }),
+    el('li', { textContent: 'Doses stay the same for every medium.' }),
+  );
 }
 
 // ---------- grow notes ----------
@@ -380,10 +396,8 @@ const link = (l, text = l.label) => el('a', { href: l.href, textContent: text, r
 
 function renderNotes() {
   const m = medium();
-  const sources = m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)]);
   $('notes').replaceChildren(
-    el('li', {}, `Target pH ${phRange(m.phTarget)} for ${m.name.toLowerCase()}. Adjust with pH Up / Down. `,
-      el('small', {}, '(', ...sources, ')')),
+    el('li', { textContent: `Target pH ${phRange(m.phTarget)} for ${m.name}. Adjust with pH Up / Down.` }),
     ...m.notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
     ...line.notes.map((n) => el('li', { textContent: n })),
     ...(line.links || []).map((l) => el('li', {}, link(l))),
@@ -397,8 +411,8 @@ async function start() {
     const lines = await loadJson('data/lines.json');
     if (!Array.isArray(lines) || !lines[0]?.id) throw new Error('data/lines.json lists no nutrient lines');
     [line, media] = await Promise.all([loadJson(`data/lines/${encodeURIComponent(lines[0].id)}.json`), loadJson('data/media.json')]);
-    if (!line?.weeks?.length || !line.products || !line.schedules || !Array.isArray(line.mixOrder) || !line.media?.length) {
-      throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules, mixOrder or media`);
+    if (!line?.weeks?.length || !line.products || !line.schedules || !Array.isArray(line.mixOrder) || !line.media?.length || !line.weekPlan?.auto || !line.weekPlan?.photo) {
+      throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules, mixOrder, media or weekPlan`);
     }
     const unknown = line.media.find((id) => !media?.[id]?.phTarget);
     if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);

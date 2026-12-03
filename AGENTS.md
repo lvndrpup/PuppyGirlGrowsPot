@@ -12,7 +12,8 @@ the `context:` block of `openspec/config.yaml`.
 | The page: setup, switches, this week's mix, chart, water card, charts | `site/index.html`, `site/js/app.js`, `site/css/site.css` |
 | Maths: volume, doses, estimated PPM, tap-water cal-mag adjustment (no DOM) | `site/js/calc.js` |
 | Saved visitor settings (`localStorage`) | `site/js/settings.js` |
-| Nutrient lines: products, colours, PPM factors, mixing order, weeks, schedules | `site/data/lines/*.json`, listed in `site/data/lines.json` |
+| Nutrient lines: products, colours, PPM factors, mixing order, weeks, schedules, week plan | `site/data/lines/*.json`, listed in `site/data/lines.json` |
+| Growing media: pH target, sources, tips | `site/data/media.json` |
 | Offline cache, install, previews, 404, old-link redirect | `site/sw.js`, `site/manifest.webmanifest`, `site/not_found.html`, `site/AutoFlower_Flora_Purpinator_Schedule.html` |
 | Tests, and the pinned live doses | `tests/`, `tests/fixtures/` |
 | Tests on PRs, deploy to Neocities on `main` | `.github/workflows/site.yml` |

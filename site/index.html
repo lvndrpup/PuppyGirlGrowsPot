@@ -48,6 +48,13 @@
     <div class="row"><label class="lbl" for="bucket">my bucket</label><input id="bucket" type="number" min="0" step="0.5" inputmode="decimal"><select id="bucketUnit" aria-label="Bucket unit"><option value="gal">gal</option><option value="L">L</option></select></div>
   </section>
 
+  <section class="card" aria-labelledby="growTitle">
+    <h2 id="growTitle"><span>how you grow</span></h2>
+    <div class="row" role="group" aria-label="Growing medium"><span class="lbl">medium</span><span id="media" class="chips"></span></div>
+    <div class="row" role="group" aria-label="Plants"><span class="lbl">plants</span><span id="styles" class="chips"></span></div>
+    <ul class="adjust" id="adjust" aria-label="Adjustments in effect"></ul>
+  </section>
+
   <section class="card" aria-labelledby="waterTitle">
     <h2 id="waterTitle"><span><img class="ico" src="icons/icon-water-tap.png" alt="" width="64" height="64">your water</span></h2>
     <div class="row"><label class="lbl" for="startPpm">start PPM</label><input id="startPpm" type="number" min="0" step="1" inputmode="numeric"><span id="waterPicks" class="chips"></span></div>
@@ -91,7 +98,6 @@
     <ul>
       <li><b>Other brands</b>: a nutrient line dropdown here, with ready-made setups (#1).</li>
       <li><b>Extras</b>: water conditioner, algae control and the like, as extra bottles (#2).</li>
-      <li><b>Medium</b>: rockwool now; other media and grow styles tune pH and feeds (#3).</li>
     </ul>
   </section>
 
