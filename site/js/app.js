@@ -231,13 +231,15 @@ function renderMix(doses, ppm) {
     return el('i', { style: `flex:${share};background:${bottle(id).color}`, title: `${bottle(id).name}: ${Math.round(share * 100)}% of the PPM` });
   }));
 
+  // Uncut cal-mag doses, so the mix can show what the hard-water cut took off.
+  const full = settings.tapAdjust ? weekDoses(line, settings.intensity, onSet(), { startPpm: 0, tapAdjust: false, strength: settings.strength }) : {};
   const steps = [];
   for (const id of mixOrder()) {
     if (id === 'ph') {
       steps.push({ ph: true }); // dropped below if nothing gets poured
       continue;
     }
-    if (doses[id]?.[w] > 0) steps.push({ id, p: bottle(id), ml: amount(doses[id][w]) });
+    if (doses[id]?.[w] > 0) steps.push({ id, p: bottle(id), ml: amount(doses[id][w]), was: full[id]?.[w] > doses[id][w] ? amount(full[id][w]) : null });
   }
   const items = steps.filter((s) => !s.ph);
   if (!items.length) steps.length = 0;
@@ -251,9 +253,9 @@ function renderMix(doses, ppm) {
     const ticked = done.has(s.id);
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
-      el('span', { className: 'nm' }, s.p.name, settings.tapAdjust && s.p.calmag ? el('small', { textContent: ' (less for your water)' }) : null,
+      el('span', { className: 'nm' }, s.p.name, s.was !== null ? el('small', { className: 'cut', textContent: 'hard water cut' }) : null,
         s.p.ppmPerMlGal === null ? el('small', { textContent: ' (PPM not counted)' }) : null),
-      el('b', { textContent: `${fmtMl(s.ml)} mL` }));
+      el('b', {}, s.was !== null ? el('s', {}, el('span', { className: 'sr-only', textContent: 'usually ' }), `${fmtMl(s.was)}`, el('span', { className: 'sr-only', textContent: ' mL, now ' })) : null, `${fmtMl(s.ml)} mL`));
     item.dataset.key = `tick:${s.id}`;
     item.setAttribute('role', 'checkbox');
     item.setAttribute('aria-checked', String(ticked));
@@ -355,7 +357,7 @@ function renderWater() {
   $('waterHas').textContent = `Water at ${P(ppm)} has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
   $('tapAdjust').checked = settings.tapAdjust;
   const cuts = calmagIds().map((id) => `${line.products[id].name} cut by ${round(tapReduction(settings.startPpm, line.products[id].calmag), 2)} mL per gallon.`);
-  $('tapNote').textContent = settings.tapAdjust ? cuts.join(' ')
+  $('tapNote').textContent = settings.tapAdjust ? `✓ On: ${cuts.join(' ')} Tonight's mix shows the cut.`
     : `Rough guides: RO ≈ ${P(12)}, soft tap ≈ ${P(100)}, hard tap ≈ ${P(300)}. Use your meter's reading if you have one.`;
 }
 
