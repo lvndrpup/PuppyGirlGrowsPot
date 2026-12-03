@@ -1,5 +1,6 @@
 [
-  { "id": "general-hydroponics", "name": "General Hydroponics Flora series" },
-  { "id": "gh-flora-drain-to-waste", "name": "General Hydroponics Flora · GH's drain-to-waste chart" },
+  { "id": "general-hydroponics", "name": "General Hydroponics Flora 10-part (tested here)" },
+  { "id": "gh-flora-6-part", "name": "General Hydroponics Flora 6-part (GH's chart)" },
+  { "id": "gh-flora-3-part", "name": "General Hydroponics Flora 3-part (GH's chart)" },
   { "id": "canna-coco", "name": "CANNA COCO (manufacturer chart)" }
 ]

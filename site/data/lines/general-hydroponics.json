@@ -1,19 +1,26 @@
 {
   "id": "general-hydroponics",
-  "name": "General Hydroponics Flora series",
+  "name": "General Hydroponics Flora 10-part",
   "status": "tested",
   "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
   "ppmScale": 500,
   "targetsFromSchedule": 10,
   "notes": [
     "PPM is on the 500 scale (EC × 500), the scale General Hydroponics' own Flora feed charts print.",
-    "Each week's PPM target is what this schedule mixes to at 100%, plus or minus 10%, not counting your starting water, so it moves with light, medium or aggressive."
+    "Each week's PPM target is what this schedule mixes to at 100%, plus or minus 10%, not counting your starting water, so it moves with light, medium or aggressive.",
+    "This follows GH's 10-part Flora chart, the schedule tested on this site."
   ],
+  "feedGuide": {
+    "light": "GH: light suits more than 5 waterings a day, small pots or blocks (4–6 inch, 1 gal), fast drybacks and lots of small plants (sea of green).",
+    "medium": "GH: medium suits 1–5 waterings a day, 2–5 gal pots, medium drybacks and topped or pinched plants.",
+    "aggressive": "GH: aggressive suits 1 watering a day or less, pots of 5 gal and up, slow drybacks and a few large plants."
+  },
   "weekPlan": {
     "auto": "Autoflowers: repeat grow week 4 until buds appear, then start bloom week 1.",
     "photo": "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1."
   },
   "links": [
+    { "label": "GH's Flora Series 10-part feedchart (PDF)", "href": "https://generalhydroponics.com/cdn/shop/files/FloraSeries-Professional-Feed-Charts.pdf?v=14558743194949069638" },
     { "label": "Calcium basics (Spectrum Analytic)", "href": "https://spectrumanalytic.com/doc/library/articles/ca_basics" }
   ],
   "weeks": [
@@ -40,10 +47,9 @@
     "ripen": { "name": "Ripen", "color": "#ff7c7c", "ppmPerMlGal": 32, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 0.5, "P2O5": 7, "K2O": 6, "Mg": 0.25, "S": 0.3, "Cl": 0.75 } },
     "liquid-koolbloom": { "name": "Liquid KoolBloom", "color": "#b9f7d8", "ppmPerMlGal": 53, "on": true, "densityGPerMl": 1.15, "analysis": { "P2O5": 10, "K2O": 10, "Mg": 0.1, "S": 0.1 } },
     "floralicious-plus": { "name": "Floralicious Plus", "color": "#ffe88a", "ppmPerMlGal": 0, "on": false, "densityGPerMl": 1.1, "analysis": { "N": 2, "P2O5": 0.8, "K2O": 0.02 } },
-    "purpinator": { "name": "Purpinator", "color": "#c6a7ff", "ppmPerMlGal": 29, "on": false, "densityGPerMl": 1.05, "analysis": { "N": 0, "P2O5": 2, "K2O": 4 } },
     "rapid-start": { "name": "Rapid Start", "color": "#7cff9e", "ppmPerMlGal": 38, "on": true, "densityGPerMl": 1.05, "analysis": { "N": 1, "P2O5": 0.5, "K2O": 1, "Mo": 0.001 } }
   },
-  "mixOrder": ["armor-si", "calimagic", "floramicro", "floragro", "florabloom", "ripen", "liquid-koolbloom", "floralicious-plus", "purpinator", "ph", "rapid-start"],
+  "mixOrder": ["armor-si", "calimagic", "floramicro", "floragro", "florabloom", "ripen", "liquid-koolbloom", "floralicious-plus", "ph", "rapid-start"],
   "schedules": {
     "light": {
       "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
@@ -54,7 +60,6 @@
       "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
       "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.8, 0, 0],
       "floralicious-plus": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
-      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
       "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
     },
     "medium": {
@@ -66,7 +71,6 @@
       "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
       "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.9, 0, 0],
       "floralicious-plus": [0, 1, 1, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1, 0, 0, 0],
-      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
       "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
     },
     "aggressive": {
@@ -78,7 +82,6 @@
       "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
       "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 0, 0],
       "floralicious-plus": [0, 1, 1.5, 2, 2, 2, 2, 2, 1.5, 1, 0, 0, 0],
-      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
       "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
     }
   }

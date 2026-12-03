@@ -22,5 +22,31 @@
     "mixSlot": "beforePh",
     "note": "Salt flush. GH's Flora chart uses 10 mL per gallon in the flush week before harvest.",
     "source": { "label": "General Hydroponics Flora chart", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+  },
+  "purpinator": {
+    "name": "Purpinator (Rhizoflora)",
+    "color": "#c6a7ff",
+    "ppmPerMlGal": 29,
+    "on": false,
+    "densityGPerMl": 1.05,
+    "analysis": { "N": 0, "P2O5": 2, "K2O": 4 },
+    "byWeek": { "G1": 2, "G2": 2, "G3": 2, "G4": 2, "B1": 6, "B2": 6, "B3": 6, "B4": 6, "B5": 6, "B6": 20, "B7": 20, "B8": 20, "B9": 20 },
+    "doseBasis": "perFill",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "beforePh",
+    "note": "Bloom enhancer. GH's chart gives 2–5 mL/gal in grow, 6–15 in bloom weeks 1–5 and 20–30 from bloom week 6, through the flush; this list uses the low end.",
+    "source": { "label": "GH's Purpinator feed chart", "href": "https://generalhydroponics.com/cdn/shop/files/Purpinator_Feedchart_US_022022-1-1_a25ad96f-2de4-400f-812b-5fdea4fc2090.pdf?v=10859177042387464048" }
+  },
+  "terpinator": {
+    "name": "Terpinator (Rhizoflora)",
+    "color": "#7bc47f",
+    "ppmPerMlGal": null,
+    "on": false,
+    "byWeek": { "G1": 5, "G2": 5, "G3": 5, "G4": 5, "B1": 10, "B2": 10, "B3": 15, "B4": 15, "B5": 25, "B6": 25, "B7": 25, "B8": 25, "B9": 25 },
+    "doseBasis": "perFill",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "beforePh",
+    "note": "Terpene enhancer. GH's chart: 5 mL/gal in grow, 10 then 15 in early and mid bloom, 25 from bloom week 5 to the flush. Its PPM isn't counted here.",
+    "source": { "label": "GH's Terpinator feed chart", "href": "https://generalhydroponics.com/cdn/shop/files/Terpinator_Feedchart_US_022022-1_8ccc9692-ba1a-4a48-a4cb-c164a979bf3c.pdf?v=13788520590684572693" }
   }
 }

@@ -83,12 +83,13 @@ for (const file of lineFiles()) {
   });
 }
 
+// Purpinator moved to the extras on 2026-12-03, so the line no longer has the live site's Purpinator row.
 test('GH doses equal the live site as of 2025-11-21', () => {
   const live = readJson('tests/fixtures/live-2025-11-21-feeding_schedules.json');
   const liveName = {
     'armor-si': 'Armor Si', calimagic: 'CALiMAGic', floramicro: 'FloraMicro', floragro: 'FloraGro',
     florabloom: 'FloraBloom', ripen: 'Ripen', 'liquid-koolbloom': 'Liquid KoolBloom',
-    'floralicious-plus': 'Floralicious Plus', purpinator: 'Purpinator', 'rapid-start': 'RapidStart',
+    'floralicious-plus': 'Floralicious Plus', 'rapid-start': 'RapidStart',
   };
   const line = gh();
   assert.deepEqual(Object.keys(line.schedules).sort(), Object.keys(live).sort());
@@ -98,9 +99,9 @@ test('GH doses equal the live site as of 2025-11-21', () => {
   }
 });
 
-test('GH starts with Floralicious Plus and Purpinator off, everything else on', () => {
+test('GH starts with Floralicious Plus off, everything else on', () => {
   const off = Object.entries(gh().products).filter(([, p]) => !p.on).map(([id]) => id).sort();
-  assert.deepEqual(off, ['floralicious-plus', 'purpinator']);
+  assert.deepEqual(off, ['floralicious-plus']);
 });
 
 const media = readJson('site/data/media.json');
@@ -141,7 +142,10 @@ for (const [id, x] of Object.entries(extras)) {
     assert.match(x.color, /^#[0-9a-f]{6}$/i, id);
     assert.ok(x.ppmPerMlGal === null || (Number.isFinite(x.ppmPerMlGal) && x.ppmPerMlGal >= 0), `${id}: ppmPerMlGal`);
     assert.equal(typeof x.on, 'boolean', id);
-    assert.ok(Number.isFinite(x.dose) && x.dose > 0, `${id}: dose`);
+    // One dose for every week of its stages, or a dose per week label.
+    if ('byWeek' in x) assert.ok(Object.values(x.byWeek).every((d) => Number.isFinite(d) && d >= 0), `${id}: byWeek`);
+    else assert.ok(Number.isFinite(x.dose) && x.dose > 0, `${id}: dose`);
+    assert.equal('densityGPerMl' in x, 'analysis' in x, `${id}: densityGPerMl and analysis go together`);
     assert.ok(['perFill', 'asNeeded'].includes(x.doseBasis), `${id}: doseBasis`);
     assert.ok(x.stages.length > 0 && x.stages.every((s) => ['grow', 'bloom'].includes(s)), `${id}: stages`);
     assert.ok(['water', 'beforePh', 'afterPh'].includes(x.mixSlot), `${id}: mixSlot`);
@@ -151,20 +155,6 @@ for (const [id, x] of Object.entries(extras)) {
     }
   });
 }
-
-test("GH's drain-to-waste chart equals the PDF as read on 2026-12-03", () => {
-  const chart = readJson('tests/fixtures/gh-simple-drain-to-waste-2026-12-03.json');
-  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
-  assert.deepEqual(Object.keys(line.schedules), ['medium']);
-  const byName = Object.fromEntries(Object.entries(line.products).map(([id, p]) => [p.name, id]));
-  assert.deepEqual(Object.keys(byName).sort(), Object.keys(chart.doses).sort());
-  for (const [name, doses] of Object.entries(chart.doses)) assert.deepEqual(line.schedules.medium[byName[name]], doses, name);
-});
-
-test("GH's drain-to-waste chart starts with CALiMAGic off (GH adds it only for coco or RO water)", () => {
-  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
-  assert.deepEqual(Object.entries(line.products).filter(([, p]) => !p.on).map(([id]) => id), ['calimagic']);
-});
 
 const watering = readJson('site/data/watering.json');
 
@@ -181,7 +171,39 @@ test("a medium's own watering, if it has one, is in watering.json", () => {
   assert.equal(media['water-culture'].watering, 'recirculating');
 });
 
-test("GH's drain-to-waste notes don't compare against GH's printed totals", () => {
-  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
-  for (const n of line.notes) assert.doesNotMatch(n, /GH prints|printed|1\.4/, n);
+test("GH's 3- and 6-part lines equal GH's charts as read on 2026-12-03", () => {
+  const chart = readJson('tests/fixtures/gh-flora-3-and-6-part-2026-12-03.json');
+  for (const parts of ['3', '6']) {
+    const line = readJson(`site/data/lines/gh-flora-${parts}-part.json`);
+    const { source, ...tiers } = chart[`${parts}-part`];
+    assert.equal(line.source.url, source);
+    assert.deepEqual(Object.keys(line.schedules).sort(), Object.keys(tiers).sort());
+    for (const [tier, doses] of Object.entries(tiers)) {
+      const byName = Object.fromEntries(Object.entries(line.schedules[tier]).map(([id, d]) => [line.products[id].name, d]));
+      assert.deepEqual(byName, doses, `${parts}-part ${tier}`);
+    }
+    assert.ok(Object.values(line.products).every((p) => p.on), `${parts}-part: every bottle starts on`);
+  }
+});
+
+test('GH lines have a feed guide for each of their feeds', () => {
+  for (const file of ['general-hydroponics.json', 'gh-flora-3-part.json', 'gh-flora-6-part.json']) {
+    const line = readJson(`site/data/lines/${file}`);
+    assert.deepEqual(Object.keys(line.feedGuide).sort(), Object.keys(line.schedules).sort(), file);
+    for (const g of Object.values(line.feedGuide)) assert.ok(typeof g === 'string' && g.length > 0, file);
+  }
+});
+
+test("Purpinator is an extra now, off to start, dosed by week from GH's chart", () => {
+  const p = extras.purpinator;
+  assert.equal(p.on, false);
+  assert.deepEqual(Object.values(p.byWeek), [2, 2, 2, 2, 6, 6, 6, 6, 6, 20, 20, 20, 20]);
+  assert.ok(!('purpinator' in gh().products));
+});
+
+test("Terpinator is an extra, off to start, dosed by week from GH's chart, flush included", () => {
+  const t = extras.terpinator;
+  assert.equal(t.on, false);
+  assert.equal(t.ppmPerMlGal, null);
+  assert.deepEqual(Object.values(t.byWeek), [5, 5, 5, 5, 10, 10, 15, 15, 25, 25, 25, 25, 25]);
 });

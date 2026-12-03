@@ -62,14 +62,15 @@ export function weekDoses(line, intensity, on, { startPpm, tapAdjust, strength =
 }
 
 /**
- * Doses in mL/gal per week for extras that are on and dosed with every fill: the extra's dose in the weeks whose
- * stage it lists, 0 in the others. As-needed extras aren't part of a week's mix.
+ * Doses in mL/gal per week for extras that are on and dosed with every fill: in the weeks whose stage it lists,
+ * the extra's dose, or with `byWeek` its dose for that week's label (0 for a label it doesn't list); 0 in other
+ * stages. As-needed extras aren't part of a week's mix.
  */
 export function extraDoses(line, extras, on) {
   const doses = {};
   for (const [id, x] of Object.entries(extras)) {
     if (!on[id] || x.doseBasis !== 'perFill') continue;
-    doses[id] = line.weeks.map((w) => (x.stages.includes(w.stage) ? x.dose : 0));
+    doses[id] = line.weeks.map((w) => (!x.stages.includes(w.stage) ? 0 : x.byWeek ? (x.byWeek[w.label] ?? 0) : x.dose));
   }
   return doses;
 }
@@ -106,6 +107,15 @@ export function weekTargets(line, intensity) {
   const est = estimatedPpm(line, weekDoses(line, intensity, on, { startPpm: 0, tapAdjust: false }), 0);
   const r10 = (v) => Math.round(v / 10) * 10;
   return line.weeks.map((w, i) => (est[i] > 0 ? [r10(est[i] * (1 - band / 100)), r10(est[i] * (1 + band / 100))] : w.ppm));
+}
+
+/**
+ * weekTargets plus the PPM the switched-on every-fill extras add (to the nearest 10), so adding one on purpose
+ * doesn't read as off target.
+ */
+export function targetsWithExtras(line, intensity, extras, on) {
+  const add = estimatedPpm({ ...line, products: { ...line.products, ...extras } }, extraDoses(line, extras, on), 0);
+  return weekTargets(line, intensity).map(([lo, hi], i) => [lo + Math.round(add[i] / 10) * 10, hi + Math.round(add[i] / 10) * 10]);
 }
 
 /**
