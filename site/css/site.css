@@ -132,10 +132,18 @@ svg [role=button]:focus-visible .hit { stroke: var(--pink-deep); stroke-width: 2
 .topup p { margin: .2rem 0; }
 .topup .ph { margin: .4rem 0; }
 .topup .lands { font-weight: 700; margin-top: .5rem; }
-.party { width: 2.2rem; height: 2.2rem; vertical-align: middle; margin-left: .3rem; }
+.party { width: 3rem; height: 3rem; vertical-align: middle; margin-left: .3rem; }
+#list { position: relative; }
+.sparkle { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .party:not([hidden]) { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes pop { from { transform: scale(0) rotate(-30deg); } }
+  .sparkle { display: block; position: absolute; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; pointer-events: none; animation: sparkle .8s ease-out forwards; }
+  @keyframes sparkle {
+    0% { transform: scale(.2) rotate(-40deg); opacity: 0; }
+    35% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: translateY(-.8rem) scale(1) rotate(25deg); opacity: 0; }
+  }
 }
 .count { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .85rem; margin: .3rem 0 0; }
 #reset, #copy { font-size: .75rem; min-height: 2rem; }
@@ -179,6 +187,6 @@ footer .moon { display: block; width: 3.5rem; height: auto; margin: 0 auto -.2re
 
 @media print {
   body { background: #fff; }
-  footer, .later, .taped::before, .stars, .party, .full summary, #reset, #copy, #copyFallback, .progress { display: none; }
+  footer, .later, .taped::before, .stars, .party, .sparkle, .full summary, #reset, #copy, #copyFallback, .progress { display: none; }
   .card { box-shadow: none; border-color: #ccc; }
 }

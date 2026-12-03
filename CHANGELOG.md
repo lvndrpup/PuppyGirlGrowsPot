@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- A little sparkle pops over each bottle as you tick it off in tonight's mix, and the party popper for
+  "all in!" is bigger. Both stay still if your device asks for less motion.
+
 ### Changed
 - General Hydroponics Flora's PPM targets now follow its own schedule: each week's target is what the schedule
   mixes to, plus or minus 10%, and it moves with light, medium or aggressive. Before, the targets came from a
