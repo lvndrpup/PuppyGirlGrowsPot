@@ -129,7 +129,7 @@
 
     <section class="panel"><div class="panel-title"><span>🗓 pick a week</span><small>tap any week</small></div>
       <div class="wk"><b id="wkName"></b><span id="wkSub"></span></div>
-      <svg id="weekChart" viewBox="0 0 330 142" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
+      <svg id="weekChart" viewBox="0 0 330 144" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
       <div class="legend" style="margin-top:6px"><span><i style="background:currentColor;border-radius:2px"></i>your mix</span><span><i style="background:#a391f759;border-radius:2px"></i>target</span><span style="color:#c2307a">▲▼</span><span style="margin-left:-8px">off target</span></div>
     </section>
 
@@ -306,14 +306,16 @@ function weekChart() {
   const GAP = 8, nGrow = weeks.filter((w) => w.stage === 'grow').length;
   const colW = (330 - GAP) / weeks.length, cx = (i) => i * colW + (i >= nGrow ? GAP : 0);
   const TOP = 20, H = 86, BASE = TOP + H, y = (v) => BASE - (v / max) * H;
-  const STAGE = { grow: ['🌱 GROW', '#63d7be'], bloom: ['🌸 BLOOM', '#ff9fc8'] };
+  const STAGE = { grow: ['GROW', '#63d7be'], bloom: ['BLOOM', '#ff9fc8'] };
   // stage headers and tinted column backgrounds
   for (const stage of ['grow', 'bloom']) {
     const idx = weeks.map((w, i) => (w.stage === stage ? i : -1)).filter((i) => i >= 0);
     const x0 = cx(idx[0]), x1 = cx(idx.at(-1)) + colW;
     el('rect', { x: x0, y: TOP - 4, width: x1 - x0, height: H + 4, rx: 6, fill: STAGE[stage][1], 'fill-opacity': .22 }, svg);
-    el('text', { x: (x0 + x1) / 2, y: 9, 'text-anchor': 'middle', 'font-weight': 800, 'font-size': 10 }, svg).textContent = STAGE[stage][0];
-    el('path', { d: `M${x0 + 2},17 V13 H${x1 - 2} V17`, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .35 }, svg);
+    el('path', { d: `M${x0 + 2},17 V10 H${x1 - 2} V17`, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .35 }, svg);
+    const pw = STAGE[stage][0].length * 7.5 + 16, mid = (x0 + x1) / 2;
+    el('rect', { x: mid - pw / 2, y: 1, width: pw, height: 17, rx: 8.5, fill: STAGE[stage][1], stroke: 'currentColor', 'stroke-width': 1.5 }, svg);
+    el('text', { x: mid, y: 13.5, 'text-anchor': 'middle', 'font-weight': 900, 'font-size': 10, 'letter-spacing': 2.5 }, svg).textContent = STAGE[stage][0];
   }
   // phase names under the week numbers, one per run of same-named weeks
   const short = (n) => n.toLowerCase().replace(' / clone', '').replace(/ (growth|bloom)$/, '');
