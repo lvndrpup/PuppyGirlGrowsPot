@@ -2,6 +2,7 @@
   "id": "general-hydroponics",
   "name": "General Hydroponics Flora series",
   "medium": "coco coir",
+  "phTarget": [5.8, 6.2],
   "notes": [
     "Target pH 5.8–6.2. Adjust with pH Up / Down.",
     "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1.",

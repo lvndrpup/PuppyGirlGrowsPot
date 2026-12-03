@@ -67,3 +67,11 @@ test('GH starts with Floralicious Plus and Purpinator off, everything else on', 
   const off = Object.entries(gh().products).filter(([, p]) => !p.on).map(([id]) => id).sort();
   assert.deepEqual(off, ['floralicious-plus', 'purpinator']);
 });
+
+for (const file of lineFiles()) {
+  test(`${file}: has a medium and a pH target range`, () => {
+    const line = readJson(`site/data/lines/${file}`);
+    assert.ok(line.medium);
+    assert.ok(Array.isArray(line.phTarget) && line.phTarget.length === 2 && line.phTarget[0] < line.phTarget[1]);
+  });
+}
