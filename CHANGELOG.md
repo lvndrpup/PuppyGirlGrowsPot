@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-03
 ### Added
 - A little plant icon on the "how you grow" card.
 - Scrapbook touches: a row of stars under the title, washi tape holding a few cards to the page, a sleepy moon
@@ -70,6 +72,7 @@ The first numbered release: the rebuilt calculator. The site before it was never
   The doses themselves are unchanged.
 - The water card showed its note twice.
 
-[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/releases/tag/v1.0.0

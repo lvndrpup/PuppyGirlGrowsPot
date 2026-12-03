@@ -1,6 +1,6 @@
 // Offline mode: always load fresh when online, and keep a copy of the calculator for when there is no signal.
 // Each release's new VERSION renames the cache.
-const VERSION = '1.1.0'; // the site's release, from CHANGELOG.md (tests/version.test.js checks they match)
+const VERSION = '1.2.0'; // the site's release, from CHANGELOG.md (tests/version.test.js checks they match)
 const CACHE = `pggp-${VERSION}`;
 const FILES = [
   './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js',
