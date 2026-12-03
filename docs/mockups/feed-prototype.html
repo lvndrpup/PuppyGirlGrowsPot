@@ -439,7 +439,9 @@ const PALETTES = {
   'Soft lilac': {},
   'Dusky lavender': { ink: '#45385f', shade: '#b6a8d6', on: '#6a5a96', page: '#e8e3f1', dots: '#8f80b844', panel: '#fbfaff', title: 'linear-gradient(90deg, #d6cce8, #ece7f5)', brand: '#5e4c8e', 'brand-shadow': '#d6cce8', tag: '#6a5f86' },
   'Midnight lavender': { ink: '#2a2148', shade: '#120c26', on: '#7a5ce6', page: '#2e2452', dots: '#c9b8ff40', panel: '#faf8ff', title: 'linear-gradient(90deg, #c4b2ff, #e4daff)', brand: '#e9e0ff', 'brand-shadow': '#7a5ce6', tag: '#d2c6ff' },
-  'Lavender mint': { ink: '#3d2c78', shade: '#7ccfb8', on: '#7a5ce6', page: '#f0ecff', dots: '#63d7be55', panel: '#fdfcff', title: 'linear-gradient(90deg, #c9f0e2, #e2d8ff)', brand: '#6d4fd8', 'brand-shadow': '#c9f0e2', tag: '#5e6f8a' },
+  'Lavender mint': { ink: '#3d2c78', shade: '#7ccfb8', on: '#7a5ce6', page: '#eee8ff', dots: '#9d86f055', panel: '#fdfcff', title: 'linear-gradient(90deg, #c9f0e2, #e2d8ff)', brand: '#6d4fd8', 'brand-shadow': '#c9f0e2', tag: '#5e6f8a' },
+  'Lavender teal': { ink: '#35296e', shade: '#3fb3a6', on: '#7a5ce6', page: '#eee8ff', dots: '#9d86f055', panel: '#fdfcff', title: 'linear-gradient(90deg, #b8ebe4, #e2d8ff)', brand: '#6d4fd8', 'brand-shadow': '#b8ebe4', tag: '#4d6a7c' },
+  'Lavender cyan': { ink: '#33296e', shade: '#5cc8e6', on: '#7a5ce6', page: '#eee8ff', dots: '#9d86f055', panel: '#fcfdff', title: 'linear-gradient(90deg, #c3eefb, #e2d8ff)', brand: '#6d4fd8', 'brand-shadow': '#c3eefb', tag: '#4d6785' },
   'Lavender candy': { ink: '#4a2b6e', shade: '#ee9fcb', on: '#8a52d6', page: '#f7eeff', dots: '#ff9fc855', panel: '#fffbfe', title: 'linear-gradient(90deg, #ffd3ea, #e0d2ff)', brand: '#8a52d6', 'brand-shadow': '#ffd3ea', tag: '#7a5a8c' },
 };
 $('palettes').replaceChildren(...Object.entries(PALETTES).map(([name, vars], i) => {
@@ -454,6 +456,7 @@ $('palettes').replaceChildren(...Object.entries(PALETTES).map(([name, vars], i) 
   return b;
 }));
 render();
+[...document.querySelectorAll('#palettes button')].find((b) => b.textContent === 'Lavender mint').click();
 </script>
 </body>
 </html>
