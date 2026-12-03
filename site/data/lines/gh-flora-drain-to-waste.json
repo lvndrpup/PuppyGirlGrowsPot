@@ -19,10 +19,10 @@
   "ppmScale": 500,
   "targetsFromSchedule": 10,
   "notes": [
-    "Each week's PPM target here comes from this chart's doses, using PPM readings measured on a 500-scale meter. Go by the gauge.",
+    "PPM targets are worked out from this chart's doses, the same way as the rest of the site, for a 500-scale meter.",
     "GH: add FloraMicro to fresh water first, then CALiMAGic if you use it. GH adds CALiMAGic (5 mL/gal, first two weeks) only for coco or RO water, so it starts off here.",
     "Flush week: GH uses FloraKleen at 10 mL/gal. Switch on the FloraKleen extra to see the dose.",
-    "GH's \"Expert\" chart on the same PDF adds a few more bottles that aren't on this site."
+    "This chart doesn't use Armor Si, Ripen or Purpinator."
   ],
   "weekPlan": {
     "auto": "GH publishes no autoflower chart. For more growth weeks GH says to repeat week 2 or 3 (G2 or G3); for more bloom weeks, repeat week 6 or 7 (B3 or B4).",
