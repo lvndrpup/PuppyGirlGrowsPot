@@ -83,3 +83,11 @@ test('strength and bucket come back, and junk falls back to 100% and 3.5 gal', (
     assert.deepEqual([j.strength, j.bucket, j.bucketUnit], [100, 3.5, 'gal'], String(strength));
   }
 });
+
+test('a line with only some schedules falls back to one it has', () => {
+  const one = { ...gh(), id: 'one-tier', schedules: { medium: gh().schedules.medium } };
+  assert.equal(loadSettings(one, memoryStorage()).intensity, 'medium');
+  // A saved intensity from another line that this one lacks.
+  const store = memoryStorage({ 'pggp:settings:v1': JSON.stringify({ intensity: 'aggressive' }) });
+  assert.equal(loadSettings(one, store).intensity, 'medium');
+});
