@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feed prototype: checklist, charts, N-P-K (throwaway)</title>
+<style>
+  @media (pointer: fine) {
+    html, button, label, .item, [role=button] { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 64 64'%3E%3Cg fill='%23c2307a' stroke='white' stroke-width='3'%3E%3Cellipse cx='32' cy='42' rx='13' ry='11'/%3E%3Ccircle cx='15' cy='27' r='6.5'/%3E%3Ccircle cx='25' cy='16' r='6.5'/%3E%3Ccircle cx='39' cy='16' r='6.5'/%3E%3Ccircle cx='49' cy='27' r='6.5'/%3E%3C/g%3E%3C/svg%3E") 14 6, pointer; }
+  }
+  body { margin: 0; padding: 1.2rem; background: #ecebf2; font-family: system-ui, sans-serif; color: #222; }
+  .wrap { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+  .side { max-width: 36ch; font-size: .9rem; line-height: 1.5; color: #444; }
+  .side h1 { font-size: 1.15rem; color: #222; margin: 0 0 .4rem; }
+  .side li { margin-bottom: .3rem; }
+  .skins { display: flex; gap: .4rem; flex-wrap: wrap; margin: .8rem 0; }
+  .skins button { font: inherit; padding: .5rem .8rem; border-radius: 999px; border: 2px solid #c9bff0; background: #fff; }
+  .skins button[aria-pressed=true] { background: #6d4fd8; color: #fff; border-color: #6d4fd8; }
+  .phone { width: 375px; height: 760px; border: 9px solid #1d1d1f; border-radius: 34px; overflow: auto; }
+  :focus-visible { outline: 3px solid #6d4fd8; outline-offset: 2px; }
+
+  /* ----- shared structure ----- */
+  .app { min-height: 100%; padding: 12px; box-sizing: border-box; font-family: "Trebuchet MS", system-ui; }
+  .brand { font-weight: 900; font-size: 20px; text-align: center; }
+  .tag { font-size: 11px; text-align: center; margin: 2px 0 12px; }
+  .panel { margin-bottom: 10px; }
+  .panel-title { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+  .panel-title small { font-weight: 400; opacity: .75; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .row > .lbl { font-size: 12px; min-width: 62px; opacity: .8; }
+  .row button, .row input, .row select { font: inherit; font-size: 13px; padding: 7px 10px; min-height: 36px; box-sizing: border-box; }
+  .row input { width: 74px; }
+  .wk { margin-bottom: 2px; } .wk b { font-size: 19px; } .wk span { font-size: 12px; opacity: .8; margin-left: 4px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: currentColor; font: 9px system-ui; }
+  .hit { fill: transparent; }
+  .gauge-txt { display: flex; justify-content: space-between; font-size: 12px; margin-top: 2px; }
+  .comp { display: flex; gap: 2px; height: 14px; margin: 8px 0; }
+  .comp i { display: block; border-radius: 4px; min-width: 3px; }
+  .progress { height: 8px; border-radius: 4px; overflow: hidden; margin: 4px 0 8px; background: #0001; }
+  .progress i { display: block; height: 100%; width: 0; transition: width .25s; background: #0f9b7a; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 11px; margin-bottom: 6px; font-size: 15px; user-select: none; }
+  .item .box { width: 24px; height: 24px; flex: none; display: grid; place-items: center; font-weight: 900; }
+  .item b { margin-left: auto; font-size: 17px; white-space: nowrap; }
+  .item.done { opacity: .5; } .item.done .nm { text-decoration: line-through; }
+  .ph { text-align: center; font-size: 13px; font-weight: 700; margin: 2px 0 8px; }
+  .count { font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .npk { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; font-size: 13px; margin-top: 6px; }
+  .npk .bar { height: 10px; border-radius: 0 4px 4px 0; }
+  .npk-big { font-size: 22px; font-weight: 900; letter-spacing: .5px; }
+  .legend { display: flex; gap: 12px; font-size: 12px; margin-bottom: 4px; }
+  .legend i, .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .sw { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid #0001; font-size: 14px; }
+  .sw input { width: 20px; height: 20px; margin-left: auto; accent-color: #6d4fd8; }
+  .later { opacity: .7; font-size: 13px; } .later li { margin: 4px 0; }
+  .note { font-size: 11px; opacity: .75; margin: 4px 0 0; }
+  .b88s { display: none; }
+
+  /* ----- skin: Grow Quest ----- */
+  .quest { color: #2d2250; background: radial-gradient(circle at 10% 0, #ffd3e1, transparent 40%), radial-gradient(circle at 100% 25%, #c6f5d6, transparent 40%), radial-gradient(circle at 50% 100%, #dcd0ff, transparent 50%), #f8f7ff; }
+  .quest .brand { background: linear-gradient(90deg, #6d4fd8, #e0569b, #2fa98f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .quest .panel { background: #ffffffd9; border-radius: 22px; padding: 12px; box-shadow: 0 6px 18px #6d4fd826; }
+  .quest button, .quest input, .quest select { border: 2px solid #e3dcff; background: #fff; border-radius: 999px; color: inherit; }
+  .quest button[aria-pressed=true] { background: #a391f7; color: #fff; border-color: #6d4fd8; }
+  .quest .item { border-radius: 999px; background: linear-gradient(#ffffffa0, #ffffff10), var(--c); }
+  .quest .item .box { border-radius: 50%; background: #fff; }
+  .quest .item.done .box { background: #0f9b7a; color: #fff; }
+
+  /* ----- skin: Old Web ----- */
+  .web { color: #222; background-color: #241a4d; background-image: radial-gradient(#ffffff45 1px, transparent 1.5px), radial-gradient(#c9b9ff40 1px, transparent 1.5px); background-size: 30px 30px, 47px 53px; background-position: 0 0, 13px 19px; }
+  .web .brand { color: #ffd6f5; text-shadow: 2px 2px 0 #6d4fd8; } .web .tag { color: #cfc3ff; }
+  .web .panel { background: #f3effe; border: 2px solid; border-color: #fff #6b5aa8 #6b5aa8 #fff; padding: 0 9px 9px; }
+  .web .panel-title { margin: 0 -9px 8px; background: linear-gradient(90deg, #8b6ff0, #e98cc0); color: #fff; padding: 5px 8px; font-family: system-ui; }
+  .web button, .web input, .web select { background: #e6e0fa; border: 2px solid; border-color: #fff #8a7cc0 #8a7cc0 #fff; border-radius: 0; color: #222; }
+  .web input { background: #fff; border-color: #8a7cc0 #fff #fff #8a7cc0; }
+  .web button[aria-pressed=true] { border-color: #8a7cc0 #fff #fff #8a7cc0; background: #d6ccf7; font-weight: 700; }
+  .web .item { background: #fff; border: 1px solid #c9bdf0; border-left: 10px solid var(--c); }
+  .web .item .box { border: 2px solid; border-color: #8a7cc0 #fff #fff #8a7cc0; }
+  .web .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+
+  /* ----- skin: Blend ----- */
+  .blend { color: #2d2250; background-color: #f6f2ff; background-image: radial-gradient(#a391f733 1.2px, transparent 1.6px); background-size: 22px 22px; }
+  .blend .brand { color: #6d4fd8; text-shadow: 2px 2px 0 #ffd3e1; }
+  .blend .panel { background: #fff; border: 2px solid #2d2250; border-radius: 14px; box-shadow: 4px 4px 0 #2d2250; padding: 0 10px 10px; overflow: hidden; }
+  .blend .panel-title { margin: 0 -10px 8px; background: #ffd3e1; border-bottom: 2px solid #2d2250; padding: 6px 10px; font-family: system-ui; }
+  .blend button, .blend input, .blend select { border: 2px solid #2d2250; background: #fff; border-radius: 999px; box-shadow: 2px 2px 0 #2d2250; color: inherit; }
+  .blend button:active { transform: translate(2px, 2px); box-shadow: none; }
+  .blend button[aria-pressed=true] { background: #a391f7; color: #fff; }
+  .blend .item { border-radius: 14px; border: 2px solid #2d2250; background: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 2px 2px 0 #2d2250; }
+  .blend .item .box { border-radius: 8px; border: 2px solid #2d2250; background: #fff; }
+  .blend .item.done { box-shadow: none; transform: translate(2px, 2px); }
+  .blend .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+  .b88 { width: 88px; height: 31px; display: grid; place-items: center; font: 700 8px/1.05 "Courier New", monospace; text-align: center; border: 2px solid #2d2250; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h1>Feed prototype, round 2</h1>
+    <ul>
+      <li><b>Any week, any time.</b> The week chart is the picker: tap any column to jump there. Each column shows the week's target PPM band and where your mix lands.</li>
+      <li><b>Hotter or cooler.</b> Light / medium / aggressive, plus a strength nudge (−10% / +10%) for when the plant wants more or less.</li>
+      <li><b>Tick off as you pour</b>, <b>quick volumes</b> with your own "my bucket" size, and a <b>PPM gauge</b>.</li>
+      <li><b>N-P-K</b> of tonight's mix, from the bottle labels already in the data, plus how N, P and K shift through the grow.</li>
+      <li><b>Water</b>: your tap water's PPM, quick picks for RO / soft / hard, and the CALiMAGic cut for hard water.</li>
+      <li><b>My bottles</b>: switch off what you don't use; it leaves the list and the charts.</li>
+      <li><b>Later</b>: where other brands (#1), extras (#2) and other media (#3) would slot in.</li>
+    </ul>
+    <div class="skins" id="skins">
+      <button data-skin="quest" aria-pressed="true">Grow Quest</button>
+      <button data-skin="web" aria-pressed="false">Old Web</button>
+      <button data-skin="blend" aria-pressed="false">Blend</button>
+    </div>
+    <p>On a computer, the pointer is a paw. 🐾</p>
+  </div>
+
+  <div class="phone"><div class="app quest" id="app">
+    <div class="brand">PuppyGirl Grows Pot</div>
+    <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+
+    <section class="panel"><div class="panel-title"><span>🗓 pick a week</span><small>tap any column</small></div>
+      <div class="wk"><b id="wkName"></b><span id="wkSub"></span></div>
+      <svg id="weekChart" viewBox="0 0 330 128" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>🪣 feed</span></div>
+      <div class="row"><span class="lbl">strength</span><span id="ints" style="display:contents"></span></div>
+      <div class="row"><span class="lbl">nudge</span><button id="cooler" aria-label="Cooler by 10%">− 10%</button><b id="strength" style="min-width:48px;text-align:center"></b><button id="hotter" aria-label="Hotter by 10%">+ 10%</button></div>
+      <div class="row"><span class="lbl">water</span><span id="vols" style="display:contents"></span></div>
+      <div class="row"><span class="lbl">my bucket</span><input id="bucket" type="number" min="0" step="0.5" inputmode="decimal" aria-label="My bucket size"><select id="bucketUnit" aria-label="Bucket unit"><option>gal</option><option>L</option></select></div>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>🧪 tonight's mix</span><small id="volTxt"></small></div>
+      <svg id="gauge" viewBox="0 0 330 34" role="img"></svg>
+      <div class="gauge-txt"><span id="ppmTxt"></span><span id="ppmTarget"></span></div>
+      <div class="comp" id="comp" role="img"></div>
+      <div class="progress"><i id="bar"></i></div>
+      <div id="list"></div>
+      <div class="count"><span id="count"></span><button id="reset" style="font:inherit;font-size:12px;padding:6px 10px">start over</button></div>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>🌱 N-P-K tonight</span><small>from bottle labels</small></div>
+      <div class="npk-big" id="npkRatio"></div>
+      <div class="npk" id="npk"></div>
+      <p class="note">Estimated ppm of N, P₂O₅ and K₂O, the way labels list them.</p>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>📈 N-P-K through the grow</span><small>tap to pick</small></div>
+      <div class="legend" id="npkLegend"></div>
+      <svg id="npkChart" viewBox="0 0 330 120" role="group" aria-label="N, P and K by week"></svg>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>💧 your water</span></div>
+      <div class="row"><span class="lbl">start PPM</span><input id="startPpm" type="number" min="0" inputmode="numeric" aria-label="Starting water PPM"><span id="waterPicks" style="display:contents"></span></div>
+      <label class="sw" style="border:0"><span>Hard tap water: cut CALiMAGic by what the water already has</span><input type="checkbox" id="tapAdjust"></label>
+      <p class="note" id="tapNote"></p>
+    </section>
+
+    <section class="panel"><div class="panel-title"><span>🧴 my bottles</span><small>off = gone from list &amp; charts</small></div>
+      <div id="bottles"></div>
+    </section>
+
+    <section class="panel later"><div class="panel-title"><span>✨ later</span></div>
+      <ul>
+        <li><b>Other brands</b>: a nutrient line dropdown here, with ready-made setups (#1).</li>
+        <li><b>Extras</b>: water conditioner, algae control and the like, as extra bottles (#2).</li>
+        <li><b>Medium</b>: rockwool now; other media and grow styles tune pH and feeds (#3).</li>
+      </ul>
+    </section>
+
+    <div class="b88s">
+      <span class="b88" style="background:#6d4fd8;color:#fff">GROWN IN<br>ROCKWOOL</span>
+      <span class="b88" style="background:#ff9fc8;color:#2d2250">ON<br>NEOCITIES</span>
+    </div>
+  </div></div>
+</div>
+
+<script>
+const LINE = {
+  "id": "general-hydroponics",
+  "name": "General Hydroponics Flora series",
+  "medium": "rockwool",
+  "phTarget": [5.8, 6.2],
+  "notes": [
+    "Target pH 5.8–6.2. Adjust with pH Up / Down.",
+    "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1.",
+    "Autoflowers: repeat grow week 4 until buds appear, then start bloom week 1."
+  ],
+  "links": [
+    { "label": "Calcium basics (Spectrum Analytic)", "href": "https://spectrumanalytic.com/doc/library/articles/ca_basics" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone", "ppm": [400, 500] },
+    { "label": "G2", "stage": "grow", "name": "Early Growth", "ppm": [700, 900] },
+    { "label": "G3", "stage": "grow", "name": "Early Growth", "ppm": [1100, 1400] },
+    { "label": "G4", "stage": "grow", "name": "Late Growth", "ppm": [1200, 1500] },
+    { "label": "B1", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B2", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B3", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B4", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B5", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B6", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B7", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B8", "stage": "bloom", "name": "Ripen", "ppm": [800, 1100] },
+    { "label": "B9", "stage": "bloom", "name": "Flush", "ppm": [0, 200] }
+  ],
+  "products": {
+    "armor-si": { "name": "Armor Si", "color": "#7fb4ff", "ppmPerMlGal": 18, "on": true, "densityGPerMl": 1.3, "analysis": { "K2O": 4 } },
+    "calimagic": { "name": "CALiMAGic", "color": "#ff9f66", "ppmPerMlGal": 125, "on": true, "densityGPerMl": 1.1, "analysis": { "N": 1, "Ca": 5, "Mg": 1.5, "Fe": 0.1 }, "calmag": { "caPpmPerMlGal": 96, "mgPpmPerMlGal": 29 } },
+    "floramicro": { "name": "FloraMicro", "color": "#9b7ff7", "ppmPerMlGal": 115, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 5, "K2O": 1, "Ca": 5, "Fe": 0.1, "Mn": 0.05, "Zn": 0.015, "B": 0.01, "Cu": 0.005, "Mo": 0.0008, "Co": 0.0005 } },
+    "floragro": { "name": "FloraGro", "color": "#63d7be", "ppmPerMlGal": 63, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 2, "P2O5": 1, "K2O": 6, "Mg": 0.5, "S": 0.5 } },
+    "florabloom": { "name": "FloraBloom", "color": "#ff9fc8", "ppmPerMlGal": 46, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 0, "P2O5": 5, "K2O": 4, "Mg": 1.5, "S": 1 } },
+    "ripen": { "name": "Ripen", "color": "#ff7c7c", "ppmPerMlGal": 32, "on": true, "densityGPerMl": 1.15, "analysis": { "N": 0.5, "P2O5": 7, "K2O": 6, "Mg": 0.25, "S": 0.3, "Cl": 0.75 } },
+    "liquid-koolbloom": { "name": "Liquid KoolBloom", "color": "#b9f7d8", "ppmPerMlGal": 53, "on": true, "densityGPerMl": 1.15, "analysis": { "P2O5": 10, "K2O": 10, "Mg": 0.1, "S": 0.1 } },
+    "floralicious-plus": { "name": "Floralicious Plus", "color": "#ffe88a", "ppmPerMlGal": 0, "on": false, "densityGPerMl": 1.1, "analysis": { "N": 2, "P2O5": 0.8, "K2O": 0.02 } },
+    "purpinator": { "name": "Purpinator", "color": "#c6a7ff", "ppmPerMlGal": 29, "on": false, "densityGPerMl": 1.05, "analysis": { "N": 0, "P2O5": 2, "K2O": 4 } },
+    "rapid-start": { "name": "Rapid Start", "color": "#7cff9e", "ppmPerMlGal": 38, "on": true, "densityGPerMl": 1.05, "analysis": { "N": 1, "P2O5": 0.5, "K2O": 1, "Mo": 0.001 } }
+  },
+  "mixOrder": ["armor-si", "calimagic", "floramicro", "floragro", "florabloom", "ripen", "liquid-koolbloom", "floralicious-plus", "purpinator", "ph", "rapid-start"],
+  "schedules": {
+    "light": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8, 1, 1, 0, 0],
+      "floramicro": [1.7, 2.8, 3.8, 4.7, 3.8, 3.8, 2.7, 2.7, 2.7, 2.7, 2.7, 2.7, 0],
+      "floragro": [1.7, 3.8, 5.7, 5.7, 3.8, 3.8, 4, 4, 4, 2, 2.3, 1.3, 0],
+      "florabloom": [1.7, 1.9, 2.8, 3.8, 5.7, 5.7, 5.3, 5.3, 5.3, 2.7, 2.7, 2, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.8, 0, 0],
+      "floralicious-plus": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "medium": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1.9, 1, 1, 0, 0],
+      "floramicro": [1.9, 2.8, 4.7, 5.7, 4.7, 4.7, 2.8, 2.8, 2.8, 2.8, 2.8, 2.8, 0],
+      "floragro": [1.9, 4.7, 5.7, 6.6, 3.8, 3.8, 4.7, 4.7, 4.7, 2.3, 2.3, 1.5, 0],
+      "florabloom": [1.9, 2.3, 2.8, 3.8, 6.6, 6.6, 6.1, 6.1, 6.1, 2.8, 2.8, 2.3, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1.9, 0, 0],
+      "floralicious-plus": [0, 1, 1, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "aggressive": {
+      "armor-si": [0, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0, 0],
+      "calimagic": [0, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, 0],
+      "floramicro": [2.5, 3.8, 5.7, 7.6, 5.7, 5.7, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8, 0],
+      "floragro": [2.5, 5.5, 7.6, 8.5, 4.7, 4.7, 5.7, 5.7, 5.7, 2.8, 2.8, 1.9, 0],
+      "florabloom": [2.5, 2.8, 3.8, 4.7, 8.5, 8.5, 7.6, 7.6, 7.6, 3.8, 3.8, 2.8, 0],
+      "ripen": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 0],
+      "liquid-koolbloom": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 0, 0],
+      "floralicious-plus": [0, 1, 1.5, 2, 2, 2, 2, 2, 1.5, 1, 0, 0, 0],
+      "purpinator": [0, 0, 0, 0, 0, 1.5, 3, 6, 9, 12, 15, 15, 0],
+      "rapid-start": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+    }
+  }
+};
+const GAL_TO_L = 3.78541;
+const NPK = [['N', 'N', '#0f9b7a'], ['P', 'P2O5', '#6d4fd8'], ['K', 'K2O', '#d9721c']]; // palette checked with the dataviz validator
+const state = { week: 5, intensity: 'medium', strength: 100, gal: 5, bucket: 3.5, bucketUnit: 'gal', startPpm: 12, tapAdjust: false,
+  on: Object.fromEntries(Object.entries(LINE.products).map(([id, p]) => [id, p.on])), done: new Set() };
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.append(e); return e; };
+const fmt = (n) => (n >= 10 ? n.toFixed(1) : n.toFixed(2)).replace(/\.?0+$/, '');
+const ids = () => Object.keys(LINE.products).filter((id) => state.on[id]);
+const weekName = (w) => `${w.stage === 'grow' ? 'Grow' : 'Bloom'} week ${w.label.slice(1)}`;
+
+function tapCut() {
+  const c = LINE.products.calimagic?.calmag;
+  if (!state.tapAdjust || !c) return 0;
+  return Math.max(0, Math.min(state.startPpm * 0.52 / c.caPpmPerMlGal, state.startPpm * 0.17 / c.mgPpmPerMlGal));
+}
+function doses(week) { // mL per gallon
+  const s = LINE.schedules[state.intensity], cut = tapCut(), out = {};
+  for (const id of ids()) {
+    let d = s[id][week];
+    if (LINE.products[id].calmag) d = Math.max(0, d - cut);
+    out[id] = d * state.strength / 100;
+  }
+  return out;
+}
+const ppmOf = (d) => state.startPpm + Object.entries(d).reduce((s, [id, ml]) => s + ml * LINE.products[id].ppmPerMlGal, 0);
+function npkOf(d) { // mg/L of N, P2O5, K2O: mL/gal × g/mL × %/100 × 1000 mg/g ÷ L/gal
+  return NPK.map(([, key]) => Object.entries(d).reduce((s, [id, ml]) => {
+    const p = LINE.products[id]; return s + ml * p.densityGPerMl * ((p.analysis || {})[key] || 0) * 10 / GAL_TO_L;
+  }, 0));
+}
+function roundedBar(x, y, w, h, r) { r = Math.min(r, h, w / 2); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+
+function weekChart() {
+  const svg = $('weekChart'); svg.replaceChildren();
+  const all = LINE.weeks.map((w, i) => ppmOf(doses(i)));
+  const max = Math.max(...LINE.weeks.map((w) => w.ppm[1]), ...all) * 1.08;
+  const H = 104, colW = 330 / LINE.weeks.length, y = (v) => H - (v / max) * H;
+  el('line', { x1: 0, x2: 330, y1: H, y2: H, stroke: 'currentColor', 'stroke-opacity': .3 }, svg);
+  LINE.weeks.forEach((w, i) => {
+    const x = i * colW, sel = i === state.week, v = all[i], [lo, hi] = w.ppm, inBand = v >= lo && v <= hi;
+    const g = el('g', { role: 'button', tabindex: 0, 'aria-pressed': sel, 'aria-label': `${weekName(w)}, about ${Math.round(v)} ppm, target ${lo} to ${hi}` }, svg);
+    if (sel) el('rect', { x: x + 1, y: -4, width: colW - 2, height: H + 26, rx: 6, fill: '#a391f7', 'fill-opacity': .22 }, g);
+    el('rect', { x: x + 3, y: y(hi), width: colW - 6, height: y(lo) - y(hi), rx: 3, fill: w.stage === 'grow' ? '#63d7be' : '#ff9fc8', 'fill-opacity': .45 }, g);
+    el('path', { d: roundedBar(x + colW * .3, y(v), colW * .4, H - y(v), 4), fill: inBand ? '#2d2250' : '#c2307a', stroke: inBand ? 'none' : '#fff', 'stroke-width': 1, 'stroke-dasharray': inBand ? '' : '2 2' }, g);
+    el('text', { x: x + colW / 2, y: H + 14, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400 }, g).textContent = w.label;
+    el('title', {}, g).textContent = `${weekName(w)} · ${w.name}\n≈ ${Math.round(v)} ppm · target ${lo}–${hi}`;
+    el('rect', { class: 'hit', x, y: -4, width: colW, height: H + 26 }, g);
+    const pick = () => { state.week = i; state.done.clear(); render(); };
+    g.onclick = pick; g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+  });
+}
+
+function gauge(v, lo, hi) {
+  const svg = $('gauge'); svg.replaceChildren();
+  const max = Math.max(hi * 1.4, v * 1.05), x = (n) => Math.min(330, (n / max) * 330);
+  el('rect', { x: 0, y: 10, width: 330, height: 12, rx: 6, fill: 'currentColor', 'fill-opacity': .1 }, svg);
+  el('rect', { x: x(lo), y: 10, width: x(hi) - x(lo), height: 12, fill: '#0f9b7a', 'fill-opacity': .45 }, svg);
+  el('path', { d: `M${x(v)},8 l-6,-8 h12 z`, fill: '#2d2250', stroke: '#fff', 'stroke-width': 2 }, svg);
+  el('rect', { x: x(v) - 1.5, y: 7, width: 3, height: 18, fill: '#2d2250' }, svg);
+  svg.setAttribute('aria-label', `About ${Math.round(v)} ppm against a target of ${lo} to ${hi}`);
+}
+
+function npkChart() {
+  const svg = $('npkChart'); svg.replaceChildren();
+  const series = LINE.weeks.map((w, i) => npkOf(doses(i)));
+  const max = Math.max(1, ...series.flat()) * 1.1, H = 100, W = 314, step = W / (LINE.weeks.length - 1);
+  const y = (v) => H - (v / max) * H, x = (i) => i * step;
+  for (const f of [.5, 1]) el('line', { x1: 0, x2: W, y1: y(max * f / 1.1), y2: y(max * f / 1.1), stroke: 'currentColor', 'stroke-opacity': .12 }, svg);
+  el('line', { x1: x(state.week), x2: x(state.week), y1: 0, y2: H, stroke: '#a391f7', 'stroke-width': 2 }, svg);
+  NPK.forEach(([label, , color], j) => {
+    el('polyline', { points: series.map((s, i) => `${x(i)},${y(s[j])}`).join(' '), fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    el('circle', { cx: x(state.week), cy: y(series[state.week][j]), r: 4.5, fill: color, stroke: '#fff', 'stroke-width': 2 }, svg);
+  });
+  LINE.weeks.forEach((w, i) => {
+    if (i % 2 === 0 || i === state.week) el('text', { x: x(i), y: H + 13, 'text-anchor': 'middle', 'font-weight': i === state.week ? 800 : 400 }, svg).textContent = w.label;
+    const g = el('g', { role: 'button', tabindex: -1, 'aria-label': weekName(w) }, svg);
+    el('title', {}, g).textContent = `${weekName(w)}\n` + NPK.map(([l], j) => `${l} ≈ ${Math.round(series[i][j])} ppm`).join('\n');
+    el('rect', { class: 'hit', x: x(i) - step / 2, y: 0, width: step, height: H + 16 }, g);
+    g.onclick = () => { state.week = i; state.done.clear(); render(); };
+  });
+}
+
+function chips(host, opts, cur, set) {
+  $(host).replaceChildren(...opts.map(([v, label]) => {
+    const b = document.createElement('button'); b.textContent = label; b.setAttribute('aria-pressed', v === cur);
+    b.onclick = () => { set(v); render(); }; return b;
+  }));
+}
+
+function render() {
+  const w = LINE.weeks[state.week], [lo, hi] = w.ppm, d = doses(state.week);
+  $('wkName').textContent = weekName(w); $('wkSub').textContent = `· ${w.name}`;
+  weekChart();
+  chips('ints', ['light', 'medium', 'aggressive'].map((v) => [v, v]), state.intensity, (v) => { state.intensity = v; });
+  $('strength').textContent = `${state.strength}%`;
+  const bucketGal = state.bucketUnit === 'L' ? state.bucket / GAL_TO_L : state.bucket;
+  chips('vols', [[1 / GAL_TO_L, '1 L'], [1, '1 gal'], [5, '5 gal'], [bucketGal, '🪣 mine']], state.gal, (v) => { state.gal = v; });
+  $('volTxt').textContent = `for ${fmt(state.gal)} gal · ${fmt(state.gal * GAL_TO_L)} L`;
+
+  const v = ppmOf(d), inBand = v >= lo && v <= hi;
+  gauge(v, lo, hi);
+  $('ppmTxt').textContent = `≈ ${Math.round(v)} ppm ${inBand ? '✓ on target' : v < lo ? '↓ under' : '↑ over'}`;
+  $('ppmTarget').textContent = `target ${lo}–${hi}`;
+  const total = Object.entries(d).reduce((s, [id, ml]) => s + ml * LINE.products[id].ppmPerMlGal, 0);
+  $('comp').replaceChildren(...Object.entries(d).filter(([, ml]) => ml > 0).map(([id, ml]) => {
+    const i = document.createElement('i'), p = LINE.products[id], share = ml * p.ppmPerMlGal / (total || 1);
+    i.style.cssText = `flex:${share};background:${p.color}`; i.title = `${p.name}: ${Math.round(share * 100)}% of the PPM`; return i;
+  }));
+  $('comp').setAttribute('aria-label', 'Share of the PPM by bottle');
+
+  const steps = [];
+  for (const id of LINE.mixOrder) {
+    if (id === 'ph') { if (steps.length) steps.push({ ph: true }); continue; }
+    if (!(id in d) || d[id] <= 0) continue;
+    steps.push({ id, name: LINE.products[id].name, color: LINE.products[id].color, ml: d[id] * state.gal });
+  }
+  const items = steps.filter((s) => !s.ph);
+  $('list').replaceChildren(...steps.map((s) => {
+    const el2 = document.createElement('div');
+    if (s.ph) { el2.className = 'ph'; el2.textContent = `💧 now pH to ${LINE.phTarget[0]}–${LINE.phTarget[1]}`; return el2; }
+    const done = state.done.has(s.id);
+    el2.className = `item${done ? ' done' : ''}`; el2.style.setProperty('--c', s.color);
+    el2.setAttribute('role', 'checkbox'); el2.setAttribute('aria-checked', done); el2.tabIndex = 0;
+    el2.innerHTML = `<span class="box">${done ? '✓' : ''}</span><span class="nm"></span><b>${fmt(s.ml)} mL</b>`;
+    el2.querySelector('.nm').textContent = s.name;
+    const toggle = () => { done ? state.done.delete(s.id) : state.done.add(s.id); render(); };
+    el2.onclick = toggle; el2.onkeydown = (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };
+    return el2;
+  }));
+  const n = items.filter((s) => state.done.has(s.id)).length;
+  $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
+  $('count').textContent = items.length ? (n === items.length ? 'all in! 🎉' : `${n} of ${items.length} in`) : 'plain pH-adjusted water';
+
+  const npk = npkOf(d), base = npk[0] > 0 ? npk[0] : Math.min(...npk.filter((x) => x > 0)) || 1;
+  $('npkRatio').textContent = npk.every((x) => x === 0) ? '0-0-0' : npk.map((x) => (x / base).toFixed(1).replace(/\.0$/, '')).join(' - ');
+  const nmax = Math.max(1, ...npk);
+  $('npk').replaceChildren(...NPK.flatMap(([label, , color], j) => {
+    const a = document.createElement('span'); a.innerHTML = `<span class="dot" style="background:${color}"></span>${label}`;
+    const bar = document.createElement('span'); bar.className = 'bar'; bar.style.cssText = `width:${(npk[j] / nmax) * 100}%;background:${color}`;
+    const b = document.createElement('span'); b.textContent = `${Math.round(npk[j])} ppm`; return [a, bar, b];
+  }));
+  $('npkLegend').innerHTML = NPK.map(([l, , c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('');
+  npkChart();
+
+  $('startPpm').value = state.startPpm; $('tapAdjust').checked = state.tapAdjust;
+  chips('waterPicks', [[10, 'RO'], [100, 'soft tap'], [300, 'hard tap']], state.startPpm, (v) => { state.startPpm = v; });
+  const cut = tapCut();
+  $('tapNote').textContent = state.tapAdjust ? `CALiMAGic cut by ${fmt(cut)} mL per gallon.` : '';
+
+  $('bottles').replaceChildren(...Object.entries(LINE.products).map(([id, p]) => {
+    const l = document.createElement('label'); l.className = 'sw';
+    l.innerHTML = `<span class="dot" style="background:${p.color}"></span><span></span><input type="checkbox">`;
+    l.children[1].textContent = p.name; const cb = l.querySelector('input'); cb.checked = state.on[id];
+    cb.onchange = () => { state.on[id] = cb.checked; state.done.delete(id); render(); }; return l;
+  }));
+}
+
+$('cooler').onclick = () => { state.strength = Math.max(50, state.strength - 10); render(); };
+$('hotter').onclick = () => { state.strength = Math.min(150, state.strength + 10); render(); };
+$('bucket').value = state.bucket;
+$('bucket').oninput = () => { const n = parseFloat($('bucket').value); if (n > 0) { const wasMine = Math.abs(state.gal - (state.bucketUnit === 'L' ? state.bucket / GAL_TO_L : state.bucket)) < 1e-9; state.bucket = n; if (wasMine) state.gal = state.bucketUnit === 'L' ? n / GAL_TO_L : n; render(); } };
+$('bucketUnit').onchange = () => { state.bucketUnit = $('bucketUnit').value; render(); };
+$('startPpm').onchange = () => { const n = parseFloat($('startPpm').value); state.startPpm = n >= 0 ? n : 0; render(); };
+$('tapAdjust').onchange = () => { state.tapAdjust = $('tapAdjust').checked; render(); };
+$('reset').onclick = () => { state.done.clear(); render(); };
+document.querySelectorAll('#skins button').forEach((b) => b.onclick = () => {
+  $('app').className = `app ${b.dataset.skin}`;
+  document.querySelectorAll('#skins button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+});
+render();
+</script>
+</body>
+</html>
