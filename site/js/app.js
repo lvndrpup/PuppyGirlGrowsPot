@@ -211,12 +211,13 @@ function renderMix(doses, ppm) {
   const steps = [];
   for (const id of mixOrder()) {
     if (id === 'ph') {
-      if (steps.length) steps.push({ ph: true });
+      steps.push({ ph: true }); // dropped below if nothing gets poured
       continue;
     }
     if (doses[id]?.[w] > 0) steps.push({ id, p: bottle(id), ml: amount(doses[id][w]) });
   }
   const items = steps.filter((s) => !s.ph);
+  if (!items.length) steps.length = 0;
   $('list').replaceChildren(...steps.map((s) => {
     if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${phRange(medium().phTarget)}` });
     const ticked = done.has(s.id);
