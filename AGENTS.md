@@ -14,6 +14,7 @@ the `context:` block of `openspec/config.yaml`.
 | Saved visitor settings (`localStorage`) | `site/js/settings.js` |
 | Nutrient lines: products, colours, PPM factors, mixing order, weeks, schedules, week plan | `site/data/lines/*.json`, listed in `site/data/lines.json` |
 | Growing media: pH target, sources, tips | `site/data/media.json` |
+| Extras for any line: dose, every fill or when needed, slot, source | `site/data/extras.json` |
 | Offline cache, install, previews, 404, old-link redirect | `site/sw.js`, `site/manifest.webmanifest`, `site/not_found.html`, `site/AutoFlower_Flora_Purpinator_Schedule.html` |
 | Tests, and the pinned live doses | `tests/`, `tests/fixtures/` |
 | Tests on PRs, deploy to Neocities on `main` | `.github/workflows/site.yml` |

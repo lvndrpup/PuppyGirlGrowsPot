@@ -114,3 +114,15 @@ test('the last nutrient line used comes back, and junk gives none', () => {
   assert.equal(savedLineId(memoryStorage({ [KEY]: 'not json' })), null);
   assert.equal(savedLineId(memoryStorage({ [KEY]: '{"lineId":7}' })), null);
 });
+
+test('extras start at their defaults, are remembered, and are the same for every line', () => {
+  const extras = { a: { on: false }, b: { on: true } };
+  const store = memoryStorage();
+  const s = loadSettings(gh(), store, extras);
+  assert.deepEqual(s.extras, { a: false, b: true });
+  s.extras.a = true;
+  saveSettings(s, store);
+  const other = { ...gh(), id: 'other' };
+  assert.deepEqual(loadSettings(other, store, extras).extras, { a: true, b: true });
+  assert.deepEqual(loadSettings(gh(), memoryStorage({ [KEY]: '{"extras":{"a":"yes","zz":true}}' }), extras).extras, { a: false, b: true });
+});

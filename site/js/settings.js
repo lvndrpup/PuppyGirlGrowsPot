@@ -6,7 +6,7 @@ const INTENSITIES = ['light', 'medium', 'aggressive'];
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 /** Settings for `line`, from storage where valid, defaults everywhere else. Never throws. */
-export function loadSettings(line, storage) {
+export function loadSettings(line, storage, extras = {}) {
   let saved = {};
   try {
     const parsed = JSON.parse(storage.getItem(KEY));
@@ -17,6 +17,12 @@ export function loadSettings(line, storage) {
   const on = {};
   for (const [id, p] of Object.entries(line.products)) {
     on[id] = typeof savedOn[id] === 'boolean' ? savedOn[id] : p.on;
+  }
+  // Extras are shared by every line, so a switch stays put when the line changes.
+  const savedExtras = isObject(saved.extras) ? saved.extras : {};
+  const extrasOn = {};
+  for (const [id, x] of Object.entries(extras)) {
+    extrasOn[id] = typeof savedExtras[id] === 'boolean' ? savedExtras[id] : x.on;
   }
   const week = Number(saved.week);
   const strength = saved.strength;
@@ -39,6 +45,7 @@ export function loadSettings(line, storage) {
     bucketUnit: saved.bucketUnit === 'L' ? 'L' : 'gal',
     // Keep other lines' choices so switching lines later doesn't lose them.
     on: { ...(isObject(saved.on) ? saved.on : {}), [line.id]: on },
+    extras: extrasOn,
   };
 }
 

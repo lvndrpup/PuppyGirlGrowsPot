@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, estimatedPpm, npk } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -121,4 +121,18 @@ test('CANNA COCO as charted, with water at the 200 ppm CANNA assumes, lands insi
     const [lo, hi] = line.weeks[w].ppm;
     assert.ok(v >= lo && v <= hi, `${line.weeks[w].label}: ${v} not in ${lo}–${hi}`);
   });
+test('extraDoses: per-fill extras that are on, by stage; as-needed and off extras never', () => {
+  const line = { weeks: [{ stage: 'grow' }, { stage: 'bloom' }, { stage: 'bloom' }] };
+  const extras = {
+    root: { dose: 2, doseBasis: 'perFill', stages: ['grow', 'bloom'] },
+    late: { dose: 3, doseBasis: 'perFill', stages: ['bloom'] },
+    flush: { dose: 10, doseBasis: 'asNeeded', stages: ['bloom'] },
+    off: { dose: 5, doseBasis: 'perFill', stages: ['grow'] },
+  };
+  assert.deepEqual(extraDoses(line, extras, { root: true, late: true, flush: true, off: false }), { root: [2, 2, 2], late: [0, 3, 3] });
+});
+
+test('estimatedPpm counts an extra with no PPM factor as nothing', () => {
+  const line = { weeks: [{}], products: { a: { ppmPerMlGal: 10 }, x: { ppmPerMlGal: null } } };
+  assert.equal(estimatedPpm(line, { a: [2], x: [5] }, 12)[0], 32);
 });

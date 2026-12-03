@@ -7,7 +7,8 @@ counts as major, minor and patch for this site.
 ## [Unreleased]
 ### Added
 - Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
-
+- Extras for any nutrients: Hydroguard (every fill) and FloraKleen (when needed), off until you switch them on.
+  Every-fill extras join tonight's mix and the chart; when-needed ones are listed under the mix.
 - Pick your nutrients: General Hydroponics Flora series, or CANNA COCO from CANNA's official US chart (V26.06).
   Manufacturer charts are labelled "not tested here" and link their source. Your choice and each line's switches
   are remembered.

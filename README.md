@@ -10,7 +10,7 @@ starting water PPM, and see the estimated PPM and N-P-K against the week's targe
 your browser, and the site works offline once you've visited.
 
 ## Where things stand
-- Built: General Hydroponics Flora series with its add-ons, CANNA COCO (manufacturer chart), light / medium / aggressive schedules and a ±10%
+- Built: General Hydroponics Flora series with its add-ons, CANNA COCO (manufacturer chart), extras for any line (Hydroguard, FloraKleen), light / medium / aggressive schedules and a ±10%
   strength nudge, bottle switches, quick volumes and your bucket size, tap-water cal-mag adjustment, a PPM gauge,
   N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool, coco coir, clay pebbles,
   DWC / NFT) for a sourced pH target and tips, and autoflower or photoperiod for the week plan.
@@ -20,7 +20,7 @@ your browser, and the site works offline once you've visited.
 
 ## Working on it
 - Everything the site serves is in `site/`: plain HTML, CSS and JavaScript, no build step.
-- Growing media (pH, sources, tips) are in `site/data/media.json`. Nutrient lines are JSON files in `site/data/lines/`. Adding a brand means adding a file; `node --test` checks it. A
+- Growing media (pH, sources, tips) are in `site/data/media.json`; extras for any line in `site/data/extras.json`. Nutrient lines are JSON files in `site/data/lines/`. Adding a brand means adding a file; `node --test` checks it. A
   manufacturer's chart is `"status": "manufacturer"` with a `source` citing it; read the numbers off the chart image, not
   extracted PDF text.
 - Tests: `node --test` (Node 20 or later, nothing to install).
