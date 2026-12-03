@@ -60,6 +60,6 @@ Meshy turned the Gemini sheet into 38 separate 1024×1024 PNGs on white (kept ou
 The nine section-title icons are in `site/icons/icon-*.png`, made with
 `powershell -File docs/mockups/cut-icon.ps1 <in.png> <out.png> 64`: it removes the white page around the outline,
 trims, and saves a square transparent PNG (Windows' built-in imaging, nothing to install). Add `-Wide` to keep
-the trimmed shape, with the size as the width: that made `tape-*.png` (240 wide) and `divider-stars.png` (480 wide).
+the trimmed shape, with the size as the width: that made `tape-*.png` (240 wide) and the first `divider-stars.png` (480 wide; now 960 wide, cut from `Meshy_AI_divider_stars.png` at its own proportions).
 Also used: `sticker-moon.png` (footer) and `icon-party.png` ("all in!"), both 128 px. The phase icons, other
 stickers, mascot, paw divider and tiles aren't used yet; the star tile is too busy behind the cards.
