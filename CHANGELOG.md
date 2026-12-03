@@ -15,6 +15,10 @@ counts as major, minor and patch for this site.
 ### Changed
 - Coco's runoff tip moved to the drain-to-waste notes, so it now shows for every medium watered that way.
 
+### Fixed
+- The stars under the title are no longer squashed: a clean, wider cut of the star divider at its real
+  proportions, sharp on high-resolution screens.
+
 ## [1.4.0] - 2026-12-03
 ### Added
 - A little sparkle pops over each bottle as you tick it off in tonight's mix, and the party popper for

@@ -32,7 +32,7 @@ a { color: var(--on); }
 /* ---------- header ---------- */
 .hero { text-align: center; padding: 1.6rem 1rem .8rem; }
 .hero h1 { margin: 0; font-size: clamp(1.7rem, 7vw, 2.6rem); font-weight: 900; color: #6d4fd8; text-shadow: 3px 3px 0 #b8ebe4; }
-.hero .stars { display: block; width: min(30rem, 92%); height: auto; margin: .35rem auto 0; }
+.hero .stars { display: block; width: min(36rem, 96%); height: auto; margin: .35rem auto 0; }
 .tag { margin: .3rem 0 0; font-size: .8rem; color: var(--muted); }
 
 /* ---------- cards: old-web windows ---------- */
