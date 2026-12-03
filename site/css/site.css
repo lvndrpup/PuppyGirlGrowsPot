@@ -46,7 +46,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 .75rem 1.5rem; display: grid
   .dash > * { grid-column: 1; }
   /* Spans the left column's seven cards; dense placement puts it at the top. */
   .side { display: grid; gap: 1rem; grid-column: 2; grid-row: span 7; position: sticky; top: 1rem;
-    max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0 6px 6px 0; }
+    max-height: calc(100vh - 2rem); overflow-y: auto; padding: 6px; margin: -6px; }
 }
 .card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0 .75rem .75rem; overflow: hidden; }
 /* Each card's heading is its window title bar. */
