@@ -30,6 +30,7 @@ let media; // growing media from data/media.json, keyed by id
 let extras; // bottles for any line, from data/extras.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
+let justTicked = null; // the one just ticked, which gets a sparkle once
 let topupDoses; // this week's line and extra doses, kept so the top-up card can redraw on its own
 let copyText = ''; // tonight's mix as text, rebuilt with the checklist so the two always match
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -191,6 +192,17 @@ function renderFeed() {
 
 // ---------- tonight's mix ----------
 
+/** A little sparkle that pops over a ticked box and fades (none for reduced motion). */
+function sparkle(item) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = item.querySelector('.box');
+  const img = el('img', { className: 'sparkle', src: 'icons/icon-sparkle.png', alt: '', width: 128, height: 128 });
+  img.style.top = `${item.offsetTop + item.offsetHeight / 2}px`;
+  img.style.left = `${box.offsetLeft + box.offsetWidth / 2}px`;
+  img.addEventListener('animationend', () => img.remove());
+  $('list').append(img);
+}
+
 function renderMix(doses, ppm) {
   const w = settings.week;
   const [lo, hi] = targets()[w];
@@ -246,13 +258,18 @@ function renderMix(doses, ppm) {
     item.setAttribute('role', 'checkbox');
     item.setAttribute('aria-checked', String(ticked));
     const toggle = () => {
-      if (ticked) done.delete(s.id); else done.add(s.id);
+      if (ticked) done.delete(s.id); else { done.add(s.id); justTicked = s.id; }
       update();
     };
     item.addEventListener('click', toggle);
     item.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
     return item;
   }));
+  if (justTicked) {
+    const it = $('list').querySelector(`[data-key="tick:${justTicked}"]`);
+    justTicked = null;
+    if (it) sparkle(it);
+  }
   // Switched on but with nothing to pour tonight: say so, so the list matches "my ingredients".
   const idle = line.mixOrder.filter((id) => id !== 'ph' && onSet().has(id) && !(doses[id]?.[w] > 0)).map((id) => {
     const scheduled = line.schedules[settings.intensity][id]?.[w] > 0;
