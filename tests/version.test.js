@@ -7,8 +7,9 @@ const changelog = read('CHANGELOG.md');
 const released = [...changelog.matchAll(/^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/gm)].map((m) => m[1]);
 
 test('CHANGELOG keeps an Unreleased section above dated MAJOR.MINOR.PATCH releases, newest first', () => {
-  assert.ok(changelog.indexOf('## [Unreleased]') < changelog.indexOf(`## [${released[0]}]`), 'Unreleased goes first');
   assert.ok(released.length > 0, 'at least one release');
+  assert.ok(changelog.indexOf('## [Unreleased]') < changelog.indexOf(`## [${released[0]}]`), 'Unreleased goes first');
+  assert.match(changelog, new RegExp(`^\\[Unreleased\\]: https://\\S+/compare/v${released[0].replaceAll('.', '\\.')}\\.\\.\\.HEAD$`, 'm'), 'Unreleased link compares from the newest tag');
   const num = (v) => v.split('.').map(Number);
   for (let i = 1; i < released.length; i++) {
     const [a, b] = [num(released[i - 1]), num(released[i])];
