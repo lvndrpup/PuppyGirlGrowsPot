@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, targetsWithExtras, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, clashNotes, neededDose, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, targetsWithExtras, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -297,7 +297,10 @@ function renderMix(doses, ppm) {
 
   const needed = Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'asNeeded');
   $('whenNeeded').replaceChildren(...needed.map(([, x]) => el('li', {},
-    el('b', { textContent: `${x.name}: ${fmtMl(amount(x.dose))} mL` }), ` when needed. ${x.note} `, link(x.source, 'source'))));
+    el('b', { textContent: `${x.name}: ${neededDose(x, (d) => fmtMl(amount(d)))}` }),
+    ` when needed. ${x.note} `, link(x.source, 'source'))));
+  // Extras that don't go together in one fill, such as a cleaner and live microbes: a gentle note, not a block.
+  $('clashes').replaceChildren(...clashNotes(extras, settings.extras, doses, w).map((note) => el('li', {}, note)));
 }
 
 // ---------- N-P-K ----------

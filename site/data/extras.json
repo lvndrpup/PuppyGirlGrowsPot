@@ -1,6 +1,7 @@
 {
   "hydroguard": {
     "name": "Hydroguard (Botanicare)",
+    "kind": "microbes",
     "color": "#4fc3a1",
     "ppmPerMlGal": null,
     "on": false,
@@ -13,6 +14,7 @@
   },
   "florakleen": {
     "name": "FloraKleen (General Hydroponics)",
+    "kind": "flush",
     "color": "#9ad0ec",
     "ppmPerMlGal": null,
     "on": false,
@@ -25,6 +27,7 @@
   },
   "purpinator": {
     "name": "Purpinator (Rhizoflora)",
+    "kind": "additive",
     "color": "#c6a7ff",
     "ppmPerMlGal": 29,
     "on": false,
@@ -39,6 +42,7 @@
   },
   "terpinator": {
     "name": "Terpinator (Rhizoflora)",
+    "kind": "additive",
     "color": "#7bc47f",
     "ppmPerMlGal": null,
     "on": false,
@@ -48,5 +52,32 @@
     "mixSlot": "beforePh",
     "note": "Terpene enhancer. GH's chart: 5 mL/gal in grow, 10 then 15 in early and mid bloom, 25 from bloom week 5 to the flush. Its PPM isn't counted here.",
     "source": { "label": "GH's Terpinator feed chart", "href": "https://generalhydroponics.com/cdn/shop/files/Terpinator_Feedchart_US_022022-1_8ccc9692-ba1a-4a48-a4cb-c164a979bf3c.pdf?v=13788520590684572693" }
+  },
+  "athena-cleanse": {
+    "name": "Cleanse (Athena)",
+    "kind": "cleaner",
+    "color": "#9ad0ff",
+    "ppmPerMlGal": null,
+    "on": false,
+    "dose": 2,
+    "doseBasis": "perFill",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "water",
+    "note": "Keeps lines and roots clean. Athena: 2–5 mL per gallon in every watering; this list uses 2, as Athena's own chart does.",
+    "source": { "label": "Athena Blended feed schedule (PDF)", "href": "https://cdn.shopify.com/s/files/1/0362/2010/8933/files/Athena-Feed-Schedules-USA-Blended.pdf" },
+    "clashes": [{ "kind": "microbes", "note": "Cleanse is a cleaner, so it can kill the live microbes in a root inoculant. Use one or the other in a fill." }]
+  },
+  "water-conditioner": {
+    "name": "Water conditioner (chloramine-rated)",
+    "kind": "conditioner",
+    "color": "#b9d7e8",
+    "ppmPerMlGal": null,
+    "on": false,
+    "dose": null,
+    "doseBasis": "asNeeded",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "water",
+    "note": "Only if your tap water has chloramine (ask your water company). Chloramine doesn't go away by letting water stand, so use a conditioner that says it treats chloramine, at its label dose, before anything else.",
+    "source": { "label": "Tampa Bay Water: monochloramine", "href": "https://www.tampabaywater.org/monochloramine-information-for-fish-owners" }
   }
 }
