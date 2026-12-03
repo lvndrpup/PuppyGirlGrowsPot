@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- "copy mix" copies tonight's mix as plain text for your grow notes or a message: week, strength, volume,
+  each bottle in mixing order with its amount, the pH step and the PPM estimate. If your browser blocks copying,
+  the text shows in a box to copy yourself.
 
 ## [1.2.0] - 2026-12-03
 ### Added

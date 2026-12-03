@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +30,7 @@ let media; // growing media from data/media.json, keyed by id
 let extras; // bottles for any line, from data/extras.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
+let copyText = ''; // tonight's mix as text, rebuilt with the checklist so the two always match
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const store = storage ?? { getItem: () => null, setItem: () => {} };
 
@@ -218,6 +219,11 @@ function renderMix(doses, ppm) {
   }
   const items = steps.filter((s) => !s.ph);
   if (!items.length) steps.length = 0;
+  copyText = mixText({
+    week: weekName(line.weeks[w]), intensity: settings.intensity, strength: settings.strength, volume: volumeText(), line: line.name,
+    steps: steps.map((s) => (s.ph ? { ph: phRange(medium().phTarget) } : { name: s.p.name, ml: fmtMl(s.ml) })), ppm: v, lo, hi,
+  });
+  if (!$('copyFallback').hidden) $('copyText').value = copyText;
   $('list').replaceChildren(...steps.map((s) => {
     if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${phRange(medium().phTarget)}` });
     const ticked = done.has(s.id);
@@ -403,6 +409,23 @@ function buildControls() {
   $('tapAdjust').addEventListener('change', () => { settings.tapAdjust = $('tapAdjust').checked; update(); });
 
   $('reset').addEventListener('click', () => { done.clear(); update(); });
+  let copiedTimer;
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyText);
+      $('copyFallback').hidden = true;
+      $('copy').textContent = 'copied!';
+      $('copyStatus').textContent = "Tonight's mix copied.";
+      clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => { $('copy').textContent = 'copy mix'; $('copyStatus').textContent = ''; }, 2000);
+    } catch {
+      // No clipboard (blocked, or not a secure page): show the text to copy by hand.
+      $('copyText').value = copyText;
+      $('copyFallback').hidden = false;
+      $('copyText').focus();
+      $('copyText').select();
+    }
+  });
 
 }
 
