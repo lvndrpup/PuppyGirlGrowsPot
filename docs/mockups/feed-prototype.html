@@ -79,16 +79,23 @@
   .web .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
 
   /* ----- skin: Blend ----- */
-  .blend { color: #2d2250; background-color: #f6f2ff; background-image: radial-gradient(#a391f733 1.2px, transparent 1.6px); background-size: 22px 22px; }
-  .blend .brand { color: #6d4fd8; text-shadow: 2px 2px 0 #ffd3e1; }
-  .blend .panel { background: #fff; border: 2px solid #2d2250; border-radius: 14px; box-shadow: 4px 4px 0 #2d2250; padding: 0 10px 10px; overflow: hidden; }
-  .blend .panel-title { margin: 0 -10px 8px; background: #ffd3e1; border-bottom: 2px solid #2d2250; padding: 6px 10px; font-family: system-ui; }
-  .blend button, .blend input, .blend select { border: 2px solid #2d2250; background: #fff; border-radius: 999px; box-shadow: 2px 2px 0 #2d2250; color: inherit; }
+  .blend { --ink: #3d2c78; --shade: #9a84ee; --on: #7a5ce6; --page: #eee8ff; --dots: #9d86f055; --panel: #fdfbff;
+    --title: linear-gradient(90deg, #d8cbff, #efe6ff); --brand: #6d4fd8; --brand-shadow: #d8cbff; --tag: #6a58a8;
+    color: var(--ink); background-color: var(--page); background-image: radial-gradient(var(--dots) 1.3px, transparent 1.7px); background-size: 22px 22px; }
+  .blend .brand { color: var(--brand); text-shadow: 2px 2px 0 var(--brand-shadow); }
+  .blend .tag { color: var(--tag); }
+  .blend .panel { background: var(--panel); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--shade); padding: 0 10px 10px; overflow: hidden; }
+  .blend .panel-title { margin: 0 -10px 8px; background: var(--title); border-bottom: 2px solid var(--ink); padding: 6px 10px; font-family: system-ui; }
+  .blend button, .blend input, .blend select { border: 2px solid var(--ink); background: #fff; border-radius: 999px; box-shadow: 2px 2px 0 var(--shade); color: inherit; }
+  .blend button:hover { background: #f4efff; }
   .blend button:active { transform: translate(2px, 2px); box-shadow: none; }
-  .blend button[aria-pressed=true] { background: #a391f7; color: #fff; }
-  .blend .item { border-radius: 14px; border: 2px solid #2d2250; background: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 2px 2px 0 #2d2250; }
-  .blend .item .box { border-radius: 8px; border: 2px solid #2d2250; background: #fff; }
+  .blend button[aria-pressed=true] { background: var(--on); color: #fff; }
+  .blend .item { border-radius: 14px; border: 2px solid var(--ink); background: color-mix(in srgb, var(--c) 45%, #fff); box-shadow: 2px 2px 0 var(--shade); }
+  .blend .item .box { border-radius: 8px; border: 2px solid var(--ink); background: #fff; }
   .blend .item.done { box-shadow: none; transform: translate(2px, 2px); }
+  .blend .item.done .box { background: var(--on); color: #fff; }
+  .blend .sw { border-bottom-color: #d8cbff; }
+  .blend .b88 { border-color: var(--ink); }
   .blend .b88s { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
   .b88 { width: 88px; height: 31px; display: grid; place-items: center; font: 700 8px/1.05 "Courier New", monospace; text-align: center; border: 2px solid #2d2250; }
 </style>
@@ -107,14 +114,16 @@
       <li><b>Later</b>: where other brands (#1), extras (#2) and other media (#3) would slot in.</li>
     </ul>
     <div class="skins" id="skins">
-      <button data-skin="quest" aria-pressed="true">Grow Quest</button>
+      <button data-skin="quest" aria-pressed="false">Grow Quest</button>
       <button data-skin="web" aria-pressed="false">Old Web</button>
-      <button data-skin="blend" aria-pressed="false">Blend</button>
+      <button data-skin="blend" aria-pressed="true">Blend</button>
     </div>
+    <p><b>Blend palettes</b> (bottle colours stay the same):</p>
+    <div class="skins" id="palettes"></div>
     <p>On a computer, the pointer is a paw. 🐾</p>
   </div>
 
-  <div class="phone"><div class="app quest" id="app">
+  <div class="phone"><div class="app blend" id="app">
     <div class="brand">PuppyGirl Grows Pot</div>
     <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
 
@@ -426,6 +435,24 @@ document.querySelectorAll('#skins button').forEach((b) => b.onclick = () => {
   $('app').className = `app ${b.dataset.skin}`;
   document.querySelectorAll('#skins button').forEach((x) => x.setAttribute('aria-pressed', x === b));
 });
+const PALETTES = {
+  'Soft lilac': {},
+  'Dusky lavender': { ink: '#45385f', shade: '#b6a8d6', on: '#6a5a96', page: '#e8e3f1', dots: '#8f80b844', panel: '#fbfaff', title: 'linear-gradient(90deg, #d6cce8, #ece7f5)', brand: '#5e4c8e', 'brand-shadow': '#d6cce8', tag: '#6a5f86' },
+  'Midnight lavender': { ink: '#2a2148', shade: '#120c26', on: '#7a5ce6', page: '#2e2452', dots: '#c9b8ff40', panel: '#faf8ff', title: 'linear-gradient(90deg, #c4b2ff, #e4daff)', brand: '#e9e0ff', 'brand-shadow': '#7a5ce6', tag: '#d2c6ff' },
+  'Lavender mint': { ink: '#3d2c78', shade: '#7ccfb8', on: '#7a5ce6', page: '#f0ecff', dots: '#63d7be55', panel: '#fdfcff', title: 'linear-gradient(90deg, #c9f0e2, #e2d8ff)', brand: '#6d4fd8', 'brand-shadow': '#c9f0e2', tag: '#5e6f8a' },
+  'Lavender candy': { ink: '#4a2b6e', shade: '#ee9fcb', on: '#8a52d6', page: '#f7eeff', dots: '#ff9fc855', panel: '#fffbfe', title: 'linear-gradient(90deg, #ffd3ea, #e0d2ff)', brand: '#8a52d6', 'brand-shadow': '#ffd3ea', tag: '#7a5a8c' },
+};
+$('palettes').replaceChildren(...Object.entries(PALETTES).map(([name, vars], i) => {
+  const b = document.createElement('button'); b.textContent = name; b.setAttribute('aria-pressed', i === 0);
+  b.onclick = () => {
+    const app = $('app'); app.className = 'app blend';
+    document.querySelectorAll('#skins button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.skin === 'blend'));
+    for (const k of ['ink', 'shade', 'on', 'page', 'dots', 'panel', 'title', 'brand', 'brand-shadow', 'tag']) app.style.removeProperty('--' + k);
+    for (const [k, v] of Object.entries(vars)) app.style.setProperty('--' + k, v);
+    document.querySelectorAll('#palettes button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  };
+  return b;
+}));
 render();
 </script>
 </body>
