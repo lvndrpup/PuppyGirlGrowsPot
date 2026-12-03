@@ -78,10 +78,26 @@ test('GH starts with Floralicious Plus and Purpinator off, everything else on', 
   assert.deepEqual(off, ['floralicious-plus', 'purpinator']);
 });
 
+const media = readJson('site/data/media.json');
+const isLink = (l) => typeof l?.href === 'string' && l.href.startsWith('https://');
+
+for (const [id, m] of Object.entries(media)) {
+  test(`media.json ${id}: name, pH range, confidence, sourced notes`, () => {
+    assert.ok(m.name, id);
+    assert.ok(Array.isArray(m.phTarget) && m.phTarget.length === 2 && m.phTarget[0] < m.phTarget[1], id);
+    for (const ph of m.phTarget) assert.ok(ph >= 4 && ph <= 8, `${id}: pH ${ph}`);
+    assert.ok(['high', 'medium', 'low'].includes(m.confidence), id);
+    assert.ok(m.sources.length > 0 && m.sources.every((s) => s.label && isLink(s)), `${id}: sources`);
+    assert.ok(Array.isArray(m.notes) && m.notes.every((n) => n.text && isLink(n)), `${id}: notes`);
+  });
+}
+
+test('rockwool is pH 5.5–6.0', () => assert.deepEqual(media.rockwool.phTarget, [5.5, 6.0]));
+
 for (const file of lineFiles()) {
-  test(`${file}: has a medium and a pH target range`, () => {
+  test(`${file}: lists the media it suits, all in media.json`, () => {
     const line = readJson(`site/data/lines/${file}`);
-    assert.ok(line.medium);
-    assert.ok(Array.isArray(line.phTarget) && line.phTarget.length === 2 && line.phTarget[0] < line.phTarget[1]);
+    assert.ok(Array.isArray(line.media) && line.media.length > 0);
+    for (const id of line.media) assert.ok(media[id], `${file}: unknown medium "${id}"`);
   });
 }

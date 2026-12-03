@@ -25,6 +25,7 @@ const STAGES = { grow: ['GROW', '#63d7be'], bloom: ['BLOOM', '#ff9fc8'] };
 const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
 
 let line;
+let media; // growing media from data/media.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -49,6 +50,7 @@ const onSet = () => new Set(Object.entries(settings.on[line.id]).filter(([, v]) 
 const amount = (mlPerGal) => scaledDose(mlPerGal, settings.volume, settings.unit);
 const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(settings.volume));
 const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
+const medium = () => media[line.media[0]];
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
@@ -205,7 +207,7 @@ function renderMix(doses, ppm) {
   }
   const items = steps.filter((s) => !s.ph);
   $('list').replaceChildren(...steps.map((s) => {
-    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${line.phTarget[0]}–${line.phTarget[1]}` });
+    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${medium().phTarget[0]}–${medium().phTarget[1]}` });
     const ticked = done.has(s.id);
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
@@ -329,7 +331,7 @@ function renderFullChart(doses, ppm) {
 // ---------- controls (built once) ----------
 
 function buildControls() {
-  $('lineName').textContent = `${line.name} · for ${line.medium}`;
+  $('lineName').textContent = `${line.name} · for ${medium().name.toLowerCase()}`;
   // A closed <details> stays hidden when printed, so open the full chart first.
   addEventListener('beforeprint', () => { document.querySelector('details.full').open = true; });
 
@@ -368,9 +370,22 @@ function buildControls() {
 
   $('reset').addEventListener('click', () => { done.clear(); update(); });
 
+  renderNotes();
+}
+
+// ---------- grow notes ----------
+
+const link = (l, text = l.label) => el('a', { href: l.href, textContent: text, rel: 'noopener' });
+
+function renderNotes() {
+  const m = medium();
+  const sources = m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)]);
   $('notes').replaceChildren(
+    el('li', {}, `Target pH ${m.phTarget[0]}–${m.phTarget[1]} for ${m.name.toLowerCase()}. Adjust with pH Up / Down. `,
+      el('small', {}, '(', ...sources, ')')),
+    ...m.notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
     ...line.notes.map((n) => el('li', { textContent: n })),
-    ...(line.links || []).map((l) => el('li', {}, el('a', { href: l.href, textContent: l.label, rel: 'noopener' }))),
+    ...(line.links || []).map((l) => el('li', {}, link(l))),
   );
 }
 
@@ -380,10 +395,12 @@ async function start() {
   try {
     const lines = await loadJson('data/lines.json');
     if (!Array.isArray(lines) || !lines[0]?.id) throw new Error('data/lines.json lists no nutrient lines');
-    line = await loadJson(`data/lines/${encodeURIComponent(lines[0].id)}.json`);
-    if (!line?.weeks?.length || !line.products || !line.schedules || !Array.isArray(line.mixOrder)) {
-      throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules or mixOrder`);
+    [line, media] = await Promise.all([loadJson(`data/lines/${encodeURIComponent(lines[0].id)}.json`), loadJson('data/media.json')]);
+    if (!line?.weeks?.length || !line.products || !line.schedules || !Array.isArray(line.mixOrder) || !line.media?.length) {
+      throw new Error(`data/lines/${lines[0].id}.json is missing weeks, products, schedules, mixOrder or media`);
     }
+    const unknown = line.media.find((id) => !media?.[id]?.phTarget);
+    if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);
     settings = loadSettings(line, store);
     buildControls();
     update();
