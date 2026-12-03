@@ -50,9 +50,8 @@ site/                     exactly what Neocities serves
   robots.txt  sitemap.xml  manifest.webmanifest  sw.js
   icons/                  favicon.svg, PNG icons, og.png (link preview)
   css/site.css            one stylesheet, keeping the pastel palette
-  js/app.js               page: builds the table, toggles, charts; saves settings
+  js/app.js               page: builds the mix, toggles, SVG charts and table; saves settings
   js/calc.js              maths only, no DOM, imported by the tests
-  js/vendor/chart.umd.min.js   Chart.js 4.x, pinned
   data/lines.json         the list of nutrient lines (one for now)
   data/lines/general-hydroponics.json
 tests/                    node --test
@@ -111,18 +110,29 @@ with `"type": "module"` and no dependencies lets Node import them in tests.
 - A `DOMContentLoaded` listener is nested inside another one and never fires.
 
 ### Page
-- One page, top to bottom: header (name and the "lil space puppy grower friend" line from today's landing page),
-  setup (intensity, volume L ↔ gal, unit, starting water PPM, product on/off switches in mixing order with colour
-  swatches), **this week's mix** (pick a week, see that week's products in mixing order with amounts, the pH
-  step, and the PPM target and estimate), the full chart, water card, the two charts. Added on 2026-12-02 after
-  Lavender asked for something less "corporate table"; the big table stays, but no longer leads.
-- Defaults for a first visit, as today: light intensity, 1 L, mL per L, starting water PPM 12, tap adjustment off.
+- One page, top to bottom, built from the phone prototype Lavender picked on 2026-12-03
+  (`docs/mockups/feed-prototype.html`), because Lavender mostly mixes with a phone in hand and doesn't follow the
+  weeks strictly: header (name and the "lil space puppy grower friend" line), **pick a week** (a chart of every
+  week under GROW and BLOOM labels with phase names; tap any week, back or ahead), **feed** (intensity, a ±10%
+  strength nudge from 50 to 150%, quick volumes 1 L / 1 gal / 5 gal / my bucket), **tonight's mix** (PPM gauge,
+  each bottle's share of the PPM, a tick-off checklist in mixing order with the pH step), **N-P-K tonight** and
+  **N-P-K through the grow**, **your water** (starting PPM with RO / soft / hard quick picks, the cal-mag cut),
+  **my bottles** (on/off switches), a **later** card pointing at issues #1–#3, then the full chart behind a
+  button and the grow notes (kept at the bottom at Lavender's choice).
+- Charts are inline SVG drawn by `app.js`, so the site has no chart library; Chart.js was removed with
+  Lavender's OK. Bars use one ink colour, so pink only ever means "bloom".
+- N-P-K comes from each product's `analysis` (label %) and `densityGPerMl` in the line file: mL/gal × g/mL ×
+  % × 10 ÷ 3.78541 = mg/L, as N, P₂O₅ and K₂O. It assumes label percentages are by weight, the usual way.
+  `tests/data.test.js` fails if a product lacks either.
+- Ticks in the checklist are not saved: they're for one bucket.
+- Defaults for a first visit: light intensity, 100% strength, 1 L, bucket 3.5 gal, starting water PPM 12, tap
+  adjustment off.
 - The overview notes carry over: pH target, the photoperiod / autoflower note, and the Spectrum Analytic
   calcium article as a proper link.
 - The table scrolls sideways on phones with the product column kept in view.
 - Real `<label>`s, visible focus, colours with enough contrast for text.
-- Settings saved in `localStorage` under one versioned key: line, intensity, week, volume, unit, starting PPM, tap
-  adjustment, and on/off per product per line. A corrupt or old value falls back to the defaults.
+- Settings saved in `localStorage` under one versioned key: line, intensity, strength, week, volume, unit,
+  bucket and its unit, starting PPM, tap adjustment, and on/off per product per line. A corrupt or old value falls back to the defaults.
 - If a data file fails to load, the page says so in plain words instead of showing an empty table.
 - System font stack instead of Google Fonts.
 
@@ -146,7 +156,7 @@ tick-off, quick volumes, PPM gauge, N-P-K) is not part of this change; it gets i
   Lavender creates in Neocities and adds to GitHub by hand. Until it exists, the deploy step is skipped with a
   notice instead of failing.
 - **Offline and install:** `manifest.webmanifest` and `sw.js`. The service worker caches the page, styles,
-  scripts, Chart.js and data, and serves them stale-while-revalidate, so an update shows on the next visit.
+  scripts and data, and serves them stale-while-revalidate, so an update shows on the next visit.
 - **Previews and icons:** title, description, canonical URL, Open Graph and Twitter tags with a 1200×630
   `og.png`; `favicon.svg`, 192 and 512 PNG icons, and a 180 PNG Apple touch icon.
 - **404:** a themed `not_found.html` linking home.

@@ -2,27 +2,35 @@
 
 ## Purpose
 
-Shows the whole grow at a glance: where the feed strength sits against its targets, and how each product ramps.
+Shows the whole grow at a glance: where each week's mix sits against its target, and how N, P and K shift.
 
 ## ADDED Requirements
 
-### Requirement: PPM chart
-The page SHALL chart, for every week, the PPM target's low and high and the estimated PPM.
+### Requirement: Week chart picks the week
+The page SHALL chart every week, grouped under GROW and BLOOM labels with the phase names (seedling, early,
+late, ripen, flush and so on) under the week numbers. Each week SHALL show its PPM target range and the
+estimated PPM of the visitor's mix, with a ▲ or ▼ marker when the estimate is above or below the target.
+Tapping a week, or pressing Enter or Space on it, SHALL select it. Bars SHALL use one colour, so colour never
+means both "stage" and "off target".
+
+#### Scenario: Jumping ahead
+- **WHEN** the visitor taps bloom week 5 while on grow week 2
+- **THEN** bloom week 5 is selected and tonight's mix shows its doses
 
 #### Scenario: Toggling a product
 - **WHEN** the visitor switches a product off
-- **THEN** the estimated PPM line drops where that product had a dose
+- **THEN** the estimated bars drop where that product had a dose
 
-### Requirement: Dose chart
-The page SHALL chart each product that is on, in its colour, with the dose for the chosen volume for every
-week, as scheduled (or tap-adjusted for cal-mag when that is on).
+### Requirement: N-P-K through the grow
+The page SHALL chart the estimated N, P₂O₅ and K₂O of the visitor's mix for every week, with the selected week
+marked and a legend. Tapping a week on it SHALL select that week.
 
-#### Scenario: CALiMAGic follows its schedule
-- **WHEN** the adjustment is off
-- **THEN** CALiMAGic's line matches its scheduled doses, including the weeks it's 0
+#### Scenario: Strength nudge
+- **WHEN** the visitor nudges the strength to 120%
+- **THEN** every point on the N-P-K chart is 1.2 times what it was
 
-### Requirement: Charts load from the site
-The chart library SHALL be served from the site itself at a pinned version.
+### Requirement: No chart library
+The charts SHALL be drawn by the site's own code, with no chart library.
 
 #### Scenario: Offline
 - **WHEN** the page is opened offline after an earlier visit

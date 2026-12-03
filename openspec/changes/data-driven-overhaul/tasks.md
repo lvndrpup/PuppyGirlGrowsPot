@@ -60,3 +60,9 @@ scripts are `.js` ES modules; only `site/` is deployed; deploy cleanup off; Char
 
 - [x] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
 - [x] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
+
+## 7. Feed page from the phone prototype
+
+- [x] 7.1 Tests first: `weekDoses` strength (100 or left out = as scheduled, 120 = ×1.2, non-positive or non-number throws); `npk(line, doses, week)` = Σ mL/gal × densityGPerMl × analysis % × 10 / 3.78541 for N, P2O5, K2O; every product has `densityGPerMl` and `analysis`; settings default and validate `strength` (50–150, steps of 10, else 100), `bucket` (else 3.5) and `bucketUnit` (gal or L). Then implement in `calc.js` and `settings.js`.
+- [x] 7.2 Rebuild `index.html`, `app.js`, `site.css` from `docs/mockups/feed-prototype.html` (Blend, Lavender teal): week chart picker, feed, tonight's mix with gauge and tick-off, N-P-K now and through the grow, water quick picks, my bottles, later card, full chart and grow notes. Remove `site/js/vendor/` and its `sw.js` cache entry.
+- [x] 7.3 Check at 375 px and desktop: no sideways scroll, no console errors besides the blocked service worker, week picking by tap and keyboard, ticks, nudge, bucket size, every bottle off.
