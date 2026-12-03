@@ -7,4 +7,4 @@
 - [x] 1.5 Offline cache lists `data/extras.json`
 - [x] 1.6 Check in a browser at 375 px and desktop width
 - [x] 2.1 Update docs per the Definition of Done in AGENTS.md
-- [ ] 2.2 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)
+- [x] 2.2 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)

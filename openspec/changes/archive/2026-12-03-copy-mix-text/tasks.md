@@ -14,4 +14,4 @@
 ## 3. Wrap up
 
 - [x] 3.1 Update docs per the Definition of Done in AGENTS.md (CHANGELOG entry; README if it lists features)
-- [ ] 3.2 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)
+- [x] 3.2 Review the branch with the adversarial-reviewer agent, then open a PR (open-pr skill)
