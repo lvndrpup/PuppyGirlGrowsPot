@@ -47,16 +47,22 @@ scripts are `.js` ES modules; only `site/` is deployed; deploy cleanup off; Char
 
 ## 4. Page in the chosen style
 
-- [ ] 4.1 (C picked as the default while Lavender reviews; see design.md "Look") Lavender picks a direction from `docs/mockups/style-directions.html`. Add a "Look" section to design.md.
+- [x] 4.1 Lavender picks a direction from the mockups in `docs/mockups/` (Blend in Lavender teal; see design.md "Look"). Add a "Look" section to design.md.
 - [x] 4.2 `site/index.html`, `site/css/site.css`, `site/js/app.js`, vendored `site/js/vendor/chart.umd.min.js` (4.6.2): setup controls, product switches in mixing order, this week's mix, full chart, water card, two charts; settings saved. Remove the old `css/`, `js/main.js`, `datasets/`.
 - [x] 4.3 Check in the in-app browser at 375 px and desktop: toggles round trip after reload, all products off, empty volume, tap adjust on, no console errors, no requests off-site. Commit `feat: rebuild the calculator page`.
 
 ## 5. Neocities extras and deploy
 
-- [ ] 5.1 (offline not checkable in the in-app browser, which blocks service workers; check on the live site) Old link redirect page, `not_found.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js` (stale-while-revalidate), icons and `og.png`, meta tags. Check offline reload in the browser and the redirect.
-- [ ] 5.2 `.github/workflows/site.yml`: `node --test` on PRs and pushes; on push to `main`, deploy `site/` with `bcomnes/deploy-to-neocities@v3.0.7`, `cleanup: false`, skipped with a notice when `NEOCITIES_API_TOKEN` is missing. Commit `feat: offline, previews and auto-deploy`.
+- [x] 5.1 (offline not checkable in the in-app browser, which blocks service workers; check on the live site) Old link redirect page, `not_found.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `sw.js` (stale-while-revalidate), icons and `og.png`, meta tags. Check offline reload in the browser and the redirect.
+- [x] 5.2 `.github/workflows/site.yml`: `node --test` on PRs and pushes; on push to `main`, deploy `site/` with `bcomnes/deploy-to-neocities@v3.0.7`, `cleanup: false`, skipped with a notice when `NEOCITIES_API_TOKEN` is missing. Commit `feat: offline, previews and auto-deploy`.
 
 ## 6. Docs and PR
 
-- [ ] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
-- [ ] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
+- [x] 6.1 Update docs per the Definition of Done in AGENTS.md (README, CHANGELOG, how to add the secret). Verify `openspec validate --strict` and `node --test` pass.
+- [x] 6.2 Review the branch with the adversarial-reviewer agent, fix its findings, then open a PR (open-pr skill). Lavender merges.
+
+## 7. Feed page from the phone prototype
+
+- [x] 7.1 Tests first: `weekDoses` strength (100 or left out = as scheduled, 120 = ×1.2, non-positive or non-number throws); `npk(line, doses, week)` = Σ mL/gal × densityGPerMl × analysis % × 10 / 3.78541 for N, P2O5, K2O; every product has `densityGPerMl` and `analysis`; settings default and validate `strength` (50–150, steps of 10, else 100), `bucket` (else 3.5) and `bucketUnit` (gal or L). Then implement in `calc.js` and `settings.js`.
+- [x] 7.2 Rebuild `index.html`, `app.js`, `site.css` from `docs/mockups/feed-prototype.html` (Blend, Lavender teal): week chart picker, feed, tonight's mix with gauge and tick-off, N-P-K now and through the grow, water quick picks, my bottles, later card, full chart and grow notes. Remove `site/js/vendor/` and its `sw.js` cache entry.
+- [x] 7.3 Check at 375 px and desktop: no sideways scroll, no console errors besides the blocked service worker, week picking by tap and keyboard, ticks, nudge, bucket size, every bottle off.

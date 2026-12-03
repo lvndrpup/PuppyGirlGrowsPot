@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PuppyGirl Grows Pot: ease-of-use directions (throwaway mockups)</title>
+<style>
+  body { margin: 0; padding: 1.5rem; background: #ecebf2; font-family: system-ui, sans-serif; color: #222; }
+  h1 { font-size: 1.2rem; margin: 0 0 .3rem; }
+  .intro { margin: 0 0 1rem; color: #555; max-width: 80ch; line-height: 1.45; }
+  .ideas { background: #fff; border-radius: 10px; padding: .8rem 1rem; max-width: 80ch; margin-bottom: 1.4rem; font-size: .9rem; line-height: 1.5; }
+  .ideas b { color: #6d4fd8; }
+  .new { display: inline-block; font: 700 9px/1 system-ui; background: #ffe08a; color: #6a4b00; padding: 2px 4px; border-radius: 3px; vertical-align: middle; margin-left: 3px; }
+  .row { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: flex-start; }
+  .opt { width: 340px; }
+  .opt h2 { font-size: 1rem; margin: 0 0 .25rem; }
+  .opt p { font-size: .82rem; color: #555; margin: 0 0 .6rem; min-height: 5.6em; line-height: 1.4; }
+  .phone { width: 340px; height: 680px; overflow: hidden; border-radius: 26px; border: 8px solid #222; position: relative; background: #fff; }
+
+  /* shared bits */
+  .pal { --lav: #a391f7; --lav-d: #6d4fd8; --pink: #ff9fc8; --pink-d: #c2307a; --mint: #63d7be; --ink: #2d2250; --muted: #6a6188; color: var(--ink); }
+  .ok { color: #1f6e5c; font-weight: 700; }
+
+  /* ---------- 1: Mixing checklist ---------- */
+  .m1 { font-family: "Trebuchet MS", system-ui; background: #f8f7ff; height: 100%; display: flex; flex-direction: column; }
+  .m1 .top { padding: 14px 14px 8px; background: linear-gradient(#efe8ff, #f8f7ff); }
+  .m1 .brand { font-weight: 900; color: var(--lav-d); font-size: 15px; }
+  .m1 .tag { font-size: 10px; color: var(--muted); }
+  .m1 .stepper { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .m1 .arrow { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 2px 6px #0001; }
+  .m1 .wk { text-align: center; }
+  .m1 .wk b { font-size: 22px; display: block; }
+  .m1 .wk span { font-size: 11px; color: var(--muted); }
+  .m1 .chips { display: flex; gap: 6px; margin-top: 10px; overflow: hidden; }
+  .m1 .chip { padding: 6px 10px; border-radius: 999px; background: #fff; font-size: 12px; border: 2px solid #e3dcff; white-space: nowrap; }
+  .m1 .chip.on { background: var(--lav); color: #fff; border-color: var(--lav-d); }
+  .m1 .list { padding: 8px 14px; flex: 1; }
+  .m1 .item { display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin-bottom: 7px; border-radius: 14px; background: #fff; border-left: 8px solid var(--c); box-shadow: 0 1px 3px #0001; font-size: 14px; }
+  .m1 .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #bbb; display: grid; place-items: center; font-size: 14px; flex: none; }
+  .m1 .item.done { opacity: .5; } .m1 .item.done .box { background: #2b8a74; border-color: #2b8a74; color: #fff; }
+  .m1 .item.done .nm { text-decoration: line-through; }
+  .m1 .item b { margin-left: auto; font-size: 17px; }
+  .m1 .ph { text-align: center; font-size: 12px; color: var(--lav-d); font-weight: 700; margin: 2px 0 8px; }
+  .m1 .bar { padding: 10px 14px 14px; background: #fff; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .m1 .bar .p { background: #2b8a74; color: #fff; border-radius: 999px; padding: 6px 10px; font-weight: 700; }
+  .m1 .progress { height: 6px; background: #eee; border-radius: 3px; margin: 4px 14px 0; }
+  .m1 .progress i { display: block; width: 43%; height: 100%; background: var(--mint); border-radius: 3px; }
+
+  /* ---------- 2: Today mode ---------- */
+  .m2 { font-family: "Trebuchet MS", system-ui; height: 100%; background: radial-gradient(circle at 20% 0, #ffd3e1, transparent 45%), radial-gradient(circle at 100% 30%, #c6f5d6, transparent 45%), #f8f7ff; padding: 14px; }
+  .m2 .brand { font-weight: 900; color: var(--lav-d); font-size: 15px; }
+  .m2 .tag { font-size: 10px; color: var(--muted); margin-bottom: 12px; }
+  .m2 .today { background: #fff; border-radius: 20px; padding: 14px; box-shadow: 0 6px 18px #6d4fd826; }
+  .m2 .day { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .m2 .big { font-size: 26px; font-weight: 900; margin: 2px 0; }
+  .m2 .since { font-size: 12px; color: var(--muted); }
+  .m2 .track { display: flex; gap: 3px; margin: 12px 0 4px; }
+  .m2 .track i { flex: 1; height: 8px; border-radius: 4px; background: #e3f8eb; }
+  .m2 .track i.b { background: #f1e6ff; } .m2 .track i.d { background: var(--lav); } .m2 .track i.n { background: var(--pink-d); }
+  .m2 .lbl { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); }
+  .m2 .mix { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .m2 .tile { border-radius: 14px; padding: 8px 10px; background: color-mix(in srgb, var(--c) 35%, #fff); font-size: 11px; }
+  .m2 .tile b { display: block; font-size: 18px; }
+  .m2 .tile small { color: var(--muted); }
+  .m2 .phline { grid-column: 1 / -1; text-align: center; font-size: 11px; color: var(--lav-d); font-weight: 700; }
+  .m2 .foot { margin-top: 12px; display: flex; gap: 6px; }
+  .m2 .foot span { flex: 1; text-align: center; padding: 9px 4px; border-radius: 12px; background: #fff; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px #0001; }
+  .m2 .setup { margin-top: 10px; font-size: 11px; background: #ffffffa8; padding: 8px 10px; border-radius: 12px; color: var(--muted); }
+
+  /* ---------- 3: Bottle shelf ---------- */
+  .m3 { font-family: "Trebuchet MS", system-ui; height: 100%; background: #fbf8f2; padding: 14px; }
+  .m3 .brand { font-weight: 900; font-size: 15px; color: var(--lav-d); }
+  .m3 .tag { font-size: 10px; color: var(--muted); }
+  .m3 .wk { display: flex; gap: 4px; margin: 10px 0; overflow: hidden; }
+  .m3 .wk span { padding: 6px 8px; border-radius: 8px; font-size: 11px; background: #fff; border: 1px solid #e8e2d4; }
+  .m3 .wk span.now { background: var(--ink); color: #fff; }
+  .m3 .shelf { display: flex; gap: 8px; align-items: flex-end; padding: 6px 4px 0; border-bottom: 8px solid #d9c9a8; height: 210px; overflow: hidden; }
+  .m3 .bottle { width: 40px; flex: none; display: flex; flex-direction: column; align-items: center; }
+  .m3 .cap { width: 18px; height: 10px; background: #444; border-radius: 3px 3px 0 0; }
+  .m3 .body { width: 40px; border-radius: 8px 8px 4px 4px; background: var(--c); position: relative; display: flex; align-items: flex-end; justify-content: center; }
+  .m3 .body em { position: absolute; top: 6px; left: 2px; right: 2px; font: 700 7px/1.1 system-ui; text-align: center; color: #222; font-style: normal; background: #fffc; border-radius: 3px; padding: 2px 0; }
+  .m3 .body b { font-size: 11px; padding: 3px 0; color: #222; }
+  .m3 .off { opacity: .25; filter: grayscale(1); }
+  .m3 .cap2 { font-size: 10px; color: var(--muted); margin: 6px 0 10px; }
+  .m3 .order { background: #fff; border-radius: 12px; padding: 10px; font-size: 12px; border: 1px solid #e8e2d4; line-height: 1.7; }
+  .m3 .order b { color: var(--lav-d); }
+  .m3 .meter { margin-top: 10px; background: #fff; border-radius: 12px; padding: 10px; border: 1px solid #e8e2d4; font-size: 11px; }
+  .m3 .gauge { position: relative; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #e3dcff, #e3dcff 50%, #c9f0dc 50%, #c9f0dc 76%, #ffd3e1 76%); margin: 6px 0 3px; }
+  .m3 .gauge i { position: absolute; left: 72%; top: -4px; width: 4px; height: 22px; background: var(--ink); border-radius: 2px; }
+
+  /* ---------- 4: Tidy old-web ---------- */
+  .m4 { font-family: "Trebuchet MS", system-ui; height: 100%; padding: 12px; color: #222;
+        background-color: #241a4d; background-image: radial-gradient(#ffffff40 1px, transparent 1.5px); background-size: 28px 28px; }
+  .m4 .title { color: #ffd6f5; font-weight: 900; text-align: center; font-size: 19px; text-shadow: 2px 2px 0 #6d4fd8; }
+  .m4 .tag { color: #cfc3ff; text-align: center; font-size: 10px; margin-bottom: 8px; }
+  .m4 .win { background: #f3effe; border: 2px solid; border-color: #fff #6b5aa8 #6b5aa8 #fff; margin-bottom: 9px; }
+  .m4 .bar { background: linear-gradient(90deg, #8b6ff0, #e98cc0); color: #fff; font: 700 11px/1 system-ui; padding: 4px 6px; display: flex; justify-content: space-between; }
+  .m4 .in { padding: 8px; font-size: 12px; }
+  .m4 .row2 { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #c9bdf0; }
+  .m4 .row2 i { display: inline-block; width: 9px; height: 9px; border: 1px solid #333; margin-right: 6px; }
+  .m4 .btns { display: flex; gap: 4px; flex-wrap: wrap; }
+  .m4 .btns span { padding: 4px 7px; font-size: 11px; background: #e6e0fa; border: 2px solid; border-color: #fff #8a7cc0 #8a7cc0 #fff; }
+  .m4 .btns span.on { border-color: #8a7cc0 #fff #fff #8a7cc0; background: #d6ccf7; font-weight: 700; }
+  .m4 .b88s { display: flex; gap: 5px; justify-content: center; margin-top: 6px; }
+  .m4 .b88 { width: 88px; height: 31px; font: 700 8px/1.05 "Courier New", monospace; display: grid; place-items: center; text-align: center; border: 1px solid #fff; }
+  .m4 .hint { font-size: 9px; color: #cfc3ff; text-align: center; margin-top: 4px; }
+</style>
+</head>
+<body>
+<h1>PuppyGirl Grows Pot: ease-of-use directions</h1>
+<p class="intro">Throwaway sketches, with real numbers: <b>bloom week 2, medium feed, 5 gallons</b>. They focus on standing at
+the reservoir with wet hands and a phone. Styles and ideas can be mixed: any look below can take any of the ideas.</p>
+
+<div class="ideas">
+  <b>Ideas the sketches try</b> (<span class="new">NEW</span> = not built yet, each is small):<br>
+  ① <b>Tick off as you pour</b>: tap a nutrient once it's in the bucket; it greys out, and a progress bar fills. Resets each visit. <span class="new">NEW</span><br>
+  ② <b>Today mode</b>: enter the day you planted once, and the page opens on this week automatically. <span class="new">NEW</span><br>
+  ③ <b>Quick volume buttons</b>: 1 gal / 5 gal / my bucket, instead of typing. <span class="new">NEW</span><br>
+  ④ <b>‹ › week arrows</b> as big thumb targets, next to the week path. <span class="new">NEW</span><br>
+  ⑤ <b>PPM gauge</b>: where your mix lands against the week's target, at a glance. <span class="new">NEW</span>
+</div>
+
+<div class="row">
+
+  <!-- 1 -->
+  <div class="opt">
+    <h2>1. Mixing checklist</h2>
+    <p>The whole screen is the mix, as a checklist in pour order with big rows. The week is picked with arrows, and the volume
+    with quick buttons. Setup and charts move below. Easiest to use mid-mix. Tries ①③④.</p>
+    <div class="phone pal"><div class="m1">
+      <div class="top">
+        <div class="brand">PuppyGirl Grows Pot</div>
+        <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+        <div class="stepper">
+          <span class="arrow">‹</span>
+          <div class="wk"><b>Bloom week 2</b><span>early bloom · medium feed</span></div>
+          <span class="arrow">›</span>
+        </div>
+        <div class="chips"><span class="chip">1 L</span><span class="chip">1 gal</span><span class="chip on">5 gal</span><span class="chip">10 gal</span><span class="chip">other…</span></div>
+      </div>
+      <div class="progress"><i></i></div>
+      <div class="list">
+        <div class="item done" style="--c:#7fb4ff"><span class="box">✓</span><span class="nm">Armor Si</span><b>12.5 mL</b></div>
+        <div class="item done" style="--c:#ff9f66"><span class="box">✓</span><span class="nm">CALiMAGic</span><b>9.5 mL</b></div>
+        <div class="item done" style="--c:#9b7ff7"><span class="box">✓</span><span class="nm">FloraMicro</span><b>23.5 mL</b></div>
+        <div class="item" style="--c:#63d7be"><span class="box"></span><span class="nm">FloraGro</span><b>19 mL</b></div>
+        <div class="item" style="--c:#ff9fc8"><span class="box"></span><span class="nm">FloraBloom</span><b>33 mL</b></div>
+        <div class="item" style="--c:#b9f7d8"><span class="box"></span><span class="nm">Liquid KoolBloom</span><b>5 mL</b></div>
+        <div class="ph">💧 now pH to 5.8–6.2</div>
+        <div class="item" style="--c:#7cff9e"><span class="box"></span><span class="nm">Rapid Start</span><b>5 mL</b></div>
+      </div>
+      <div class="bar"><span>3 of 7 in</span><span class="p">≈ 1,469 ppm ✓ 1100–1500</span></div>
+    </div></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="opt">
+    <h2>2. Today mode</h2>
+    <p>Opens on the week you're in, worked out from your planting date, with a strip showing how far along the grow is. The mix
+    shows as tiles. You never pick a week unless you want to. Tries ②③.</p>
+    <div class="phone pal"><div class="m2">
+      <div class="brand">PuppyGirl Grows Pot</div>
+      <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+      <div class="today">
+        <div class="day">Today · day 44</div>
+        <div class="big">Bloom week 2</div>
+        <div class="since">planted 19 Oct · harvest in about 7 weeks</div>
+        <div class="track"><i></i><i></i><i></i><i></i><i class="b d"></i><i class="b n"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+        <div class="lbl"><span>grow</span><span>bloom</span><span>flush</span></div>
+        <div class="mix">
+          <div class="tile" style="--c:#7fb4ff">1 · Armor Si<b>12.5 mL</b></div>
+          <div class="tile" style="--c:#ff9f66">2 · CALiMAGic<b>9.5 mL</b></div>
+          <div class="tile" style="--c:#9b7ff7">3 · FloraMicro<b>23.5 mL</b></div>
+          <div class="tile" style="--c:#63d7be">4 · FloraGro<b>19 mL</b></div>
+          <div class="tile" style="--c:#ff9fc8">5 · FloraBloom<b>33 mL</b></div>
+          <div class="tile" style="--c:#b9f7d8">6 · KoolBloom<b>5 mL</b></div>
+          <div class="phline">💧 pH 5.8–6.2, then</div>
+          <div class="tile" style="--c:#7cff9e">7 · Rapid Start<b>5 mL</b></div>
+          <div class="tile" style="--c:#fff"><small>for</small><b>5 gal</b><small>≈ 1,469 ppm <span class="ok">✓</span></small></div>
+        </div>
+      </div>
+      <div class="foot"><span>‹ last week</span><span>whole chart</span><span>next week ›</span></div>
+      <div class="setup">⚙ My setup: medium feed · 5 gal · water 12 ppm · 8 nutrients on</div>
+    </div></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="opt">
+    <h2>3. Bottle shelf</h2>
+    <p>Your nutrients as a row of bottles: tap a bottle to switch it off, and the label shows this week's amount. Below are
+    the pour order and a PPM gauge. The most visual and the most fun, but bottles get small with many products.
+    Tries ⑤. Plain shapes, no brand logos.</p>
+    <div class="phone pal"><div class="m3">
+      <div class="brand">PuppyGirl Grows Pot</div>
+      <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+      <div class="wk"><span>G4</span><span>B1</span><span class="now">B2</span><span>B3</span><span>B4</span><span>B5</span><span>…</span></div>
+      <div class="shelf">
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#7fb4ff;height:110px"><em>ARMOR SI</em><b>12.5</b></span></div>
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#ff9f66;height:120px"><em>CALI MAGIC</em><b>9.5</b></span></div>
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#9b7ff7;height:150px"><em>FLORA MICRO</em><b>23.5</b></span></div>
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#63d7be;height:150px"><em>FLORA GRO</em><b>19</b></span></div>
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#ff9fc8;height:150px"><em>FLORA BLOOM</em><b>33</b></span></div>
+        <div class="bottle"><span class="cap"></span><span class="body" style="--c:#b9f7d8;height:100px"><em>KOOL BLOOM</em><b>5</b></span></div>
+        <div class="bottle off"><span class="cap"></span><span class="body" style="--c:#ffe88a;height:105px"><em>FLORAL ICIOUS</em><b>off</b></span></div>
+      </div>
+      <div class="cap2">mL for 5 gal · tap a bottle to switch it off · scroll for more →</div>
+      <div class="order"><b>Pour in this order:</b> Armor Si → CALiMAGic → Micro → Gro → Bloom → KoolBloom → <b>pH 5.8–6.2</b> → Rapid Start</div>
+      <div class="meter">Your mix lands at <b>≈ 1,469 ppm</b> <span class="ok">✓ in target</span>
+        <div class="gauge"><i></i></div>
+        <div style="display:flex;justify-content:space-between"><span>0</span><span>1100</span><span>1500</span><span>2000</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="opt">
+    <h2>4. Tidy old-web</h2>
+    <p>Option A from before, toned down: quiet star background, beveled windows, chunky old-school buttons for week and
+    volume, and 88×31 buttons in the footer. The most "Neocities". This is where Gemini's buttons, stickers and decals fit best.
+    Tries ③④.</p>
+    <div class="phone pal"><div class="m4">
+      <div class="title">PuppyGirl Grows Pot</div>
+      <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
+      <div class="win"><div class="bar"><span>🗓 week</span><span>_ □ ×</span></div>
+        <div class="in"><div class="btns"><span>‹</span><span>G4</span><span>B1</span><span class="on">B2</span><span>B3</span><span>B4</span><span>›</span></div></div></div>
+      <div class="win"><div class="bar"><span>🪣 water</span><span>_ □ ×</span></div>
+        <div class="in"><div class="btns"><span>1 L</span><span>1 gal</span><span class="on">5 gal</span><span>other…</span></div></div></div>
+      <div class="win"><div class="bar"><span>🧪 bloom week 2 mix · medium</span><span>_ □ ×</span></div>
+        <div class="in">
+          <div class="row2"><span><i style="background:#7fb4ff"></i>1. Armor Si</span><b>12.5 mL</b></div>
+          <div class="row2"><span><i style="background:#ff9f66"></i>2. CALiMAGic</span><b>9.5 mL</b></div>
+          <div class="row2"><span><i style="background:#9b7ff7"></i>3. FloraMicro</span><b>23.5 mL</b></div>
+          <div class="row2"><span><i style="background:#63d7be"></i>4. FloraGro</span><b>19 mL</b></div>
+          <div class="row2"><span><i style="background:#ff9fc8"></i>5. FloraBloom</span><b>33 mL</b></div>
+          <div class="row2"><span><i style="background:#b9f7d8"></i>6. KoolBloom</span><b>5 mL</b></div>
+          <div class="row2"><span>💧 pH 5.8–6.2</span><span></span></div>
+          <div class="row2"><span><i style="background:#7cff9e"></i>7. Rapid Start</span><b>5 mL</b></div>
+          <div class="row2" style="border:0"><span>≈ 1,469 ppm</span><span class="ok">✓ 1100–1500</span></div>
+        </div></div>
+      <div class="b88s">
+        <span class="b88" style="background:#6d4fd8;color:#fff">GROW<br>JOURNAL</span>
+        <span class="b88" style="background:#ff9fc8;color:#2d2250">ON<br>NEOCITIES</span>
+      </div>
+      <div class="hint">(gemini-made buttons and stickers would go here)</div>
+    </div></div>
+  </div>
+
+</div>
+</body>
+</html>

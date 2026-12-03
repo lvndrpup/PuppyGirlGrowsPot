@@ -8,12 +8,12 @@ Lets a grower leave out products they don't use, so the mix, PPM estimate and ch
 
 ### Requirement: Switch any product on or off
 Every product in the line SHALL have an on/off switch, shown in mixing order with its colour. A product that is
-off SHALL be left out of this week's mix, the full chart, the legend, the mixing order, the estimated PPM and the
-dose chart.
+off SHALL be left out of this week's mix, the full chart, the legend, the mixing order, the estimated PPM, the N-P-K
+and the charts.
 
 #### Scenario: Turning Armor Si off
 - **WHEN** the visitor switches Armor Si off
-- **THEN** it disappears from the mix, chart and dose chart, and every week's estimated PPM drops by its dose × 18
+- **THEN** it disappears from the mix, the full chart and N-P-K, and every week's estimated PPM drops by its dose × 18
 
 ### Requirement: Defaults
 A first-time visitor SHALL see each product as its line file's `on` value says. For General Hydroponics,
