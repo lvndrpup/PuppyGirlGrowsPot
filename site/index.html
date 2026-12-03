@@ -33,6 +33,7 @@
 <main>
   <p class="error" id="error" role="alert" hidden></p>
 
+  <div class="dash">
   <section class="card" aria-labelledby="weekTitle">
     <h2 id="weekTitle"><span><img class="ico" src="icons/icon-calendar.png" alt="" width="24" height="24">pick a week</span><small>tap any week</small></h2>
     <p class="wk"><b id="wkName"></b> <span id="wkSub"></span></p>
@@ -49,7 +50,7 @@
   </section>
 
   <section class="card" aria-labelledby="growTitle">
-    <h2 id="growTitle"><span>how you grow</span></h2>
+    <h2 id="growTitle"><span><img class="ico" src="icons/icon-plant.png" alt="" width="24" height="24">how you grow</span></h2>
     <div class="row"><label class="lbl" for="lineSel">nutrients</label><select id="lineSel"></select></div>
     <p class="hint" id="lineSource"></p>
     <div class="row" role="group" aria-label="Growing medium"><span class="lbl">medium</span><span id="media" class="chips"></span></div>
@@ -65,6 +66,7 @@
     <p class="hint" id="tapNote"></p>
   </section>
 
+  <div class="side">
   <section class="card" aria-labelledby="mixTitle">
     <h2 id="mixTitle"><span><img class="ico" src="icons/icon-beaker.png" alt="" width="24" height="24">tonight's mix</span><small id="volTxt"></small></h2>
     <svg id="gauge" viewBox="0 0 330 34" role="img"></svg>
@@ -84,6 +86,7 @@
     <div class="npk" id="npk"></div>
     <p class="hint">Estimated ppm of N, P₂O₅ and K₂O, the way labels list them.</p>
   </section>
+  </div>
 
   <section class="card" aria-labelledby="npkWeeksTitle">
     <h2 id="npkWeeksTitle"><span><img class="ico" src="icons/icon-chart.png" alt="" width="24" height="24">N-P-K through the grow</span><small>tap to pick</small></h2>
@@ -106,6 +109,8 @@
       <li><b>More extras</b>: water conditioner, algae control and the like (#2).</li>
     </ul>
   </section>
+
+  </div>
 
   <details class="card full">
     <summary>Show the whole chart, every week</summary>

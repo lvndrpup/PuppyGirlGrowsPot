@@ -5,6 +5,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- A little plant icon on the "how you grow" card.
+
+### Changed
+- On a wide screen the page is now a dashboard: the week chart and your settings on the left, tonight's mix and its
+  N-P-K on the right, staying in view while you scroll. Text grows a little on big monitors. Phones look the same.
+
 ### Fixed
 - After an update the page could show new parts with old ones from the offline copy, like giant section icons.
   It now loads fresh when you are online, and uses the saved copy when there is no signal or it hangs for 3 seconds.
