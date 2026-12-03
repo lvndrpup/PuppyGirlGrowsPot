@@ -54,3 +54,10 @@ Lavender teal palette (`docs/mockups/feed-prototype.html`, design.md "Look").
 - No 88×31 buttons for now; the footer stays plain.
 - Only use what Gemini's terms let you publish, and keep this prompt with the files so we know where they came
   from.
+
+## What came back and what's used
+Meshy turned the Gemini sheet into 38 separate 1024×1024 PNGs on white (kept outside the repo, too big to commit).
+The nine section-title icons are in `site/icons/icon-*.png`, made with
+`powershell -File docs/mockups/cut-icon.ps1 <in.png> <out.png> 64`: it removes the white page around the outline,
+trims, and saves a square transparent PNG (Windows' built-in imaging, nothing to install). The phase icons,
+stickers, mascot, dividers and tiles aren't used yet.

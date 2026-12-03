@@ -34,14 +34,14 @@
   <p class="error" id="error" role="alert" hidden></p>
 
   <section class="card" aria-labelledby="weekTitle">
-    <h2 id="weekTitle"><span>pick a week</span><small>tap any week</small></h2>
+    <h2 id="weekTitle"><span><img class="ico" src="icons/icon-calendar.png" alt="" width="64" height="64">pick a week</span><small>tap any week</small></h2>
     <p class="wk"><b id="wkName"></b> <span id="wkSub"></span></p>
     <svg id="weekChart" viewBox="0 0 330 144" role="group" aria-label="Weeks: target PPM and your mix"></svg>
     <p class="legend"><span><i class="sw-ink"></i>your mix (estimate)</span><span><i class="sw-target"></i>target</span><span><b class="off">▲▼</b> estimate off target</span></p>
   </section>
 
   <section class="card" aria-labelledby="feedTitle">
-    <h2 id="feedTitle"><span>feed</span></h2>
+    <h2 id="feedTitle"><span><img class="ico" src="icons/icon-bucket.png" alt="" width="64" height="64">feed</span></h2>
     <div class="row" role="group" aria-label="Feed strength"><span class="lbl">strength</span><span id="ints" class="chips"></span></div>
     <div class="row" role="group" aria-label="Nudge"><span class="lbl">nudge</span><button type="button" id="cooler">− 10%</button><b id="strength" class="pct" aria-live="polite"></b><button type="button" id="hotter">+ 10%</button></div>
     <div class="row" role="group" aria-label="Water"><span class="lbl">water</span><span id="vols" class="chips"></span></div>
@@ -49,7 +49,7 @@
   </section>
 
   <section class="card" aria-labelledby="waterTitle">
-    <h2 id="waterTitle"><span>your water</span></h2>
+    <h2 id="waterTitle"><span><img class="ico" src="icons/icon-water-tap.png" alt="" width="64" height="64">your water</span></h2>
     <div class="row"><label class="lbl" for="startPpm">start PPM</label><input id="startPpm" type="number" min="0" step="1" inputmode="numeric"><span id="waterPicks" class="chips"></span></div>
     <p class="water-has" id="waterHas"></p>
     <label class="toggle"><span id="tapAdjustLabel">Hard tap water: cut cal-mag by what the water already has</span><input type="checkbox" id="tapAdjust"></label>
@@ -57,7 +57,7 @@
   </section>
 
   <section class="card" aria-labelledby="mixTitle">
-    <h2 id="mixTitle"><span>tonight's mix</span><small id="volTxt"></small></h2>
+    <h2 id="mixTitle"><span><img class="ico" src="icons/icon-beaker.png" alt="" width="64" height="64">tonight's mix</span><small id="volTxt"></small></h2>
     <svg id="gauge" viewBox="0 0 330 34" role="img"></svg>
     <p class="gauge-txt"><span id="ppmTxt"></span><span id="ppmTarget"></span></p>
     <div class="comp" id="comp" role="img" aria-label="Share of the PPM by bottle"></div>
@@ -68,26 +68,26 @@
   </section>
 
   <section class="card" aria-labelledby="npkTitle">
-    <h2 id="npkTitle"><span>N-P-K tonight</span><small>from bottle labels</small></h2>
+    <h2 id="npkTitle"><span><img class="ico" src="icons/icon-npk.png" alt="" width="64" height="64">N-P-K tonight</span><small>from bottle labels</small></h2>
     <p class="npk-big" id="npkRatio"></p>
     <div class="npk" id="npk"></div>
     <p class="hint">Estimated ppm of N, P₂O₅ and K₂O, the way labels list them.</p>
   </section>
 
   <section class="card" aria-labelledby="npkWeeksTitle">
-    <h2 id="npkWeeksTitle"><span>N-P-K through the grow</span><small>tap to pick</small></h2>
+    <h2 id="npkWeeksTitle"><span><img class="ico" src="icons/icon-chart.png" alt="" width="64" height="64">N-P-K through the grow</span><small>tap to pick</small></h2>
     <p class="legend" id="npkLegend"></p>
     <svg id="npkChart" viewBox="0 0 330 120" role="group" aria-label="N, P and K by week"></svg>
   </section>
 
   <section class="card" aria-labelledby="ingredientsTitle">
-    <h2 id="ingredientsTitle"><span>my ingredients</span><small>off = gone from list &amp; charts</small></h2>
+    <h2 id="ingredientsTitle"><span><img class="ico" src="icons/icon-ingredients.png" alt="" width="64" height="64">my ingredients</span><small>off = gone from list &amp; charts</small></h2>
     <p class="hint" id="lineName"></p>
     <div id="ingredients"></div>
   </section>
 
   <section class="card later" aria-labelledby="laterTitle">
-    <h2 id="laterTitle"><span>later</span></h2>
+    <h2 id="laterTitle"><span><img class="ico" src="icons/icon-sparkle.png" alt="" width="64" height="64">later</span></h2>
     <ul>
       <li><b>Other brands</b>: a nutrient line dropdown here, with ready-made setups (#1).</li>
       <li><b>Extras</b>: water conditioner, algae control and the like, as extra bottles (#2).</li>
@@ -104,7 +104,7 @@
   </details>
 
   <section class="card notes" aria-labelledby="notesTitle">
-    <h2 id="notesTitle"><span>grow notes</span></h2>
+    <h2 id="notesTitle"><span><img class="ico" src="icons/icon-notebook.png" alt="" width="64" height="64">grow notes</span></h2>
     <ul id="notes"></ul>
   </section>
 </main>
