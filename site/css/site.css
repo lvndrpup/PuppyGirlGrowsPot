@@ -66,6 +66,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 .75rem 1.5rem; display: grid
   background: var(--tape) center / contain no-repeat; transform: translateX(-50%) rotate(-3deg);
 }
 .tape-teal::before { transform: translateX(-50%) rotate(2.5deg); }
+/* Keep 1099px one below the dashboard breakpoint (1100px) above. */
 @media (max-width: 1099px) { .wide-only::before { content: none; } }
 .card > h2 small { font-weight: 400; font-size: .75rem; opacity: .8; }
 .card > h2 .ico { width: 1.5rem; height: 1.5rem; margin: -.3rem .35rem -.3rem 0; vertical-align: middle; }
@@ -172,6 +173,6 @@ footer .moon { display: block; width: 3.5rem; height: auto; margin: 0 auto -.2re
 
 @media print {
   body { background: #fff; }
-  footer, .later, .taped::before, .stars, .full summary, #reset, .progress { display: none; }
+  footer, .later, .taped::before, .stars, .party, .full summary, #reset, .progress { display: none; }
   .card { box-shadow: none; border-color: #ccc; }
 }
