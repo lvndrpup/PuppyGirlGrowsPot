@@ -75,6 +75,17 @@ export function extraDoses(line, extras, on) {
 }
 
 /**
+ * The line's mixing order with the extras that are on slotted in: water treatment first, then the line's bottles,
+ * extras that go in before pH, pH, and extras that go in after pH.
+ */
+export function mixOrderWith(line, extras, on) {
+  const slot = (s) => Object.keys(extras).filter((id) => on[id] && extras[id].mixSlot === s);
+  const order = [...slot('water'), ...line.mixOrder];
+  order.splice(order.indexOf('ph'), 0, ...slot('beforePh'));
+  return [...order, ...slot('afterPh')];
+}
+
+/**
  * Estimated PPM (500 scale) per week: starting water plus each dosed product's contribution. A product with no
  * known PPM factor (null) adds nothing; the page says it isn't counted.
  */

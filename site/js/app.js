@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, estimatedPpm, npk } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -54,14 +54,7 @@ const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(set
 const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const medium = () => media[settings.medium];
 const bottle = (id) => line.products[id] ?? extras[id];
-// The line's mixing order with the extras that are on slotted in: water treatment first, then the line's bottles,
-// then extras that go in before pH, pH, and extras that go in after pH.
-function mixOrder() {
-  const slot = (s) => Object.keys(extras).filter((id) => settings.extras[id] && extras[id].mixSlot === s);
-  const order = [...slot('water'), ...line.mixOrder];
-  order.splice(order.indexOf('ph'), 0, ...slot('beforePh'));
-  return [...order, ...slot('afterPh')];
-}
+const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
@@ -251,7 +244,7 @@ function renderMix(doses, ppm) {
   $('idle').textContent = idle.length ? `Also on, but not tonight: ${idle.join(', ')}.` : '';
   const n = items.filter((s) => done.has(s.id)).length;
   $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
-  $('count').textContent = !onSet().size ? 'All your ingredients are off. Switch some on in "my ingredients".'
+  $('count').textContent = !onSet().size && !items.length ? 'All your ingredients are off. Switch some on in "my ingredients".'
     : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
       : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
 

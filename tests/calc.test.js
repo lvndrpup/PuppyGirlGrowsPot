@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, estimatedPpm, npk } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -137,4 +137,11 @@ test('extraDoses: per-fill extras that are on, by stage; as-needed and off extra
 test('estimatedPpm counts an extra with no PPM factor as nothing', () => {
   const line = { weeks: [{}], products: { a: { ppmPerMlGal: 10 }, x: { ppmPerMlGal: null } } };
   assert.equal(estimatedPpm(line, { a: [2], x: [5] }, 12)[0], 32);
+});
+
+test('mixOrderWith slots extras that are on around the line bottles and pH', () => {
+  const line = { mixOrder: ['a', 'b', 'ph', 'c'] };
+  const extras = { w: { mixSlot: 'water' }, pre: { mixSlot: 'beforePh' }, post: { mixSlot: 'afterPh' }, off: { mixSlot: 'water' } };
+  assert.deepEqual(mixOrderWith(line, extras, { w: true, pre: true, post: true, off: false }), ['w', 'a', 'b', 'pre', 'ph', 'c', 'post']);
+  assert.deepEqual(mixOrderWith(line, extras, {}), ['a', 'b', 'ph', 'c']);
 });
