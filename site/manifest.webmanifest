@@ -1,7 +1,7 @@
 {
   "name": "PuppyGirl Grows Pot",
-  "short_name": "Grows Pot",
-  "description": "Week-by-week hydro feeding calculator for the General Hydroponics Flora series.",
+  "short_name": "Puppy Grows",
+  "description": "Week-by-week hydro feeding calculator: General Hydroponics Flora or CANNA, scaled to your water.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
