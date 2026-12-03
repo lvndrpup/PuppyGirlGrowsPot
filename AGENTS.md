@@ -41,6 +41,20 @@ changes were built, because a later change can rewrite an earlier one's requirem
   changes only the wording of docs can skip it; say so in the PR.
 - Lavender merges. Agents never merge.
 
+## Releasing
+Versions follow [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`, tagged `vX.Y.Z`. For this site:
+- **Major:** something people rely on stops working: saved settings reset, an old link breaks, a feature goes.
+- **Minor:** something new: a feature, a nutrient line, a medium.
+- **Patch:** fixes, wording and look. A dose change is at least a patch and is called out in its changelog entry.
+
+Lavender decides when to release. A release is its own PR (`chore: release vX.Y.Z`):
+1. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty `## [Unreleased]`
+   above it, and update the compare links at the bottom.
+2. Set `VERSION` in `site/sw.js` (this also renames the offline cache) and the footer's `id="version"` link in
+   `site/index.html`. `tests/version.test.js` fails until all three match.
+3. Once Lavender has merged it: `git tag vX.Y.Z <merge commit> && git push origin vX.Y.Z`, then
+   `gh release create vX.Y.Z --notes-file <that version's changelog section>`.
+
 ## Engineering rules
 - YAGNI: add no feature, option, abstraction or file without a current requirement. Issues #1 and #2 are the
   planned directions: don't make them harder, but don't build them early either.

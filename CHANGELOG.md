@@ -1,8 +1,14 @@
 # Changelog
 
 What changed on the live site, newest first. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGENTS.md "Releasing" says what
+counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-03
+The first numbered release: the rebuilt calculator. The site before it was never versioned.
+
 ### Added
 - Pick any week, back or ahead, by tapping it on a chart of the whole grow, grouped into grow and bloom.
 - Tonight's mix in mixing order, measured for your water, as a checklist you tick off as you pour.
@@ -29,3 +35,6 @@ What changed on the live site, newest first. Format: [Keep a Changelog](https://
 - The estimated PPM now includes Armor Si and Liquid KoolBloom, so it reads higher in the weeks that use them.
   The doses themselves are unchanged.
 - The water card showed its note twice.
+
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/releases/tag/v1.0.0

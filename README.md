@@ -22,6 +22,8 @@ your browser, and the site works offline once you've visited.
 - Tests: `node --test` (Node 20 or later, nothing to install).
 - Preview: `npx -y http-server site -p 8137 -c-1`, then open <http://localhost:8137>.
 - Work goes through OpenSpec (`openspec/`) and pull requests. Rules for people and agents: [AGENTS.md](AGENTS.md).
+- Releases use [Semantic Versioning](https://semver.org), tagged `vX.Y.Z` on GitHub. What changed in each one:
+  [CHANGELOG.md](CHANGELOG.md). How to cut one: AGENTS.md "Releasing".
 
 ## Deploying
 Every push to `main` runs the tests, then publishes `site/` to Neocities. Files that exist only on Neocities are

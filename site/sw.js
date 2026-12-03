@@ -1,6 +1,7 @@
 // Offline mode: keep a copy of the calculator, serve it at once, refresh it in the background.
-// shortcut: stale-while-revalidate, so a deploy shows on the second visit; bump CACHE to force it sooner.
-const CACHE = 'pggp-v2';
+// shortcut: stale-while-revalidate, so a deploy shows on the second visit; each release's new VERSION renames the cache.
+const VERSION = '1.0.0'; // the site's release, from CHANGELOG.md (tests/version.test.js checks they match)
+const CACHE = `pggp-${VERSION}`;
 const FILES = [
   './', 'css/site.css', 'js/app.js', 'js/calc.js', 'js/settings.js',
   'data/lines.json', 'data/lines/general-hydroponics.json', 'manifest.webmanifest',
