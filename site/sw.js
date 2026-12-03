@@ -8,7 +8,7 @@ const FILES = [
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   'icons/icon-calendar.png', 'icons/icon-bucket.png', 'icons/icon-water-tap.png', 'icons/icon-beaker.png',
   'icons/icon-npk.png', 'icons/icon-chart.png', 'icons/icon-ingredients.png', 'icons/icon-sparkle.png',
-  'icons/icon-notebook.png',
+  'icons/icon-notebook.png', 'icons/icon-plant.png',
 ];
 
 self.addEventListener('install', (event) => {
