@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Fixed
+- After an update the page could show new parts with old ones from the offline copy, like giant section icons.
+  It now loads fresh when you are online, and uses the saved copy when there is no signal or it hangs for 3 seconds.
 
 ## [1.1.0] - 2026-12-03
 ### Added

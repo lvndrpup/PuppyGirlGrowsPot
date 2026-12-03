@@ -1,5 +1,5 @@
-// Offline mode: keep a copy of the calculator, serve it at once, refresh it in the background.
-// shortcut: stale-while-revalidate, so a deploy shows on the second visit; each release's new VERSION renames the cache.
+// Offline mode: always load fresh when online, and keep a copy of the calculator for when there is no signal.
+// Each release's new VERSION renames the cache.
 const VERSION = '1.1.0'; // the site's release, from CHANGELOG.md (tests/version.test.js checks they match)
 const CACHE = `pggp-${VERSION}`;
 const FILES = [
@@ -12,7 +12,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -24,16 +24,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
-  event.respondWith(caches.open(CACHE).then(async (cache) => {
-    const cached = await cache.match(request, { ignoreSearch: true });
-    const fresh = fetch(request).then((res) => {
-      if (res.ok) cache.put(request, res.clone());
-      return res;
-    });
-    if (cached) {
-      event.waitUntil(fresh.catch(() => {}));
-      return cached;
-    }
-    return fresh;
-  }));
+  // Network first, so a page load gets the files of one deploy together (no-cache skips the browser's own cache).
+  // If the network fails or hangs for 3 s (one bar in the grow room), use the saved copy instead.
+  const fresh = fetch(request, { cache: 'no-cache' }).then(async (res) => {
+    if (res.ok) await (await caches.open(CACHE)).put(request, res.clone());
+    return res;
+  });
+  event.waitUntil(fresh.catch(() => {}));
+  const saved = () => caches.open(CACHE).then((cache) => cache.match(request, { ignoreSearch: true }));
+  const slow = new Promise((resolve) => setTimeout(resolve, 3000)).then(saved);
+  event.respondWith(Promise.race([fresh.catch(saved), slow.then((hit) => hit || fresh)]).then((res) => res || fresh));
 });

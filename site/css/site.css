@@ -39,7 +39,7 @@ main { max-width: 640px; margin: 0 auto; padding: 0 .75rem 1.5rem; display: grid
 .card { background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0 .75rem .75rem; overflow: hidden; }
 /* Each card's heading is its window title bar. */
 .card > h2 {
-  display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
   margin: 0 -.75rem .6rem; padding: .4rem .75rem; font: 800 .9rem/1.3 system-ui, sans-serif;
   background: var(--title); border-bottom: 2px solid var(--ink);
 }
