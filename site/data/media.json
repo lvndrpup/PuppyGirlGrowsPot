@@ -21,9 +21,7 @@
       { "label": "CANNA COCO: feed at pH 5.2–6.2", "href": "https://www.canna-uk.com/canna-coco" },
       { "label": "General Hydroponics Flora chart: pH 5.5–6.5", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
     ],
-    "notes": [
-      { "text": "Allow 5–25% runoff each time you water.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
-    ]
+    "notes": []
   },
   "clay-pebbles": {
     "name": "clay pebbles",
@@ -36,6 +34,7 @@
   },
   "water-culture": {
     "name": "DWC / NFT",
+    "watering": "recirculating",
     "phTarget": [5.5, 6.5],
     "confidence": "medium",
     "sources": [

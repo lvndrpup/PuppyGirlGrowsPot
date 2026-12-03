@@ -28,6 +28,7 @@ const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
 let line;
 let media; // growing media from data/media.json, keyed by id
 let extras; // bottles for any line, from data/extras.json, keyed by id
+let watering; // drain to waste or recirculating, from data/watering.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
 let justTicked = null; // the one just ticked, which gets a sparkle once
@@ -56,6 +57,8 @@ const amount = (mlPerGal) => scaledDose(mlPerGal, settings.volume, settings.unit
 const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(settings.volume));
 const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const medium = () => media[settings.medium];
+/** How the solution is used: the medium's own way if it has one (DWC is always recirculating), else the visitor's pick. */
+const wateringNow = () => watering[medium().watering ?? settings.watering];
 const bottle = (id) => line.products[id] ?? extras[id];
 const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 // PPM as the visitor's meter reads it; every PPM in the data and settings is on the 500 scale.
@@ -522,11 +525,14 @@ function buildControls() {
 // ---------- how you grow: medium and plant type ----------
 
 const STYLES = [['autoflower', 'auto'], ['photoperiod', 'photo']];
+const WATERINGS = [['drain to waste', 'drainToWaste'], ['recirculating', 'recirculating']];
 
 function renderGrow() {
   chips('media', line.media.map((id) => [media[id].name, id]), (id) => id === settings.medium, (id) => { settings.medium = id; });
   chips('styles', STYLES, (v) => v === settings.style, (v) => { settings.style = v; });
   const m = medium();
+  $('wateringRow').hidden = Boolean(m.watering);
+  chips('waterings', WATERINGS, (v) => v === settings.watering, (v) => { settings.watering = v; });
   $('lineName').textContent = `${line.name} · for ${m.name}`;
   const s = line.source;
   $('lineSource').replaceChildren(line.status === 'manufacturer'
@@ -534,6 +540,7 @@ function renderGrow() {
     : el('span', { textContent: 'The schedule Lavender feeds with.' }));
   $('adjust').replaceChildren(
     el('li', {}, `pH ${phRange(m.phTarget)} for ${m.name} (${m.confidence} confidence): `, ...m.sources.flatMap((s, i) => [i ? ' · ' : '', link(s)])),
+    el('li', { textContent: wateringNow().summary }),
     el('li', { textContent: line.weekPlan[settings.style] }),
     el('li', { textContent: 'Doses stay the same for every medium.' }),
   );
@@ -548,6 +555,7 @@ function renderNotes() {
   $('notes').replaceChildren(
     el('li', { textContent: `Target pH ${phRange(m.phTarget)} for ${m.name}. Adjust with pH Up / Down.` }),
     ...m.notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
+    ...wateringNow().notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
     ...line.notes.map((n) => el('li', { textContent: n })),
     ...Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'perFill').map(([, x]) => el('li', {}, `${x.note} `, link(x.source, 'source'))),
     ...(line.links || []).map((l) => el('li', {}, link(l))),
@@ -586,7 +594,7 @@ function fail(err) {
 async function start() {
   try {
     let lines;
-    [lines, media, extras] = await Promise.all([loadJson('data/lines.json'), loadJson('data/media.json'), loadJson('data/extras.json')]);
+    [lines, media, extras, watering] = await Promise.all([loadJson('data/lines.json'), loadJson('data/media.json'), loadJson('data/extras.json'), loadJson('data/watering.json')]);
     if (!Array.isArray(lines) || !lines[0]?.id) throw new Error('data/lines.json lists no nutrient lines');
     $('lineSel').replaceChildren(...lines.map((l) => el('option', { value: l.id, textContent: l.name })));
     const saved = savedLineId(store);

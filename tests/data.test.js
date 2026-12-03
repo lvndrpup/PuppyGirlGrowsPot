@@ -151,3 +151,32 @@ for (const [id, x] of Object.entries(extras)) {
     }
   });
 }
+
+test("GH's drain-to-waste chart equals the PDF as read on 2026-12-03", () => {
+  const chart = readJson('tests/fixtures/gh-simple-drain-to-waste-2026-12-03.json');
+  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
+  assert.deepEqual(Object.keys(line.schedules), ['medium']);
+  const byName = Object.fromEntries(Object.entries(line.products).map(([id, p]) => [p.name, id]));
+  assert.deepEqual(Object.keys(byName).sort(), Object.keys(chart.doses).sort());
+  for (const [name, doses] of Object.entries(chart.doses)) assert.deepEqual(line.schedules.medium[byName[name]], doses, name);
+});
+
+test("GH's drain-to-waste chart starts with CALiMAGic off (GH adds it only for coco or RO water)", () => {
+  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
+  assert.deepEqual(Object.entries(line.products).filter(([, p]) => !p.on).map(([id]) => id), ['calimagic']);
+});
+
+const watering = readJson('site/data/watering.json');
+
+test('watering.json has drain to waste and recirculating, each with a summary and sourced notes', () => {
+  assert.deepEqual(Object.keys(watering).sort(), ['drainToWaste', 'recirculating']);
+  for (const [id, w] of Object.entries(watering)) {
+    assert.ok(w.name && w.summary, id);
+    assert.ok(w.notes.length > 0 && w.notes.every((n) => n.text && isLink(n)), `${id}: notes`);
+  }
+});
+
+test("a medium's own watering, if it has one, is in watering.json", () => {
+  for (const [id, m] of Object.entries(media)) if ('watering' in m) assert.ok(watering[m.watering], id);
+  assert.equal(media['water-culture'].watering, 'recirculating');
+});
