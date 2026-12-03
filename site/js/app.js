@@ -52,6 +52,8 @@ const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
+  // Rebuilt controls carry a data-key so keyboard focus survives the redraw.
+  const key = document.activeElement?.dataset?.key;
   saveSettings(settings, store);
   const doses = weekDoses(line, settings.intensity, onSet(), {
     startPpm: settings.startPpm, tapAdjust: settings.tapAdjust, strength: settings.strength,
@@ -65,6 +67,7 @@ function update(focusWeek = false) {
   renderIngredients();
   renderFullChart(doses, ppm);
   if (focusWeek) $('weekChart').querySelector(`[data-week="${settings.week}"]`)?.focus();
+  else if (key) document.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus();
 }
 
 function pickWeek(i, focus) {
@@ -76,6 +79,7 @@ function pickWeek(i, focus) {
 function chips(host, options, isOn, choose) {
   $(host).replaceChildren(...options.map(([label, value]) => {
     const b = el('button', { type: 'button', textContent: label });
+    b.dataset.key = `${host}:${label}`;
     b.setAttribute('aria-pressed', String(isOn(value)));
     b.addEventListener('click', () => { choose(value); update(); });
     return b;
@@ -207,13 +211,12 @@ function renderMix(doses, ppm) {
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
       el('span', { className: 'nm' }, s.p.name, settings.tapAdjust && s.p.calmag ? el('small', { textContent: ' (less for your water)' }) : null),
       el('b', { textContent: `${fmtMl(s.ml)} mL` }));
-    item.dataset.id = s.id;
+    item.dataset.key = `tick:${s.id}`;
     item.setAttribute('role', 'checkbox');
     item.setAttribute('aria-checked', String(ticked));
     const toggle = () => {
       if (ticked) done.delete(s.id); else done.add(s.id);
       update();
-      $('list').querySelector(`[data-id="${s.id}"]`)?.focus();
     };
     item.addEventListener('click', toggle);
     item.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
@@ -221,7 +224,7 @@ function renderMix(doses, ppm) {
   }));
   const n = items.filter((s) => done.has(s.id)).length;
   $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
-  $('count').textContent = !onSet().size ? 'All your bottles are off. Switch some on in "my ingredients".'
+  $('count').textContent = !onSet().size ? 'All your ingredients are off. Switch some on in "my ingredients".'
     : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
       : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
 }
@@ -285,6 +288,7 @@ function renderIngredients() {
   $('ingredients').replaceChildren(...line.mixOrder.filter((id) => id !== 'ph').map((id) => {
     const p = line.products[id];
     const box = el('input', { type: 'checkbox', checked: settings.on[line.id][id] });
+    box.dataset.key = `on:${id}`;
     box.addEventListener('change', () => { settings.on[line.id][id] = box.checked; done.delete(id); update(); });
     return el('label', { className: 'toggle' }, el('i', { className: 'dot', style: `background:${p.color}` }), el('span', { textContent: p.name }), box);
   }));

@@ -88,6 +88,13 @@ test('strength scales every dose; 100 or left out means as scheduled', () => {
   for (const id of Object.keys(plain)) plain[id].forEach((d, w) => close(hot[id][w], d * 1.2));
 });
 
+test('strength scales after the tap-water cut, not before', () => {
+  const line = gh(); const on = defaultsOn(line); const water = { startPpm: 300, tapAdjust: true };
+  const cut = weekDoses(line, 'medium', on, water);
+  const hot = weekDoses(line, 'medium', on, { ...water, strength: 150 });
+  for (const id of Object.keys(cut)) cut[id].forEach((d, w) => close(hot[id][w], d * 1.5));
+});
+
 test('a strength that is not a positive number is refused, not guessed', () => {
   const line = gh(); const on = defaultsOn(line);
   for (const strength of [0, -10, NaN, '120']) {
