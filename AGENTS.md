@@ -44,8 +44,8 @@ changes were built, because a later change can rewrite an earlier one's requirem
 ## Engineering rules
 - YAGNI: add no feature, option, abstraction or file without a current requirement. Issues #1 and #2 are the
   planned directions: don't make them harder, but don't build them early either.
-- No dependency without saying why and which version. The site itself has none: Chart.js is vendored and pinned
-  in `site/js/vendor/`. Dev tools run through `npx` with a pinned version.
+- No dependency without saying why and which version. The site itself has none: its charts are plain SVG drawn
+  by `site/js/app.js`. Dev tools run through `npx` with a pinned version.
 - Data is the source of truth. A product, week, colour or schedule never gets hardcoded in HTML or JavaScript;
   it goes in the line's JSON file.
 - Fail loudly on malformed data: a data file that doesn't load or doesn't pass the checks shows a plain message
@@ -68,7 +68,7 @@ changes were built, because a later change can rewrite an earlier one's requirem
 - Doses and PPM factors in `site/data/lines/` and anything in `tests/fixtures/` (grow advice people act on)
 - `.github/workflows/` deploy settings, especially turning on deploy cleanup, which deletes files on Neocities
 - The `NEOCITIES_API_TOKEN` secret: only Lavender creates or changes it
-- The vendored Chart.js version
+- Adding any library to the site itself
 - Never add a dependency without saying why and which version.
 
 ## Repo notes

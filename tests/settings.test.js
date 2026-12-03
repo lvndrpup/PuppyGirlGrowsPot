@@ -13,6 +13,9 @@ test('first visit gets the defaults', () => {
   assert.equal(s.unit, 'L');
   assert.equal(s.startPpm, 12);
   assert.equal(s.tapAdjust, false);
+  assert.equal(s.strength, 100);
+  assert.equal(s.bucket, 3.5);
+  assert.equal(s.bucketUnit, 'gal');
   const on = s.on['general-hydroponics'];
   assert.equal(on.purpinator, false);
   assert.equal(on['floralicious-plus'], false);
@@ -64,5 +67,19 @@ test('a non-number starting PPM in storage falls back to 12', () => {
   for (const v of [true, '300', null, [], {}]) {
     const s = loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': JSON.stringify({ startPpm: v }) }));
     assert.equal(s.startPpm, 12, JSON.stringify(v));
+  }
+});
+
+test('strength and bucket come back, and junk falls back to 100% and 3.5 gal', () => {
+  const store = memoryStorage();
+  const s = loadSettings(gh(), store);
+  s.strength = 120; s.bucket = 20; s.bucketUnit = 'L';
+  saveSettings(s, store);
+  const back = loadSettings(gh(), store);
+  assert.deepEqual([back.strength, back.bucket, back.bucketUnit], [120, 20, 'L']);
+  for (const strength of [0, 40, 160, 105, '120', null]) {
+    const junk = memoryStorage({ [KEY]: JSON.stringify({ strength, bucket: -1, bucketUnit: 'cups' }) });
+    const j = loadSettings(gh(), junk);
+    assert.deepEqual([j.strength, j.bucket, j.bucketUnit], [100, 3.5, 'gal'], String(strength));
   }
 });

@@ -4,7 +4,13 @@ What changed on the live site, newest first. Format: [Keep a Changelog](https://
 
 ## [Unreleased]
 ### Added
-- Pick your week and get that week's mix in mixing order, measured for your water, with the PPM target and estimate.
+- Pick any week, back or ahead, by tapping it on a chart of the whole grow, grouped into grow and bloom.
+- Tonight's mix in mixing order, measured for your water, as a checklist you tick off as you pour.
+- A PPM gauge showing where your mix lands against the week's target, and each bottle's share of it.
+- Feed a little hotter or cooler with a ±10% nudge (50–150%), on top of light / medium / aggressive.
+- Quick volumes (1 L, 1 gal, 5 gal) and your own bucket size.
+- N-P-K of tonight's mix, and a chart of N, P and K through the grow, from the bottle labels.
+- Quick picks for RO, soft and hard tap water.
 - Switch any nutrient on or off. Floralicious Plus and Purpinator start off. Your choices are remembered.
 - Works offline after one visit, and can be added to a phone's home screen.
 - Link previews, icons, a 404 page, `robots.txt` and a sitemap.
@@ -16,10 +22,10 @@ What changed on the live site, newest first. Format: [Keep a Changelog](https://
 - New look: lavender and teal, with soft pastel bubbles inside outlined old-web windows. The full 13-week chart is
   one tap away. On a computer the mouse pointer is a paw print.
 - Weeks are labelled G1–G4 and B1–B9 instead of W1–W4 and W1–W9.
-- No requests to other sites: Chart.js is served from the site, and Google Fonts and two unused PDF libraries are gone.
+- No requests to other sites, and no outside code: the site draws its own charts, and Chart.js, Google Fonts and
+  two unused PDF libraries are gone.
 
 ### Fixed
 - The estimated PPM now includes Armor Si and Liquid KoolBloom, so it reads higher in the weeks that use them.
   The doses themselves are unchanged.
-- The dose chart shows CALiMAGic's real schedule instead of one flat line.
 - The water card showed its note twice.

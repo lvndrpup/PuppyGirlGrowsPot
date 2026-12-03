@@ -42,7 +42,7 @@ D. Tests: name the test that would FAIL if the change were reverted; none is a f
 E. Web: off-site requests (CDN, fonts, analytics); files the page needs missing from `site/sw.js`'s cache list;
    service worker serving stale data forever; accessibility (labels, focus, contrast, keyboard use of switches);
    phone width (375 px); file types Neocities' free plan refuses.
-F. Project rules: deploy cleanup turned on, the vendored Chart.js version changed, or a secret in the repo
+F. Project rules: deploy cleanup turned on, a library added to the site, or a secret in the repo
    without the PR saying Lavender approved it. Code changed with no docs update and no "no docs impact" reason.
 
 ## Step 3: Verify
