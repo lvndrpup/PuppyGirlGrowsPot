@@ -50,6 +50,8 @@
 
   <section class="card" aria-labelledby="growTitle">
     <h2 id="growTitle"><span>how you grow</span></h2>
+    <div class="row"><label class="lbl" for="lineSel">nutrients</label><select id="lineSel"></select></div>
+    <p class="hint" id="lineSource"></p>
     <div class="row" role="group" aria-label="Growing medium"><span class="lbl">medium</span><span id="media" class="chips"></span></div>
     <div class="row" role="group" aria-label="Plants"><span class="lbl">plants</span><span id="styles" class="chips"></span></div>
     <ul class="adjust" id="adjust" aria-label="Adjustments in effect"></ul>
@@ -67,6 +69,7 @@
     <h2 id="mixTitle"><span><img class="ico" src="icons/icon-beaker.png" alt="" width="64" height="64">tonight's mix</span><small id="volTxt"></small></h2>
     <svg id="gauge" viewBox="0 0 330 34" role="img"></svg>
     <p class="gauge-txt"><span id="ppmTxt"></span><span id="ppmTarget"></span></p>
+    <p class="hint" id="ppmHint"></p>
     <div class="comp" id="comp" role="img" aria-label="Share of the PPM by bottle"></div>
     <div class="progress"><i id="bar"></i></div>
     <div id="list"></div>
@@ -96,7 +99,7 @@
   <section class="card later" aria-labelledby="laterTitle">
     <h2 id="laterTitle"><span><img class="ico" src="icons/icon-sparkle.png" alt="" width="64" height="64">later</span></h2>
     <ul>
-      <li><b>Other brands</b>: a nutrient line dropdown here, with ready-made setups (#1).</li>
+      <li><b>More brands</b>: more ready-made setups in the nutrients dropdown (#1).</li>
       <li><b>Extras</b>: water conditioner, algae control and the like, as extra bottles (#2).</li>
     </ul>
   </section>

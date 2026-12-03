@@ -42,6 +42,14 @@ export function loadSettings(line, storage) {
   };
 }
 
+/** The nutrient line the visitor last used, or null. Never throws. */
+export function savedLineId(storage) {
+  try {
+    const id = JSON.parse(storage.getItem(KEY))?.lineId;
+    return typeof id === 'string' ? id : null;
+  } catch { return null; }
+}
+
 /** Saves settings; a full or blocked storage is ignored rather than breaking the page. */
 export function saveSettings(settings, storage) {
   try {

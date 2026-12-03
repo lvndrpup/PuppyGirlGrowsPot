@@ -1,6 +1,7 @@
 {
   "id": "general-hydroponics",
   "name": "General Hydroponics Flora series",
+  "status": "tested",
   "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
   "notes": [],
   "weekPlan": {

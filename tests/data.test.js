@@ -30,11 +30,28 @@ for (const file of lineFiles()) {
       assert.ok(Number.isFinite(p.ppmPerMlGal) && p.ppmPerMlGal >= 0, id);
       assert.equal(typeof p.on, 'boolean', id);
       if (p.calmag) assert.ok(p.calmag.caPpmPerMlGal > 0 && p.calmag.mgPpmPerMlGal > 0, id);
-      // N-P-K needs the label: density and analysis (a nutrient the label doesn't list is 0%).
+      // N-P-K needs the label: density and analysis (a nutrient the label doesn't list is 0%). A line without
+      // label data leaves both out, and the page says N-P-K isn't available.
+      assert.equal('densityGPerMl' in p, 'analysis' in p, `${id}: densityGPerMl and analysis go together`);
+      if (!('analysis' in p)) continue;
       assert.ok(Number.isFinite(p.densityGPerMl) && p.densityGPerMl > 0, `${id}: densityGPerMl`);
       assert.ok(p.analysis && typeof p.analysis === 'object', `${id}: analysis`);
       for (const v of Object.values(p.analysis)) assert.ok(Number.isFinite(v) && v >= 0, `${id}: analysis`);
     }
+  });
+
+  test(`${file}: says whether it's tested or a manufacturer's chart, with the chart cited`, () => {
+    assert.ok(['tested', 'manufacturer'].includes(line.status), line.status);
+    if (line.status !== 'manufacturer') return;
+    const s = line.source;
+    for (const k of ['publisher', 'title', 'version', 'units']) assert.ok(s?.[k], `source.${k}`);
+    assert.match(s.url, /^https:\/\//);
+    assert.match(s.retrieved, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(['official', 'retailer'].includes(s.hostedBy), 'source.hostedBy');
+  });
+
+  test(`${file}: a starting water PPM, if the chart assumes one, is a number`, () => {
+    if ('waterPpm' in line) assert.ok(Number.isFinite(line.waterPpm) && line.waterPpm >= 0);
   });
 
   test(`${file}: has one to three schedules, named light, medium or aggressive`, () => {

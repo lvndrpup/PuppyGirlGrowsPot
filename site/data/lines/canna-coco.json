@@ -1,0 +1,64 @@
+{
+  "id": "canna-coco",
+  "name": "CANNA COCO",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "CANNA",
+    "title": "CANNA COCO grow schedule (US)",
+    "version": "V26.06",
+    "url": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-coco.pdf",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon, as printed",
+    "ppmScale": "500 (EC × 500)"
+  },
+  "media": ["coco"],
+  "waterPpm": 200,
+  "notes": [
+    "PPM targets are CANNA's EC total × 500, plus or minus 100 ppm. They include water at about EC 0.4 (200 ppm) before nutrients: CANNA says to bring softer water up to that with CANNA CalMag Agent (0–4 mL/gal), which isn't in this list.",
+    "PPM factors are worked out from CANNA's EC column: COCO A and B about 35.5 ppm per mL/gal each, PK 13/14 about 44. CANNA's EC doesn't change with Rhizotonic, Cannazym or CannaBoost, so they count as 0.",
+    "Rooting is days 1–5 and Vegetative I days 6–25; every other step is one week.",
+    "Add COCO A, stir, then COCO B. Never mix A and B concentrates together.",
+    "Cannazym can go up to 18.9 mL/gal in the last two weeks, and double (19 mL/gal) if you reuse the coco. CannaBoost can go up to 15 mL/gal in flower. This list shows the lower doses."
+  ],
+  "weekPlan": {
+    "auto": "CANNA publishes no autoflower schedule. This chart starts from a one-week-old cutting or seedling; for a longer flowering phase, CANNA says to repeat Generative I (bloom weeks 1–3).",
+    "photo": "Switch to 12 hours of light at Vegetative II (the G3 column, after day 25), as the chart shows. For a longer flowering phase, repeat Generative I (bloom weeks 1–3)."
+  },
+  "links": [
+    { "label": "CANNA COCO grow schedule (US, V26.06)", "href": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-coco.pdf" },
+    { "label": "CANNA COCO A & B", "href": "https://www.canna.com.au/coco_a_b" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Rooting (days 1–5)", "ppm": [900, 1100] },
+    { "label": "G2", "stage": "grow", "name": "Vegetative I (days 6–25)", "ppm": [900, 1100] },
+    { "label": "G3", "stage": "grow", "name": "Vegetative II", "ppm": [1000, 1200] },
+    { "label": "G4", "stage": "grow", "name": "Vegetative II", "ppm": [1000, 1200] },
+    { "label": "B1", "stage": "bloom", "name": "Generative I", "ppm": [1000, 1200] },
+    { "label": "B2", "stage": "bloom", "name": "Generative I", "ppm": [1000, 1200] },
+    { "label": "B3", "stage": "bloom", "name": "Generative I", "ppm": [1000, 1200] },
+    { "label": "B4", "stage": "bloom", "name": "Generative II", "ppm": [1250, 1450] },
+    { "label": "B5", "stage": "bloom", "name": "Generative III", "ppm": [900, 1100] },
+    { "label": "B6", "stage": "bloom", "name": "Generative III", "ppm": [900, 1100] },
+    { "label": "B7", "stage": "bloom", "name": "Generative IV", "ppm": [100, 300] }
+  ],
+  "products": {
+    "coco-a": { "name": "CANNA COCO A", "color": "#e07a5f", "ppmPerMlGal": 35.5, "on": true },
+    "coco-b": { "name": "CANNA COCO B", "color": "#3d85c6", "ppmPerMlGal": 35.5, "on": true },
+    "rhizotonic": { "name": "CANNA Rhizotonic", "color": "#8bc34a", "ppmPerMlGal": 0, "on": true },
+    "cannazym": { "name": "Cannazym", "color": "#f2c14e", "ppmPerMlGal": 0, "on": true },
+    "cannaboost": { "name": "CannaBoost", "color": "#c77dff", "ppmPerMlGal": 0, "on": true },
+    "pk-13-14": { "name": "CANNA PK 13/14", "color": "#ff8fab", "ppmPerMlGal": 44, "on": true }
+  },
+  "mixOrder": ["coco-a", "coco-b", "rhizotonic", "cannazym", "cannaboost", "pk-13-14", "ph"],
+  "schedules": {
+    "medium": {
+      "coco-a": [11.2, 11.2, 12.7, 12.7, 12.7, 12.7, 12.7, 12.7, 11.2, 11.2, 0],
+      "coco-b": [11.2, 11.2, 12.7, 12.7, 12.7, 12.7, 12.7, 12.7, 11.2, 11.2, 0],
+      "rhizotonic": [15, 7.5, 7.5, 7.5, 2, 2, 2, 2, 2, 0, 0],
+      "cannazym": [0, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5],
+      "cannaboost": [0, 0, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+      "pk-13-14": [0, 0, 0, 0, 0, 0, 0, 5.7, 0, 0, 0]
+    }
+  }
+}

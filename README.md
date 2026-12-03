@@ -1,6 +1,7 @@
 # PuppyGirl Grows Pot
 
-A hydro feeding calculator for the General Hydroponics Flora series, made for autoflowers grown in rockwool.
+A hydro feeding calculator for the General Hydroponics Flora series, made for autoflowers grown in rockwool, with
+manufacturer charts for other brands (CANNA COCO so far).
 Live at <https://puppygirlgrowspot.neocities.org>.
 
 Tap any week on the chart of the whole grow and get tonight's mix, in mixing order, measured for your bucket, as a
@@ -9,7 +10,7 @@ starting water PPM, and see the estimated PPM and N-P-K against the week's targe
 your browser, and the site works offline once you've visited.
 
 ## Where things stand
-- Built: General Hydroponics Flora series with its add-ons, light / medium / aggressive schedules and a ±10%
+- Built: General Hydroponics Flora series with its add-ons, CANNA COCO (manufacturer chart), light / medium / aggressive schedules and a ±10%
   strength nudge, bottle switches, quick volumes and your bucket size, tap-water cal-mag adjustment, a PPM gauge,
   N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool, coco coir, clay pebbles,
   DWC / NFT) for a sourced pH target and tips, and autoflower or photoperiod for the week plan.
@@ -19,7 +20,9 @@ your browser, and the site works offline once you've visited.
 
 ## Working on it
 - Everything the site serves is in `site/`: plain HTML, CSS and JavaScript, no build step.
-- Growing media (pH, sources, tips) are in `site/data/media.json`. Nutrient lines are JSON files in `site/data/lines/`. Adding a brand means adding a file; `node --test` checks it.
+- Growing media (pH, sources, tips) are in `site/data/media.json`. Nutrient lines are JSON files in `site/data/lines/`. Adding a brand means adding a file; `node --test` checks it. A
+  manufacturer's chart is `"status": "manufacturer"` with a `source` citing it; read the numbers off the chart image, not
+  extracted PDF text.
 - Tests: `node --test` (Node 20 or later, nothing to install).
 - Preview: `npx -y http-server site -p 8137 -c-1`, then open <http://localhost:8137>.
 - Work goes through OpenSpec (`openspec/`) and pull requests. Rules for people and agents: [AGENTS.md](AGENTS.md).
