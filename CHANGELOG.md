@@ -20,8 +20,8 @@ counts as major, minor and patch for this site.
 - The tested schedule is now named "General Hydroponics Flora 10-part", since it's GH's 10-part chart, with
   GH's PDF linked. Its other doses are unchanged.
 - **Dose change:** Purpinator moved from the Flora bottles to the extras, dosed by GH's Purpinator chart (2 mL/gal
-  in grow, 6 in bloom weeks 1–5, 20 from bloom week 6 through the flush, as GH's chart says) instead of the old ramp of 1.5 to 15. If you had it on, it
-  stays on. It now counts toward N-P-K.
+  in grow, 6 in bloom weeks 1–5, 20 from bloom week 6 through the flush, as GH's chart says) instead of the
+  old ramp of 1.5 to 15. If you had it on, it stays on. It now counts toward N-P-K.
 - Coco's runoff tip moved to the drain-to-waste notes, so it now shows for every medium watered that way.
 
 ### Fixed
