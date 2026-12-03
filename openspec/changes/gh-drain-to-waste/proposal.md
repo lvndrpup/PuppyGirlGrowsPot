@@ -21,3 +21,5 @@ Issue #3 left one part open: GH publishes a drain-to-waste Flora chart, which fi
 ## Impact
 
 `site/data/lines/gh-flora-drain-to-waste.json`, `site/data/lines.json`, `site/data/watering.json`, `site/data/media.json`, `site/js/app.js`, `site/js/settings.js`, `site/index.html`, `site/sw.js`, tests and a new fixture.
+
+> **Superseded in part (2026-12-03):** before release, `gh-flora-charts` replaced the Simple Drain To Waste line with GH's current 3-, 6- and 10-part Flora charts, so this change keeps only the watering setting.

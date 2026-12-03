@@ -39,7 +39,6 @@ test('off products are left out of doses and PPM', () => {
   const line = gh();
   const on = defaultsOn(line);
   const doses = weekDoses(line, 'light', on, { startPpm: 12, tapAdjust: false });
-  assert.ok(!('purpinator' in doses));
   assert.ok(!('floralicious-plus' in doses));
   const withArmor = estimatedPpm(line, doses, 12);
   on.delete('armor-si');
@@ -273,12 +272,18 @@ test('lines without targetsFromSchedule keep their written targets', () => {
   assert.deepEqual(weekTargets(line, 'light'), line.weeks.map((w) => w.ppm));
 });
 
-test("GH's drain-to-waste chart: B6 by the book is on target, and the flush keeps GH's 0–200", () => {
-  const line = readJson('site/data/lines/gh-flora-drain-to-waste.json');
-  const t = weekTargets(line, 'medium');
-  const on = new Set(Object.keys(line.products).filter((id) => line.products[id].on));
-  const est = estimatedPpm(line, weekDoses(line, 'medium', on, { startPpm: 12, tapAdjust: false }), 12);
-  assert.equal(line.weeks[8].label, 'B6');
-  assert.ok(est[8] >= t[8][0] && est[8] <= t[8][1], `${est[8]} vs ${t[8]}`);
-  assert.deepEqual(t[11], [0, 200]);
+test("a by-week extra doses its week, 0 for weeks it doesn't list or stages it skips", () => {
+  const line = { weeks: [{ label: 'G1', stage: 'grow' }, { label: 'B1', stage: 'bloom' }, { label: 'B2', stage: 'bloom' }] };
+  const extras = { p: { doseBasis: 'perFill', stages: ['bloom'], byWeek: { G1: 9, B1: 6 } } };
+  assert.deepEqual(extraDoses(line, extras, { p: true }).p, [0, 6, 0]);
 });
+
+test("GH's 3- and 6-part charts: targets move with the feed, and the flush keeps its written target", () => {
+  for (const parts of [3, 6]) {
+    const line = readJson(`site/data/lines/gh-flora-${parts}-part.json`);
+    const light = weekTargets(line, 'light'); const aggressive = weekTargets(line, 'aggressive');
+    for (let i = 0; i < 12; i++) assert.ok(aggressive[i][0] > light[i][0], `${parts}-part week ${i + 1}`);
+    assert.deepEqual(light[12], line.weeks[12].ppm);
+  }
+});
+

@@ -1,0 +1,89 @@
+{
+  "id": "gh-flora-3-part",
+  "name": "General Hydroponics Flora 3-part",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "General Hydroponics",
+    "title": "Flora Series Professional 3-Part Nutrient System, weekly feedchart",
+    "version": "GH_FloraSeries_FeedCharts_WeeklyBasic_USD_200801",
+    "url": "https://generalhydroponics.com/cdn/shop/files/FloraSeries-Basic-Feed-Charts.pdf?v=7055597206226638945",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon (3.79 L), as printed"
+  },
+  "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
+  "ppmScale": 500,
+  "targetsFromSchedule": 10,
+  "notes": ["GH's 3-part chart: FloraMicro, FloraGro and FloraBloom only.", "PPM targets are worked out from this chart's doses, the same way as the rest of the site, for a 500-scale meter."],
+  "feedGuide": {
+    "light": "GH: light suits more than 5 waterings a day, small pots or blocks (4–6 inch, 1 gal), fast drybacks and lots of small plants (sea of green).",
+    "medium": "GH: medium suits 1–5 waterings a day, 2–5 gal pots, medium drybacks and topped or pinched plants.",
+    "aggressive": "GH: aggressive suits 1 watering a day or less, pots of 5 gal and up, slow drybacks and a few large plants."
+  },
+  "weekPlan": {
+    "auto": "Autoflowers: repeat grow week 4 until buds appear, then start bloom week 1.",
+    "photo": "Photoperiod plants: repeat grow week 4 until the plant is the height you want, then switch to bloom week 1."
+  },
+  "links": [
+    { "label": "Flora Series Professional 3-Part Nutrient System, weekly feedchart (PDF)", "href": "https://generalhydroponics.com/cdn/shop/files/FloraSeries-Basic-Feed-Charts.pdf?v=7055597206226638945" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone", "ppm": [400, 500] },
+    { "label": "G2", "stage": "grow", "name": "Early Growth", "ppm": [700, 900] },
+    { "label": "G3", "stage": "grow", "name": "Early Growth", "ppm": [1100, 1400] },
+    { "label": "G4", "stage": "grow", "name": "Late Growth", "ppm": [1200, 1500] },
+    { "label": "B1", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B2", "stage": "bloom", "name": "Early Bloom", "ppm": [1100, 1500] },
+    { "label": "B3", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B4", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B5", "stage": "bloom", "name": "Mid Bloom", "ppm": [1200, 1500] },
+    { "label": "B6", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B7", "stage": "bloom", "name": "Late Bloom", "ppm": [1300, 1600] },
+    { "label": "B8", "stage": "bloom", "name": "Ripen", "ppm": [800, 1100] },
+    { "label": "B9", "stage": "bloom", "name": "Flush", "ppm": [0, 200] }
+  ],
+  "products": {
+    "floramicro": {
+      "name": "FloraMicro",
+      "color": "#9b7ff7",
+      "ppmPerMlGal": 115,
+      "on": true,
+      "densityGPerMl": 1.15,
+      "analysis": { "N": 5, "K2O": 1, "Ca": 5, "Fe": 0.1, "Mn": 0.05, "Zn": 0.015, "B": 0.01, "Cu": 0.005, "Mo": 0.0008, "Co": 0.0005 }
+    },
+    "floragro": {
+      "name": "FloraGro",
+      "color": "#63d7be",
+      "ppmPerMlGal": 63,
+      "on": true,
+      "densityGPerMl": 1.15,
+      "analysis": { "N": 2, "P2O5": 1, "K2O": 6, "Mg": 0.5, "S": 0.5 }
+    },
+    "florabloom": {
+      "name": "FloraBloom",
+      "color": "#ff9fc8",
+      "ppmPerMlGal": 46,
+      "on": true,
+      "densityGPerMl": 1.15,
+      "analysis": { "N": 0, "P2O5": 5, "K2O": 4, "Mg": 1.5, "S": 1 }
+    }
+  },
+  "mixOrder": ["floramicro", "floragro", "florabloom", "ph"],
+  "schedules": {
+    "light": {
+      "floramicro": [1.8, 3.6, 4.9, 6, 5.3, 5.3, 4.6, 4.6, 4.6, 3.3, 3.3, 2, 0],
+      "floragro": [1.8, 3.4, 4.6, 5.6, 4.6, 4.6, 4.6, 4.6, 4.6, 3.3, 3.3, 2, 0],
+      "florabloom": [1.8, 2.6, 3.4, 4.2, 6, 6, 6.6, 6.6, 6.6, 4, 4, 3.2, 0]
+    },
+    "medium": {
+      "floramicro": [2, 4.2, 5.6, 6.8, 6.1, 6.1, 5.3, 5.3, 5.3, 3.8, 3.8, 2.3, 0],
+      "floragro": [2, 3.8, 5.2, 6.4, 5.3, 5.3, 5.3, 5.3, 5.3, 3.8, 3.8, 2.3, 0],
+      "florabloom": [2, 3, 3.8, 4.8, 6.8, 6.8, 7.6, 7.6, 7.6, 4.5, 4.6, 3.6, 0]
+    },
+    "aggressive": {
+      "floramicro": [2.5, 5.2, 7, 8.5, 7.6, 7.6, 6.6, 6.6, 6.6, 4.7, 4.7, 2.8, 0],
+      "floragro": [2.5, 4.8, 6.5, 8, 6.6, 6.6, 6.6, 6.6, 6.6, 4.7, 4.7, 2.8, 0],
+      "florabloom": [2.5, 3.7, 4.8, 6, 8.5, 8.5, 9.5, 9.5, 9.5, 5.7, 5.7, 4.5, 0]
+    }
+  }
+}

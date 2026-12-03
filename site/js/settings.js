@@ -22,7 +22,9 @@ export function loadSettings(line, storage, extras = {}) {
   const savedExtras = isObject(saved.extras) ? saved.extras : {};
   const extrasOn = {};
   for (const [id, x] of Object.entries(extras)) {
-    extrasOn[id] = typeof savedExtras[id] === 'boolean' ? savedExtras[id] : x.on;
+    // A bottle that moved from a line to the extras keeps the switch it had there.
+    const asProduct = isObject(saved.on) ? Object.values(saved.on).find((o) => isObject(o) && typeof o[id] === 'boolean')?.[id] : undefined;
+    extrasOn[id] = typeof savedExtras[id] === 'boolean' ? savedExtras[id] : asProduct ?? x.on;
   }
   const week = Number(saved.week);
   const strength = saved.strength;

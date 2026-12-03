@@ -60,11 +60,17 @@ const medium = () => media[settings.medium];
 /** How the solution is used: the medium's own way if it has one (DWC is always recirculating), else the visitor's pick. */
 const wateringNow = () => watering[medium().watering ?? settings.watering];
 const bottle = (id) => line.products[id] ?? extras[id];
+const withExtras = () => ({ ...line, products: { ...line.products, ...extras } });
 const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 // PPM as the visitor's meter reads it; every PPM in the data and settings is on the 500 scale.
 const P = (ppm) => fmtPpm(ppm, settings.ppmScale);
 /** This week's targets for the chosen feed: the line's own, or its schedule's (nutrient-lines spec). */
-const targets = () => weekTargets(line, settings.intensity);
+// PPM the switched-on every-fill extras add each week. Targets include it, so adding one doesn't read as off target.
+const extraPpm = () => estimatedPpm(withExtras(), extraDoses(line, extras, settings.extras), 0);
+const targets = () => {
+  const add = extraPpm().map((v) => Math.round(v / 10) * 10);
+  return weekTargets(line, settings.intensity).map(([lo, hi], i) => [lo + add[i], hi + add[i]]);
+};
 const R = (range) => fmtPpmRange(range, settings.ppmScale);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
@@ -78,13 +84,14 @@ function update(focusWeek = false) {
   const extraMap = extraDoses(line, extras, settings.extras);
   const doses = { ...lineDoses, ...extraMap };
   topupDoses = { line: lineDoses, extra: extraMap };
-  const ppm = estimatedPpm({ ...line, products: { ...line.products, ...extras } }, doses, settings.startPpm);
+  const ppm = estimatedPpm(withExtras(), doses, settings.startPpm);
   renderWeekChart(ppm);
   renderFeed();
   renderGrow();
   renderNotes();
   renderMix(doses, ppm);
-  renderNpk(lineDoses);
+  // Extras with a label analysis count toward N-P-K; the rest (inoculants, flush) aren't nutrients.
+  renderNpk({ ...lineDoses, ...Object.fromEntries(Object.entries(extraMap).filter(([id]) => extras[id].analysis)) });
   renderWater();
   renderTopUp();
   renderIngredients();
@@ -182,6 +189,9 @@ function renderWeekChart(ppm) {
 function renderFeed() {
   chips('ints', ['light', 'medium', 'aggressive'].filter((v) => line.schedules[v]).map((v) => [v, v]),
     (v) => v === settings.intensity, (v) => { settings.intensity = v; done.clear(); });
+  const guide = line.feedGuide?.[settings.intensity];
+  $('feedGuide').hidden = !guide;
+  $('feedGuide').textContent = guide ?? '';
   $('strength').textContent = `${settings.strength}%`;
   $('cooler').disabled = settings.strength <= 50;
   $('hotter').disabled = settings.strength >= 150;
@@ -297,7 +307,7 @@ function renderMix(doses, ppm) {
 
 function renderNpk(doses) {
   // N-P-K needs every bottle's label analysis; a missing one is never guessed as 0.
-  if (!Object.keys(doses).every((id) => line.products[id].analysis)) {
+  if (!Object.keys(doses).every((id) => bottle(id).analysis)) {
     const why = `N-P-K needs each bottle's label analysis, and ${line.name} doesn't have it yet.`;
     $('npkRatio').textContent = '–';
     $('npk').replaceChildren(el('p', { className: 'hint', textContent: why }));
@@ -305,7 +315,7 @@ function renderNpk(doses) {
     $('npkChart').replaceChildren();
     return;
   }
-  const now = npk(line, doses, settings.week);
+  const now = npk(withExtras(), doses, settings.week);
   const nonZero = now.filter((x) => x > 0);
   const base = now[0] > 0 ? now[0] : Math.min(...nonZero);
   $('npkRatio').textContent = nonZero.length ? now.map((x) => round(x / base, 1)).join(' - ') : '0 - 0 - 0';
@@ -319,7 +329,7 @@ function renderNpk(doses) {
 
   const root = $('npkChart');
   root.replaceChildren();
-  const series = line.weeks.map((_, i) => npk(line, doses, i));
+  const series = line.weeks.map((_, i) => npk(withExtras(), doses, i));
   const H = 100, W = 314, step = W / (line.weeks.length - 1);
   const max = Math.max(1, ...series.flat()) * 1.1;
   const x = (i) => i * step, y = (v) => H - (v / max) * H;
@@ -389,7 +399,8 @@ function renderTopUp() {
   const { line: lineDoses, extra } = topupDoses;
   const t = topUpSteps({
     left: num('tuLeft'), add: num('tuAdd'), unit: settings.unit, nowPpm: fromScale(num('tuPpm'), scale),
-    waterPpm: settings.startPpm, target: targets()[w], order: mixOrder(),
+    // New water gets the extras too, so it starts at the water's PPM plus theirs.
+    waterPpm: settings.startPpm + extraPpm()[w], target: targets()[w], order: mixOrder(),
     perGal: Object.fromEntries(Object.entries(lineDoses).map(([id, d]) => [id, d[w]])),
     factors: Object.fromEntries(Object.keys(lineDoses).map((id) => [id, line.products[id].ppmPerMlGal])),
     extraPerGal: Object.fromEntries(Object.entries(extra).map(([id, d]) => [id, d[w]])),

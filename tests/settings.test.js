@@ -17,7 +17,6 @@ test('first visit gets the defaults', () => {
   assert.equal(s.bucket, 3.5);
   assert.equal(s.bucketUnit, 'gal');
   const on = s.on['general-hydroponics'];
-  assert.equal(on.purpinator, false);
   assert.equal(on['floralicious-plus'], false);
   assert.equal(Object.values(on).filter(Boolean).length, 8);
 });
@@ -25,11 +24,11 @@ test('first visit gets the defaults', () => {
 test('saved choices come back', () => {
   const store = memoryStorage();
   const s = loadSettings(gh(), store);
-  s.on['general-hydroponics'].purpinator = true;
+  s.on['general-hydroponics']['floralicious-plus'] = true;
   s.volume = 5; s.unit = 'gal'; s.week = 6; s.intensity = 'aggressive';
   saveSettings(s, store);
   const back = loadSettings(gh(), store);
-  assert.equal(back.on['general-hydroponics'].purpinator, true);
+  assert.equal(back.on['general-hydroponics']['floralicious-plus'], true);
   assert.equal(back.volume, 5);
   assert.equal(back.unit, 'gal');
   assert.equal(back.week, 6);
@@ -48,11 +47,11 @@ test('junk in storage falls back to the defaults', () => {
 });
 
 test('unknown product ids are ignored and new products get their default', () => {
-  const stored = JSON.stringify({ on: { 'general-hydroponics': { 'gone-product': true, purpinator: true } } });
+  const stored = JSON.stringify({ on: { 'general-hydroponics': { 'gone-product': true, 'floralicious-plus': true } } });
   const s = loadSettings(gh(), memoryStorage({ 'pggp:settings:v1': stored }));
   const on = s.on['general-hydroponics'];
   assert.ok(!('gone-product' in on));
-  assert.equal(on.purpinator, true);
+  assert.equal(on['floralicious-plus'], true);
   assert.equal(on['armor-si'], true);
 });
 
@@ -113,6 +112,15 @@ test('the last nutrient line used comes back, and junk gives none', () => {
   assert.equal(savedLineId(store), 'canna-coco');
   assert.equal(savedLineId(memoryStorage({ [KEY]: 'not json' })), null);
   assert.equal(savedLineId(memoryStorage({ [KEY]: '{"lineId":7}' })), null);
+});
+
+test('Purpinator, now an extra, keeps the switch it had as a GH bottle', () => {
+  const extras = { purpinator: { on: false } };
+  const was = (v) => memoryStorage({ [KEY]: JSON.stringify({ on: { 'general-hydroponics': { purpinator: v } } }) });
+  assert.equal(loadSettings(gh(), was(true), extras).extras.purpinator, true);
+  assert.equal(loadSettings(gh(), was(false), extras).extras.purpinator, false);
+  const both = JSON.stringify({ on: { 'general-hydroponics': { purpinator: true } }, extras: { purpinator: false } });
+  assert.equal(loadSettings(gh(), memoryStorage({ [KEY]: both }), extras).extras.purpinator, false);
 });
 
 test('extras start at their defaults, are remembered, and are the same for every line', () => {
