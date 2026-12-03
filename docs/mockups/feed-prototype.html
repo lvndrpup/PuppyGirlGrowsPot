@@ -127,9 +127,10 @@
     <div class="brand">PuppyGirl Grows Pot</div>
     <div class="tag">✧ your lil space puppy grower friend ✧ awrf awrf! :3</div>
 
-    <section class="panel"><div class="panel-title"><span>🗓 pick a week</span><small>tap any column</small></div>
+    <section class="panel"><div class="panel-title"><span>🗓 pick a week</span><small>tap any week</small></div>
       <div class="wk"><b id="wkName"></b><span id="wkSub"></span></div>
-      <svg id="weekChart" viewBox="0 0 330 128" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
+      <svg id="weekChart" viewBox="0 0 330 142" role="group" aria-label="Weeks: target PPM band and your mix"></svg>
+      <div class="legend" style="margin-top:6px"><span><i style="background:currentColor;border-radius:2px"></i>your mix</span><span><i style="background:#a391f759;border-radius:2px"></i>target</span><span style="color:#c2307a">▲▼</span><span style="margin-left:-8px">off target</span></div>
     </section>
 
     <section class="panel"><div class="panel-title"><span>🪣 feed</span></div>
@@ -300,22 +301,44 @@ function roundedBar(x, y, w, h, r) { r = Math.min(r, h, w / 2); return `M${x},${
 
 function weekChart() {
   const svg = $('weekChart'); svg.replaceChildren();
-  const all = LINE.weeks.map((w, i) => ppmOf(doses(i)));
-  const max = Math.max(...LINE.weeks.map((w) => w.ppm[1]), ...all) * 1.08;
-  const H = 104, colW = 330 / LINE.weeks.length, y = (v) => H - (v / max) * H;
-  el('line', { x1: 0, x2: 330, y1: H, y2: H, stroke: 'currentColor', 'stroke-opacity': .3 }, svg);
-  LINE.weeks.forEach((w, i) => {
-    const x = i * colW, sel = i === state.week, v = all[i], [lo, hi] = w.ppm, inBand = v >= lo && v <= hi;
-    const g = el('g', { role: 'button', tabindex: 0, 'aria-pressed': sel, 'aria-label': `${weekName(w)}, about ${Math.round(v)} ppm, target ${lo} to ${hi}` }, svg);
-    if (sel) el('rect', { x: x + 1, y: -4, width: colW - 2, height: H + 26, rx: 6, fill: '#a391f7', 'fill-opacity': .22 }, g);
-    el('rect', { x: x + 3, y: y(hi), width: colW - 6, height: y(lo) - y(hi), rx: 3, fill: w.stage === 'grow' ? '#63d7be' : '#ff9fc8', 'fill-opacity': .45 }, g);
-    el('path', { d: roundedBar(x + colW * .3, y(v), colW * .4, H - y(v), 4), fill: inBand ? '#2d2250' : '#c2307a', stroke: inBand ? 'none' : '#fff', 'stroke-width': 1, 'stroke-dasharray': inBand ? '' : '2 2' }, g);
-    el('text', { x: x + colW / 2, y: H + 14, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400 }, g).textContent = w.label;
-    el('title', {}, g).textContent = `${weekName(w)} · ${w.name}\n≈ ${Math.round(v)} ppm · target ${lo}–${hi}`;
-    el('rect', { class: 'hit', x, y: -4, width: colW, height: H + 26 }, g);
+  const weeks = LINE.weeks, all = weeks.map((w, i) => ppmOf(doses(i)));
+  const max = Math.max(...weeks.map((w) => w.ppm[1]), ...all) * 1.12;
+  const GAP = 8, nGrow = weeks.filter((w) => w.stage === 'grow').length;
+  const colW = (330 - GAP) / weeks.length, cx = (i) => i * colW + (i >= nGrow ? GAP : 0);
+  const TOP = 20, H = 86, BASE = TOP + H, y = (v) => BASE - (v / max) * H;
+  const STAGE = { grow: ['🌱 GROW', '#63d7be'], bloom: ['🌸 BLOOM', '#ff9fc8'] };
+  // stage headers and tinted column backgrounds
+  for (const stage of ['grow', 'bloom']) {
+    const idx = weeks.map((w, i) => (w.stage === stage ? i : -1)).filter((i) => i >= 0);
+    const x0 = cx(idx[0]), x1 = cx(idx.at(-1)) + colW;
+    el('rect', { x: x0, y: TOP - 4, width: x1 - x0, height: H + 4, rx: 6, fill: STAGE[stage][1], 'fill-opacity': .22 }, svg);
+    el('text', { x: (x0 + x1) / 2, y: 9, 'text-anchor': 'middle', 'font-weight': 800, 'font-size': 10 }, svg).textContent = STAGE[stage][0];
+    el('path', { d: `M${x0 + 2},17 V13 H${x1 - 2} V17`, fill: 'none', stroke: 'currentColor', 'stroke-opacity': .35 }, svg);
+  }
+  // phase names under the week numbers, one per run of same-named weeks
+  const short = (n) => n.toLowerCase().replace(' / clone', '').replace(/ (growth|bloom)$/, '');
+  for (let i = 0; i < weeks.length;) {
+    let j = i; while (j + 1 < weeks.length && weeks[j + 1].name === weeks[i].name) j++;
+    const x0 = cx(i) + 1, x1 = cx(j) + colW - 1;
+    el('path', { d: `M${x0},${BASE + 20} H${x1}`, stroke: 'currentColor', 'stroke-opacity': .3 }, svg);
+    el('text', { x: (x0 + x1) / 2, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: .8 }, svg).textContent = short(weeks[i].name);
+    i = j + 1;
+  }
+  weeks.forEach((w, i) => {
+    const x = cx(i), sel = i === state.week, v = all[i], [lo, hi] = w.ppm, inBand = v >= lo && v <= hi;
+    const g = el('g', { role: 'button', tabindex: 0, 'aria-pressed': sel, 'aria-label': `${weekName(w)}, ${w.name}, about ${Math.round(v)} ppm, target ${lo} to ${hi}` }, svg);
+    el('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': .35 }, g);
+    el('path', { d: roundedBar(x + colW * .32, y(v), colW * .36, BASE - y(v), 4), fill: 'currentColor' }, g);
+    if (!inBand) el('text', { x: x + colW / 2, y: y(Math.max(v, hi)) - 3, 'text-anchor': 'middle', 'font-size': 8, fill: '#c2307a' }, g).textContent = v > hi ? '▲' : '▼';
+    el('text', { x: x + colW / 2, y: BASE + 13, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400, 'font-size': sel ? 11 : 9 }, g).textContent = w.label.slice(1);
+    if (sel) el('rect', { x: x + 1, y: TOP - 6, width: colW - 2, height: H + 23, rx: 6, fill: 'none', stroke: 'var(--on, #7a5ce6)', 'stroke-width': 2.5 }, g);
+    el('title', {}, g).textContent = `${weekName(w)} · ${w.name}
+≈ ${Math.round(v)} ppm · target ${lo}–${hi}`;
+    el('rect', { class: 'hit', x, y: 0, width: colW, height: BASE + 34 }, g);
     const pick = () => { state.week = i; state.done.clear(); render(); };
     g.onclick = pick; g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
   });
+  el('line', { x1: 0, x2: 330, y1: BASE, y2: BASE, stroke: 'currentColor', 'stroke-opacity': .3 }, svg);
 }
 
 function gauge(v, lo, hi) {
