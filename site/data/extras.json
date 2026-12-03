@@ -1,0 +1,26 @@
+{
+  "hydroguard": {
+    "name": "Hydroguard (Botanicare)",
+    "color": "#4fc3a1",
+    "ppmPerMlGal": null,
+    "on": false,
+    "dose": 2,
+    "doseBasis": "perFill",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "afterPh",
+    "note": "Root inoculant. Botanicare: 2 mL per gallon with every watering, the whole grow. Never mix it with other concentrates.",
+    "source": { "label": "Botanicare: Hydroguard", "href": "https://www.botanicare.com/products/hydroguard" }
+  },
+  "florakleen": {
+    "name": "FloraKleen (General Hydroponics)",
+    "color": "#9ad0ec",
+    "ppmPerMlGal": null,
+    "on": false,
+    "dose": 10,
+    "doseBasis": "asNeeded",
+    "stages": ["grow", "bloom"],
+    "mixSlot": "beforePh",
+    "note": "Salt flush. GH's Flora chart uses 10 mL per gallon in the flush week before harvest.",
+    "source": { "label": "General Hydroponics Flora chart", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+  }
+}

@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -27,6 +27,7 @@ const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
 
 let line;
 let media; // growing media from data/media.json, keyed by id
+let extras; // bottles for any line, from data/extras.json, keyed by id
 let settings;
 const done = new Set(); // ingredients ticked off tonight; not remembered between visits
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -52,22 +53,25 @@ const amount = (mlPerGal) => scaledDose(mlPerGal, settings.volume, settings.unit
 const gallons = () => (settings.unit === 'gal' ? settings.volume : toGallons(settings.volume));
 const volumeText = () => `${round(settings.volume, 2)} ${settings.unit}`;
 const medium = () => media[settings.medium];
+const bottle = (id) => line.products[id] ?? extras[id];
+const mixOrder = () => mixOrderWith(line, extras, settings.extras);
 const calmagIds = () => Object.entries(line.products).filter(([, p]) => p.calmag).map(([id]) => id);
 
 function update(focusWeek = false) {
   // Rebuilt controls carry a data-key so keyboard focus survives the redraw.
   const key = document.activeElement?.dataset?.key;
   saveSettings(settings, store);
-  const doses = weekDoses(line, settings.intensity, onSet(), {
+  const lineDoses = weekDoses(line, settings.intensity, onSet(), {
     startPpm: settings.startPpm, tapAdjust: settings.tapAdjust, strength: settings.strength,
   });
-  const ppm = estimatedPpm(line, doses, settings.startPpm);
+  const doses = { ...lineDoses, ...extraDoses(line, extras, settings.extras) };
+  const ppm = estimatedPpm({ ...line, products: { ...line.products, ...extras } }, doses, settings.startPpm);
   renderWeekChart(ppm);
   renderFeed();
   renderGrow();
   renderNotes();
   renderMix(doses, ppm);
-  renderNpk(doses);
+  renderNpk(lineDoses);
   renderWater();
   renderIngredients();
   renderFullChart(doses, ppm);
@@ -197,28 +201,30 @@ function renderMix(doses, ppm) {
     ? `${line.name}'s targets assume your water is about ${line.waterPpm} ppm before nutrients, and yours is ${round(settings.startPpm, 0)}, so the estimate reads about ${round(line.waterPpm - settings.startPpm, 0)} ppm low. See the grow notes.`
     : '';
 
-  const ppmOf = (id) => doses[id][w] * line.products[id].ppmPerMlGal;
+  const ppmOf = (id) => doses[id][w] * (bottle(id).ppmPerMlGal ?? 0);
   const total = Object.keys(doses).reduce((s, id) => s + ppmOf(id), 0);
-  $('comp').replaceChildren(...line.mixOrder.filter((id) => doses[id]?.[w] > 0).map((id) => {
+  $('comp').replaceChildren(...mixOrder().filter((id) => doses[id]?.[w] > 0).map((id) => {
     const share = ppmOf(id) / (total || 1);
-    return el('i', { style: `flex:${share};background:${line.products[id].color}`, title: `${line.products[id].name}: ${Math.round(share * 100)}% of the PPM` });
+    return el('i', { style: `flex:${share};background:${bottle(id).color}`, title: `${bottle(id).name}: ${Math.round(share * 100)}% of the PPM` });
   }));
 
   const steps = [];
-  for (const id of line.mixOrder) {
+  for (const id of mixOrder()) {
     if (id === 'ph') {
-      if (steps.length) steps.push({ ph: true });
+      steps.push({ ph: true }); // dropped below if nothing gets poured
       continue;
     }
-    if (doses[id]?.[w] > 0) steps.push({ id, p: line.products[id], ml: amount(doses[id][w]) });
+    if (doses[id]?.[w] > 0) steps.push({ id, p: bottle(id), ml: amount(doses[id][w]) });
   }
   const items = steps.filter((s) => !s.ph);
+  if (!items.length) steps.length = 0;
   $('list').replaceChildren(...steps.map((s) => {
     if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${phRange(medium().phTarget)}` });
     const ticked = done.has(s.id);
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
-      el('span', { className: 'nm' }, s.p.name, settings.tapAdjust && s.p.calmag ? el('small', { textContent: ' (less for your water)' }) : null),
+      el('span', { className: 'nm' }, s.p.name, settings.tapAdjust && s.p.calmag ? el('small', { textContent: ' (less for your water)' }) : null,
+        s.p.ppmPerMlGal === null ? el('small', { textContent: ' (PPM not counted)' }) : null),
       el('b', { textContent: `${fmtMl(s.ml)} mL` }));
     item.dataset.key = `tick:${s.id}`;
     item.setAttribute('role', 'checkbox');
@@ -239,9 +245,13 @@ function renderMix(doses, ppm) {
   $('idle').textContent = idle.length ? `Also on, but not tonight: ${idle.join(', ')}.` : '';
   const n = items.filter((s) => done.has(s.id)).length;
   $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
-  $('count').textContent = !onSet().size ? 'All your ingredients are off. Switch some on in "my ingredients".'
+  $('count').textContent = !onSet().size && !items.length ? 'All your ingredients are off. Switch some on in "my ingredients".'
     : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
       : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
+
+  const needed = Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'asNeeded');
+  $('whenNeeded').replaceChildren(...needed.map(([, x]) => el('li', {},
+    el('b', { textContent: `${x.name}: ${fmtMl(amount(x.dose))} mL` }), ` when needed. ${x.note} `, link(x.source, 'source'))));
 }
 
 // ---------- N-P-K ----------
@@ -316,6 +326,14 @@ function renderIngredients() {
     box.addEventListener('change', () => { settings.on[line.id][id] = box.checked; done.delete(id); update(); });
     return el('label', { className: 'toggle' }, el('i', { className: 'dot', style: `background:${p.color}` }), el('span', { textContent: p.name }), box);
   }));
+  $('extras').replaceChildren(...Object.entries(extras).map(([id, x]) => {
+    const box = el('input', { type: 'checkbox', checked: settings.extras[id] });
+    box.dataset.key = `extra:${id}`;
+    box.addEventListener('change', () => { settings.extras[id] = box.checked; done.delete(id); update(); });
+    const how = x.doseBasis === 'asNeeded' ? 'when needed' : 'every fill';
+    return el('label', { className: 'toggle' }, el('i', { className: 'dot', style: `background:${x.color}` }),
+      el('span', {}, x.name, el('small', { textContent: ` · ${how}` })), box);
+  }));
 }
 
 // ---------- full chart ----------
@@ -332,8 +350,8 @@ function renderFullChart(doses, ppm) {
     ...line.weeks.map((w) => el('td', { textContent: `${w.ppm[0]}–${w.ppm[1]}` })));
   const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: 'PPM estimate' }),
     ...ppm.map((v, i) => el('td', { className: ppmClass(v, line.weeks[i].ppm), textContent: Math.round(v) })));
-  const rows = line.mixOrder.filter((id) => doses[id]).map((id) => {
-    const p = line.products[id];
+  const rows = mixOrder().filter((id) => doses[id]).map((id) => {
+    const p = bottle(id);
     return el('tr', { style: `--c:${p.color}` }, el('th', { scope: 'row', className: 'rowhead' }, el('i', { className: 'dot' }), p.name),
       ...doses[id].map((d) => el('td', { textContent: d ? fmtMl(amount(d)) : '–' })));
   });
@@ -417,6 +435,7 @@ function renderNotes() {
     el('li', { textContent: `Target pH ${phRange(m.phTarget)} for ${m.name}. Adjust with pH Up / Down.` }),
     ...m.notes.map((n) => el('li', {}, `${n.text} `, link(n, 'source'))),
     ...line.notes.map((n) => el('li', { textContent: n })),
+    ...Object.entries(extras).filter(([id, x]) => settings.extras[id] && x.doseBasis === 'perFill').map(([, x]) => el('li', {}, `${x.note} `, link(x.source, 'source'))),
     ...(line.links || []).map((l) => el('li', {}, link(l))),
   );
 }
@@ -435,7 +454,7 @@ async function loadLine(id) {
   const unknown = next.media.find((m) => !media?.[m]?.phTarget);
   if (unknown) throw new Error(`data/media.json has no medium "${unknown}"`);
   line = next;
-  settings = loadSettings(line, store);
+  settings = loadSettings(line, store, extras);
   done.clear();
   $('lineSel').value = line.id;
   const names = calmagIds().map((p) => line.products[p].name);
@@ -452,7 +471,7 @@ function fail(err) {
 async function start() {
   try {
     let lines;
-    [lines, media] = await Promise.all([loadJson('data/lines.json'), loadJson('data/media.json')]);
+    [lines, media, extras] = await Promise.all([loadJson('data/lines.json'), loadJson('data/media.json'), loadJson('data/extras.json')]);
     if (!Array.isArray(lines) || !lines[0]?.id) throw new Error('data/lines.json lists no nutrient lines');
     $('lineSel').replaceChildren(...lines.map((l) => el('option', { value: l.id, textContent: l.name })));
     const saved = savedLineId(store);

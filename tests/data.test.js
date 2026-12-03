@@ -124,3 +124,22 @@ for (const file of lineFiles()) {
     assert.ok(line.weekPlan?.auto && line.weekPlan?.photo);
   });
 }
+
+const extras = readJson('site/data/extras.json');
+
+for (const [id, x] of Object.entries(extras)) {
+  test(`extras.json ${id}: a dose, how it's dosed, stages, mixing slot and a source`, () => {
+    assert.ok(x.name, id);
+    assert.match(x.color, /^#[0-9a-f]{6}$/i, id);
+    assert.ok(x.ppmPerMlGal === null || (Number.isFinite(x.ppmPerMlGal) && x.ppmPerMlGal >= 0), `${id}: ppmPerMlGal`);
+    assert.equal(typeof x.on, 'boolean', id);
+    assert.ok(Number.isFinite(x.dose) && x.dose > 0, `${id}: dose`);
+    assert.ok(['perFill', 'asNeeded'].includes(x.doseBasis), `${id}: doseBasis`);
+    assert.ok(x.stages.length > 0 && x.stages.every((s) => ['grow', 'bloom'].includes(s)), `${id}: stages`);
+    assert.ok(['water', 'beforePh', 'afterPh'].includes(x.mixSlot), `${id}: mixSlot`);
+    assert.ok(x.note && x.source?.label && isLink(x.source), `${id}: note and source`);
+    for (const file of lineFiles()) {
+      assert.ok(!(id in readJson(`site/data/lines/${file}`).products), `${id} clashes with a product in ${file}`);
+    }
+  });
+}

@@ -61,10 +61,37 @@ export function weekDoses(line, intensity, on, { startPpm, tapAdjust, strength =
   return doses;
 }
 
-/** Estimated PPM (500 scale) per week: starting water plus each dosed product's contribution. */
+/**
+ * Doses in mL/gal per week for extras that are on and dosed with every fill: the extra's dose in the weeks whose
+ * stage it lists, 0 in the others. As-needed extras aren't part of a week's mix.
+ */
+export function extraDoses(line, extras, on) {
+  const doses = {};
+  for (const [id, x] of Object.entries(extras)) {
+    if (!on[id] || x.doseBasis !== 'perFill') continue;
+    doses[id] = line.weeks.map((w) => (x.stages.includes(w.stage) ? x.dose : 0));
+  }
+  return doses;
+}
+
+/**
+ * The line's mixing order with the extras that are on slotted in: water treatment first, then the line's bottles,
+ * extras that go in before pH, pH, and extras that go in after pH.
+ */
+export function mixOrderWith(line, extras, on) {
+  const slot = (s) => Object.keys(extras).filter((id) => on[id] && extras[id].mixSlot === s);
+  const order = [...slot('water'), ...line.mixOrder];
+  order.splice(order.indexOf('ph'), 0, ...slot('beforePh'));
+  return [...order, ...slot('afterPh')];
+}
+
+/**
+ * Estimated PPM (500 scale) per week: starting water plus each dosed product's contribution. A product with no
+ * known PPM factor (null) adds nothing; the page says it isn't counted.
+ */
 export function estimatedPpm(line, doses, startPpm) {
   return line.weeks.map((_, w) =>
-    Object.entries(doses).reduce((sum, [id, d]) => sum + d[w] * line.products[id].ppmPerMlGal, startPpm));
+    Object.entries(doses).reduce((sum, [id, d]) => sum + d[w] * (line.products[id].ppmPerMlGal ?? 0), startPpm));
 }
 
 /**
