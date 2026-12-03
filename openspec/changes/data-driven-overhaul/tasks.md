@@ -48,8 +48,8 @@ scripts are `.js` ES modules; only `site/` is deployed; deploy cleanup off; Char
 ## 4. Page in the chosen style
 
 - [ ] 4.1 (C picked as the default while Lavender reviews; see design.md "Look") Lavender picks a direction from `docs/mockups/style-directions.html`. Add a "Look" section to design.md.
-- [ ] 4.2 `site/index.html`, `site/css/site.css`, `site/js/app.js`, vendored `site/js/vendor/chart.umd.min.js` (4.6.2): setup controls, product switches in mixing order, this week's mix, full chart, water card, two charts; settings saved. Remove the old `css/`, `js/main.js`, `datasets/`.
-- [ ] 4.3 Check in the in-app browser at 375 px and desktop: toggles round trip after reload, all products off, empty volume, tap adjust on, no console errors, no requests off-site. Commit `feat: rebuild the calculator page`.
+- [x] 4.2 `site/index.html`, `site/css/site.css`, `site/js/app.js`, vendored `site/js/vendor/chart.umd.min.js` (4.6.2): setup controls, product switches in mixing order, this week's mix, full chart, water card, two charts; settings saved. Remove the old `css/`, `js/main.js`, `datasets/`.
+- [x] 4.3 Check in the in-app browser at 375 px and desktop: toggles round trip after reload, all products off, empty volume, tap adjust on, no console errors, no requests off-site. Commit `feat: rebuild the calculator page`.
 
 ## 5. Neocities extras and deploy
 
