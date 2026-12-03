@@ -45,6 +45,25 @@ Lavender teal palette (`docs/mockups/feed-prototype.html`, design.md "Look").
 > 6. **Mascot**, 512×512: `mascot-space-puppy`, the same character as the sticker, waving, for the "page not
 >    found" page and link previews.
 
+## Prompt for the top-up card icon
+
+> Make one small web icon, `icon-topup`, in the same sticker style as the rest of the set: soft pastel flat
+> shapes, a **thick dark-violet outline (#35296e)**, a **flat hard teal offset shadow (#3fb3a6)** down and to the
+> right, a white die-cut border, flat colour with only a tiny white gloss highlight. It sits beside the heading
+> "top up a reservoir" on a hydroponic feeding calculator, so it must read at 20 px.
+>
+> **Subject:** a plain, wide, part-full reservoir tub seen slightly from the front, with a clear fill line about
+> two-thirds up, and a single water drop (soft teal #b8ebe4 with a mint #63d7be edge) falling into it from above,
+> with a small upward arrow or a little "+" splash in lavender #a391f7 to say "adding more". Tub in pale lilac
+> #e2d8ff with deep lavender #7a5ce6 for its rim.
+>
+> **Palette only** (plus white): ink #35296e, teal #3fb3a6, soft teal #b8ebe4, lavender #a391f7, deep lavender
+> #7a5ce6, pale lilac #e2d8ff, mint #63d7be, pink #ff9fc8.
+>
+> **Rules:** no face, no eyes, no mouth, no characters. No words, letters or numbers. No brand logos, no product
+> bottles, no plants. No gradients, no soft shadows. One centred object on a plain white background, square,
+> 1024×1024.
+
 ## Limits that matter on our side
 
 - Neocities' free plan serves png, gif, svg, webp and ico, so all of these work.
@@ -61,5 +80,8 @@ The nine section-title icons are in `site/icons/icon-*.png`, made with
 `powershell -File docs/mockups/cut-icon.ps1 <in.png> <out.png> 64`: it removes the white page around the outline,
 trims, and saves a square transparent PNG (Windows' built-in imaging, nothing to install). Add `-Wide` to keep
 the trimmed shape, with the size as the width: that made `tape-*.png` (240 wide) and the first `divider-stars.png` (480 wide; now 960 wide, cut from `Meshy_AI_divider_stars.png` at its own proportions).
-Also used: `sticker-moon.png` (footer) and `icon-party.png` ("all in!"), both 128 px. The phase icons, other
+Also used: `sticker-moon.png` (footer) and `icon-party.png` ("all in!"), both 128 px. The moon was later swapped
+for a version with the face removed, and `icon-watering-can.png`, `icon-rockwool.png` and `icon-water-drop.png`
+replaced the bucket, the leaf and the tap (Meshy, on a grey page with specks, which the script also cuts; a WebP
+source needs converting to PNG first). `icon-topup.png` came from the top-up prompt above. The phase icons, other
 stickers, mascot, paw divider and tiles aren't used yet; the star tile is too busy behind the cards.
