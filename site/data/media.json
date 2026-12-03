@@ -1,0 +1,46 @@
+{
+  "rockwool": {
+    "name": "Rockwool",
+    "phTarget": [5.5, 6.0],
+    "confidence": "high",
+    "sources": [
+      { "label": "Grodan Grow Guide: feed at pH 5.5–6.5", "href": "https://www.grodan101.com/siteassets/downloads/grow-guide/chapter-6---growing-in-grodan-products.pdf" },
+      { "label": "CANNA: mix run-to-waste feed at pH 5.5–5.8", "href": "https://www.canna-uk.com/articles/using-run-waste-systems-inert-substrates" },
+      { "label": "General Hydroponics Flora chart: pH 5.5–6.5", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ],
+    "notes": [
+      { "text": "Soak new cubes and plugs in nutrient solution at pH 5.5 before planting.", "href": "https://editserver.grodan.com/en-usa/blog/saturating-starter-plugs-for-successful-root-development" },
+      { "text": "Aim for 5–15% runoff each day in grow and 15–25% in bloom.", "href": "https://www.grodan101.com/siteassets/downloads/grow-guide/chapter-6---growing-in-grodan-products.pdf" }
+    ]
+  },
+  "coco": {
+    "name": "Coco coir",
+    "phTarget": [5.5, 6.2],
+    "confidence": "high",
+    "sources": [
+      { "label": "CANNA COCO: feed at pH 5.2–6.2", "href": "https://www.canna-uk.com/canna-coco" },
+      { "label": "General Hydroponics Flora chart: pH 5.5–6.5", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ],
+    "notes": [
+      { "text": "Allow 5–25% runoff each time you water.", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ]
+  },
+  "clay-pebbles": {
+    "name": "Clay pebbles",
+    "phTarget": [5.5, 6.5],
+    "confidence": "medium",
+    "sources": [
+      { "label": "General Hydroponics Flora chart: pH 5.5–6.5 for any medium", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ],
+    "notes": []
+  },
+  "water-culture": {
+    "name": "Water culture (DWC, NFT)",
+    "phTarget": [5.5, 6.5],
+    "confidence": "medium",
+    "sources": [
+      { "label": "General Hydroponics Flora chart: pH 5.5–6.5 for any medium", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ],
+    "notes": []
+  }
+}

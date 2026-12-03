@@ -8,6 +8,11 @@ counts as major, minor and patch for this site.
 ### Added
 - Little icons on each section title: calendar, bucket, tap, beaker, N-P-K drops, chart, bottles, sparkles and notebook.
 
+### Changed
+- Rockwool pH target is now 5.5–6.0 (it was 5.8–6.2, a coco range), from Grodan, CANNA and General Hydroponics.
+  The grow notes link each source. Doses are unchanged.
+- Grow notes add sourced rockwool tips: soak new cubes at pH 5.5, and how much runoff to aim for.
+
 ### Fixed
 - Tonight's mix now lists ingredients that are switched on but have nothing to pour tonight, and why: none
   this week, or your water already covers it. Before, they just went missing.
