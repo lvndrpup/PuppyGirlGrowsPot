@@ -44,8 +44,8 @@ Soil is left out: no sourced range found.
 the medium's `phTarget`.
 
 ### Autoflower or photoperiod
-The line's two week-plan notes move into `weekPlan: { "auto": "...", "photo": "..." }`; the page shows the one
-for the visitor's choice. The wording is unchanged. GH's chart says to repeat grow week 2 or 3 for extra growth;
+The line's two week-plan notes move into `weekPlan: { "auto": "...", "photo": "..." }`; the "adjustments in effect" list
+shows the one for the visitor's choice. The wording is unchanged. GH's chart says to repeat grow week 2 or 3 for extra growth;
 the line says week 4. That is grow advice, so it is left for Lavender (issue #3).
 
 ### Settings
