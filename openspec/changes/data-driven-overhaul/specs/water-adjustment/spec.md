@@ -15,14 +15,16 @@ water. It SHALL be added to every week's estimated PPM.
 - **THEN** every week's estimate is 188 higher than with the default of 12
 
 ### Requirement: Water card
-The water card SHALL offer quick picks for RO (12), soft tap (100) and hard tap (300) water, marked as rough
+The water card SHALL sit right after the feed settings and SHALL say roughly how much calcium (starting PPM ×
+0.52) and magnesium (starting PPM × 0.17) the water already has, as rough estimates. It SHALL offer quick picks for RO (12), soft tap (100) and hard tap (300) water, marked as rough
 guides. The reduction for each cal-mag product SHALL be the smaller of (starting PPM × 0.52) ÷ its calcium PPM
 per mL/gal and (starting PPM × 0.17) ÷ its magnesium PPM per mL/gal, and the card SHALL show it while the
 adjustment is on.
 
 #### Scenario: Default water
 - **WHEN** the starting PPM is 12 and the adjustment is on
-- **THEN** the card says CALiMAGic is cut by 0.07 mL per gallon
+- **THEN** the card says the water has roughly 6 ppm calcium and 2 ppm magnesium, and CALiMAGic is cut by 0.07 mL
+  per gallon
 
 ### Requirement: Adjust cal-mag for tap water
 When the visitor ticks the hard tap water adjustment, every week's dose of each product marked `calmag` SHALL

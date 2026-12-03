@@ -4,8 +4,8 @@
 export const GAL_TO_L = 3.78541;
 
 // Rough share of calcium and magnesium in tap water's PPM (500 scale), carried over from the original site.
-const TAP_CA_SHARE = 0.52;
-const TAP_MG_SHARE = 0.17;
+export const TAP_CA_SHARE = 0.52;
+export const TAP_MG_SHARE = 0.17;
 
 export const toLitres = (gal) => gal * GAL_TO_L;
 export const toGallons = (l) => l / GAL_TO_L;

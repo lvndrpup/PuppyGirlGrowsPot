@@ -27,9 +27,14 @@ Lavender teal palette (`docs/mockups/feed-prototype.html`, design.md "Look").
 >    (bushier), `phase-early-bloom` (first small buds), `phase-mid-bloom`, `phase-late-bloom` (heavy buds),
 >    `phase-ripen` (buds with a little sparkle), `phase-flush` (a clean water drop). Use mint for growth phases
 >    and pink for bloom phases, so the two stages read apart at a glance.
-> 2. **Small UI icons**, 32×32 and 64×64: `icon-paw`, `icon-ph-drop`, `icon-bucket`, `icon-beaker`,
->    `icon-bottle` (a plain unlabelled nutrient bottle), `icon-check`, `icon-sparkle`, `icon-water-tap`,
->    `icon-gauge`, `icon-chart`, `icon-settings`.
+> 2. **Small UI icons**, 32×32 and 64×64, simple enough to read at 20 px beside a heading. One per section
+>    of the page: `icon-calendar` (pick a week), `icon-bucket` (feed, and the "my bucket" size),
+>    `icon-water-tap` (your water), `icon-beaker` (tonight's mix), `icon-npk` (three small stacked
+>    granules or drops in mint, lavender and orange, for N-P-K), `icon-chart` (a small rising line chart),
+>    `icon-ingredients` (two or three plain unlabelled nutrient bottles together), `icon-sparkle` (coming
+>    later), `icon-notebook` (grow notes). And for inside the page: `icon-ph-drop` (the "now pH" step),
+>    `icon-check` (ticked off), `icon-paw`, `icon-gauge`, `icon-arrow-up` and `icon-arrow-down` (over and
+>    under target), `icon-party` (a tiny confetti burst for "all in!").
 > 3. **Stickers** with a white die-cut border, about 256×256: `sticker-space-puppy` (a small puppy in a
 >    round space helmet tending a seedling in a rockwool cube), `sticker-paw-heart`, `sticker-rockwool-cube`
 >    (a cute cube with a sprout), `sticker-moon-and-stars`, `sticker-water-drop-friend`, `sticker-bucket`.
@@ -45,6 +50,7 @@ Lavender teal palette (`docs/mockups/feed-prototype.html`, design.md "Look").
 - Neocities' free plan serves png, gif, svg, webp and ico, so all of these work.
 - Each file should stay under about 50 KB so the page stays fast on phone data; Claude will compress what we keep.
 - No text in images, so nothing needs a text alternative beyond a short description.
+- The page has no emojis now; these icons go where the section titles and steps had them.
 - No 88×31 buttons for now; the footer stays plain.
 - Only use what Gemini's terms let you publish, and keep this prompt with the files so we know where they came
   from.

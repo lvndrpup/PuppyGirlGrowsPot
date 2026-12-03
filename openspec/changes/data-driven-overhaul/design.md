@@ -114,13 +114,14 @@ with `"type": "module"` and no dependencies lets Node import them in tests.
   (`docs/mockups/feed-prototype.html`), because Lavender mostly mixes with a phone in hand and doesn't follow the
   weeks strictly: header (name and the "lil space puppy grower friend" line), **pick a week** (a chart of every
   week under GROW and BLOOM labels with phase names; tap any week, back or ahead), **feed** (intensity, a ±10%
-  strength nudge from 50 to 150%, quick volumes 1 L / 1 gal / 5 gal / my bucket), **tonight's mix** (PPM gauge,
-  each bottle's share of the PPM, a tick-off checklist in mixing order with the pH step), **N-P-K tonight** and
-  **N-P-K through the grow**, **your water** (starting PPM with RO / soft / hard quick picks, the cal-mag cut),
-  **my bottles** (on/off switches), a **later** card pointing at issues #1–#3, then the full chart behind a
+  strength nudge from 50 to 150%, quick volumes 1 L / 1 gal / 5 gal / my bucket), **your water** (starting PPM with RO /
+  soft / hard quick picks, roughly how much calcium and magnesium it already has, the cal-mag cut), **tonight's
+  mix** (PPM gauge, each ingredient's share of the PPM, a tick-off checklist in mixing order with the pH step),
+  **N-P-K tonight** and **N-P-K through the grow**, **my ingredients** (on/off switches), a **later** card pointing at issues #1–#3, then the full chart behind a
   button and the grow notes (kept at the bottom at Lavender's choice).
 - Charts are inline SVG drawn by `app.js`, so the site has no chart library; Chart.js was removed with
-  Lavender's OK. Bars use one ink colour, so pink only ever means "bloom".
+  Lavender's OK. Bars use one ink colour, so pink only ever means "bloom". No emojis in
+  section titles or steps; the generated icons in `docs/mockups/asset-brief.md` can fill those spots later.
 - N-P-K comes from each product's `analysis` (label %) and `densityGPerMl` in the line file: mL/gal × g/mL ×
   % × 10 ÷ 3.78541 = mg/L, as N, P₂O₅ and K₂O. It assumes label percentages are by weight, the usual way.
   `tests/data.test.js` fails if a product lacks either.

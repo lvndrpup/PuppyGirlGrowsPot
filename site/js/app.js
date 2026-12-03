@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, estimatedPpm, npk } from './calc.js';
 import { loadSettings, saveSettings } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -26,7 +26,7 @@ const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
 
 let line;
 let settings;
-const done = new Set(); // bottles ticked off tonight; not remembered between visits
+const done = new Set(); // ingredients ticked off tonight; not remembered between visits
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const store = storage ?? { getItem: () => null, setItem: () => {} };
 
@@ -62,7 +62,7 @@ function update(focusWeek = false) {
   renderMix(doses, ppm);
   renderNpk(doses);
   renderWater();
-  renderBottles();
+  renderIngredients();
   renderFullChart(doses, ppm);
   if (focusWeek) $('weekChart').querySelector(`[data-week="${settings.week}"]`)?.focus();
 }
@@ -157,7 +157,7 @@ function renderFeed() {
   $('strength').textContent = `${settings.strength}%`;
   $('cooler').disabled = settings.strength <= 50;
   $('hotter').disabled = settings.strength >= 150;
-  chips('vols', [['1 L', [1, 'L']], ['1 gal', [1, 'gal']], ['5 gal', [5, 'gal']], ['🪣 mine', [settings.bucket, settings.bucketUnit]]],
+  chips('vols', [['1 L', [1, 'L']], ['1 gal', [1, 'gal']], ['5 gal', [5, 'gal']], ['mine', [settings.bucket, settings.bucketUnit]]],
     ([v, u]) => v === settings.volume && u === settings.unit, ([v, u]) => { settings.volume = v; settings.unit = u; });
   const bucket = $('bucket');
   if (document.activeElement !== bucket) bucket.value = settings.bucket;
@@ -201,7 +201,7 @@ function renderMix(doses, ppm) {
   }
   const items = steps.filter((s) => !s.ph);
   $('list').replaceChildren(...steps.map((s) => {
-    if (s.ph) return el('p', { className: 'ph', textContent: `💧 now pH to ${line.phTarget[0]}–${line.phTarget[1]}` });
+    if (s.ph) return el('p', { className: 'ph', textContent: `now pH to ${line.phTarget[0]}–${line.phTarget[1]}` });
     const ticked = done.has(s.id);
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
@@ -221,9 +221,9 @@ function renderMix(doses, ppm) {
   }));
   const n = items.filter((s) => done.has(s.id)).length;
   $('bar').style.width = items.length ? `${(100 * n) / items.length}%` : '0';
-  $('count').textContent = !onSet().size ? 'All your bottles are off. Switch some on in "my bottles".'
+  $('count').textContent = !onSet().size ? 'All your bottles are off. Switch some on in "my ingredients".'
     : !items.length ? 'Nothing to add this week: plain pH-adjusted water.'
-      : n === items.length ? 'all in! 🎉' : `${n} of ${items.length} in`;
+      : n === items.length ? 'all in!' : `${n} of ${items.length} in`;
 }
 
 // ---------- N-P-K ----------
@@ -271,16 +271,18 @@ function renderWater() {
   const ppmIn = $('startPpm');
   if (document.activeElement !== ppmIn) ppmIn.value = settings.startPpm;
   chips('waterPicks', WATER.map(([v, label]) => [label, v]), (v) => v === settings.startPpm, (v) => { settings.startPpm = v; });
+  const ppm = settings.startPpm;
+  $('waterHas').textContent = `Water at ${round(ppm, 0)} ppm has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
   $('tapAdjust').checked = settings.tapAdjust;
   const cuts = calmagIds().map((id) => `${line.products[id].name} cut by ${round(tapReduction(settings.startPpm, line.products[id].calmag), 2)} mL per gallon.`);
   $('tapNote').textContent = settings.tapAdjust ? cuts.join(' ')
     : 'Rough guides: RO ≈ 12, soft tap ≈ 100, hard tap ≈ 300. Use your meter\'s reading if you have one.';
 }
 
-// ---------- bottles ----------
+// ---------- ingredients ----------
 
-function renderBottles() {
-  $('bottles').replaceChildren(...line.mixOrder.filter((id) => id !== 'ph').map((id) => {
+function renderIngredients() {
+  $('ingredients').replaceChildren(...line.mixOrder.filter((id) => id !== 'ph').map((id) => {
     const p = line.products[id];
     const box = el('input', { type: 'checkbox', checked: settings.on[line.id][id] });
     box.addEventListener('change', () => { settings.on[line.id][id] = box.checked; done.delete(id); update(); });
@@ -310,7 +312,7 @@ function renderFullChart(doses, ppm) {
   $('fullChart').replaceChildren(
     el('caption', { textContent: `mL for ${volumeText()} of water · ${settings.intensity} feed at ${settings.strength}%` }),
     el('thead', {}, head, target, est),
-    el('tbody', {}, ...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: line.weeks.length + 1, textContent: 'All your bottles are switched off.' }))])),
+    el('tbody', {}, ...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: line.weeks.length + 1, textContent: 'All your ingredients are switched off.' }))])),
   );
 }
 
