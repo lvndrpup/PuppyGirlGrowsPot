@@ -1,0 +1,70 @@
+{
+  "id": "heavy-16",
+  "name": "Heavy 16",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "Heavy 16",
+    "title": "Heavy 16 Heavy Feed chart",
+    "version": "120419",
+    "url": "https://www.heavy16.com/wp-content/uploads/Heavy-16-feedchart-English-2017_BK-layers-scaled.jpg",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon, as printed"
+  },
+  "media": ["rockwool", "coco", "clay-pebbles"],
+  "ppmScale": 500,
+  "noPpm": "Heavy 16 doses by mL per gallon, not by PPM or EC, and publishes no PPM targets, so this list has no target or estimate. Mix the doses as listed.",
+  "notes": [
+    "Heavy 16's chart is for all soil and soilless media. It has a separate chart for DWC, which isn't on this site.",
+    "Add the bottles in the order listed, shaking each one, and rinse the measuring cup between bottles.",
+    "With Heavy Prime in the mix, Heavy 16 says not to adjust pH: 5.5–6.5 is an acceptable starting range.",
+    "No airstones in the reservoir: Heavy 16 prefers gentle circulation.",
+    "Aim for 10% runoff, with the runoff pH about 0.5 higher. If it rises more, water more often or for longer.",
+    "For mother plants, use veg week 2."
+  ],
+  "weekPlan": {
+    "auto": "Heavy 16 publishes no autoflower schedule. For a longer bud cycle, it says to repeat bud week 6, then go on from bud week 7.",
+    "photo": "For a longer veg, Heavy 16 says to repeat veg week 2 until bud. For a longer bud cycle, repeat bud week 6, then go on from bud week 7."
+  },
+  "links": [
+    { "label": "Heavy 16 Heavy Feed chart (120419)", "href": "https://www.heavy16.com/wp-content/uploads/Heavy-16-feedchart-English-2017_BK-layers-scaled.jpg" },
+    { "label": "Heavy 16 nutrient calculator", "href": "https://www.heavy16.com/nutrient-calculator/" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone" },
+    { "label": "G2", "stage": "grow", "name": "Veg" },
+    { "label": "G3", "stage": "grow", "name": "Veg" },
+    { "label": "B1", "stage": "bloom", "name": "Bud" },
+    { "label": "B2", "stage": "bloom", "name": "Bud" },
+    { "label": "B3", "stage": "bloom", "name": "Bud" },
+    { "label": "B4", "stage": "bloom", "name": "Bud" },
+    { "label": "B5", "stage": "bloom", "name": "Bud" },
+    { "label": "B6", "stage": "bloom", "name": "Bud" },
+    { "label": "B7", "stage": "bloom", "name": "Bud" },
+    { "label": "B8", "stage": "bloom", "name": "Bud" },
+    { "label": "B9", "stage": "bloom", "name": "Flush" }
+  ],
+  "products": {
+    "roots": { "name": "Heavy 16 Roots", "color": "#7ec8e3", "ppmPerMlGal": null, "on": true },
+    "prime": { "name": "Heavy 16 Prime", "color": "#7b61c4", "ppmPerMlGal": null, "on": true },
+    "fire": { "name": "Heavy 16 Fire", "color": "#e04f4f", "ppmPerMlGal": null, "on": true },
+    "finish": { "name": "Heavy 16 Finish", "color": "#3a7ca5", "ppmPerMlGal": null, "on": true },
+    "veg-a": { "name": "Heavy 16 Veg A", "color": "#8bc34a", "ppmPerMlGal": null, "on": true },
+    "veg-b": { "name": "Heavy 16 Veg B", "color": "#5a9e3a", "ppmPerMlGal": null, "on": true },
+    "bud-a": { "name": "Heavy 16 Bud A", "color": "#f4a261", "ppmPerMlGal": null, "on": true },
+    "bud-b": { "name": "Heavy 16 Bud B", "color": "#e07a2f", "ppmPerMlGal": null, "on": true }
+  },
+  "mixOrder": ["roots", "prime", "fire", "finish", "veg-a", "veg-b", "bud-a", "bud-b", "ph"],
+  "schedules": {
+    "medium": {
+      "roots": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+      "prime": [0, 1, 2, 3, 3, 3, 4, 4, 4, 4, 1, 0],
+      "fire": [0, 1, 1, 2.5, 2.5, 2.5, 3, 3, 3, 2, 1, 0],
+      "finish": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 10, 20],
+      "veg-a": [4, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "veg-b": [4, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "bud-a": [0, 0, 0, 10, 10, 10, 10, 10, 10, 6, 4, 0],
+      "bud-b": [0, 0, 0, 10, 10, 10, 10, 10, 10, 6, 4, 0]
+    }
+  }
+}
