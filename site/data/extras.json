@@ -62,7 +62,7 @@
     "dose": 2,
     "doseBasis": "perFill",
     "stages": ["grow", "bloom"],
-    "mixSlot": "water",
+    "mixSlot": "afterPh",
     "note": "Keeps lines and roots clean. Athena: 2–5 mL per gallon in every watering; this list uses 2, as Athena's own chart does.",
     "source": { "label": "Athena Blended feed schedule (PDF)", "href": "https://cdn.shopify.com/s/files/1/0362/2010/8933/files/Athena-Feed-Schedules-USA-Blended.pdf" },
     "clashes": [{ "kind": "microbes", "note": "Don't use Cleanse with a root inoculant like Hydroguard: Cleanse kills its live microbes. Pick one and switch the other off." }]
