@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.6.0] - 2026-12-03
 ### Added
 - CANNA AQUA as a nutrients pick, from CANNA's official US chart (V26.06), for recirculating rockwool, clay pebbles
   or DWC / NFT. Targets are CANNA's own EC totals.
@@ -12,8 +14,7 @@ counts as major, minor and patch for this site.
   by mL and publishes no PPM, so for it the week chart shows mL per gallon, and there's no PPM gauge, target or
   top-up, with a note saying why.
 - More extras, all off to start: Athena Cleanse (2 mL per gallon every fill, from Athena's chart, added after pH
-  with the other extras) and a
-  chloramine-rated water conditioner (when needed, at your bottle's dose).
+  with the other extras) and a chloramine-rated water conditioner (when needed, at your bottle's dose).
 - A warning under tonight's mix when two extras can't be used together, like Cleanse with Hydroguard's live microbes.
 - Soil as a medium on the GH charts: pH 5.8–6.2, marked low confidence, with CANNA's and GH's ranges linked.
 - On soft or RO water (below 200 ppm), the water card reminds you to keep cal-mag on if you've switched it off,
@@ -140,7 +141,8 @@ The first numbered release: the rebuilt calculator. The site before it was never
   The doses themselves are unchanged.
 - The water card showed its note twice.
 
-[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.2.0...v1.3.0
