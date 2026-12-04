@@ -42,7 +42,9 @@ changes were built, because a later change can rewrite an earlier one's requirem
 - PR titles use Conventional Commits (`feat: ...`, `fix: ...`, `docs: ...`). They become the squash commit.
 - Before opening a PR, get a review from a fresh context (not the session that wrote the code). A PR that
   changes only the wording of docs can skip it; say so in the PR.
-- Lavender merges. Agents never merge.
+- Agents merge their own PRs: once the review's findings are fixed or answered and CI's `test` check passes,
+  squash-merge with `gh pr merge <n> --squash --delete-branch`. Merging deploys the live site, so don't merge
+  on red CI, with an open 🔴 finding, or a dose change Lavender hasn't OK'd.
 
 ## Releasing
 Versions follow [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`, tagged `vX.Y.Z`. For this site:
@@ -55,8 +57,8 @@ Lavender decides when to release. A release is its own PR (`chore: release vX.Y.
    above it, and update the compare links at the bottom.
 2. Set `VERSION` in `site/sw.js` (this also renames the offline cache) and the footer's `id="version"` link in
    `site/index.html`. `tests/version.test.js` fails until all three match.
-3. Once Lavender has merged it: `git tag vX.Y.Z <merge commit> && git push origin vX.Y.Z`, then
-   `gh release create vX.Y.Z --notes-file <that version's changelog section>`.
+3. Merge it once CI passes, then tag and publish in one step:
+   `gh release create vX.Y.Z --target <full merge commit SHA> --title vX.Y.Z --notes-file <that version's changelog section>`.
 
 ## Engineering rules
 - YAGNI: add no feature, option, abstraction or file without a current requirement. Issues #1, #2 and #3 are the
