@@ -86,6 +86,9 @@ button, input, select {
   font: inherit; font-size: .85rem; color: inherit; min-height: 2.3rem; padding: .4rem .6rem;
   background: #fff; border: 2px solid var(--ink); border-radius: 999px; box-shadow: var(--pop);
 }
+/* A long nutrients name can't push the page sideways: the select shrinks, and so do the grid's cards. */
+select { max-width: 100%; text-overflow: ellipsis; }
+.card { min-width: 0; }
 button:hover:not(:disabled) { background: #f4efff; }
 button:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: none; }
 button[aria-pressed=true] { background: var(--on); color: #fff; }

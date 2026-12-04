@@ -226,6 +226,22 @@ test("Heavy 16 equals Heavy 16's chart as read on 2026-12-03, and each bottle ad
   for (const [name, d] of Object.entries(byName)) assert.equal(d.reduce((a, b) => a + b, 0), chart.totals[name], name);
 });
 
+for (const id of ['house-and-garden', 'botanicare-pure-blend-pro']) {
+  test(`${id} equals its maker's chart as read on 2026-12-03`, () => {
+    const chart = readJson(`tests/fixtures/${id}-2026-12-03.json`);
+    const line = readJson(`site/data/lines/${id}.json`);
+    assert.equal(line.source.url, chart.source);
+    const byName = Object.fromEntries(Object.entries(line.schedules.medium).map(([p, d]) => [line.products[p].name, d]));
+    assert.deepEqual(byName, chart.medium);
+  });
+}
+
+test("House & Garden's optional bottles start off, and pH comes after A and B, before the rest", () => {
+  const line = readJson('site/data/lines/house-and-garden.json');
+  assert.deepEqual(Object.keys(line.products).filter((id) => !line.products[id].on).sort(), ['algen-extract', 'nitrogen-boost']);
+  assert.deepEqual(line.mixOrder.slice(0, 3), ['aqua-flakes-a', 'aqua-flakes-b', 'ph']);
+});
+
 test('GH lines have a feed guide for each of their feeds', () => {
   for (const file of ['general-hydroponics.json', 'gh-flora-3-part.json', 'gh-flora-6-part.json']) {
     const line = readJson(`site/data/lines/${file}`);

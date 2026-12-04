@@ -1,0 +1,59 @@
+{
+  "id": "botanicare-pure-blend-pro",
+  "name": "Botanicare Pure Blend Pro",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "Botanicare",
+    "title": "Pure Blend Pro Grow & Bloom feed chart, Standard Recipe",
+    "version": "250428",
+    "url": "https://www.botanicare.com/wp-content/uploads/Botanicare_PureBlendProGrowBloomFeedChart_250428ae.pdf",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon, as printed"
+  },
+  "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
+  "ppmScale": 500,
+  "noPpm": "Botanicare's chart gives mL per gallon and no PPM or EC targets, so this list has no target or estimate. Mix the doses as listed.",
+  "notes": [
+    "This is Botanicare's Standard Recipe. Its Expert Recipe swaps in lower base doses plus Rhizo Blast, Liquid Karma, Cal-Mag Plus, Silica Blast and Hydroplex.",
+    "In coco or with RO water, Botanicare says to add 3–5 mL of Cal-Mag Plus per gallon, which isn't in this list.",
+    "Botanicare's chart says pH 5.5–6.5 and a solution at 68–75 °F (20–24 °C).",
+    "Recirculating: top up with fresh water and nutrients and change the solution every week. Drain to waste: let 10–20% run off.",
+    "In warm rooms, Botanicare says to feed a little weaker, because plants drink more."
+  ],
+  "weekPlan": {
+    "auto": "Botanicare publishes no autoflower schedule, and its chart doesn't say how to stretch or shorten a stage.",
+    "photo": "Botanicare's chart has 4 grow weeks and 8 bloom weeks, and doesn't say how to stretch or shorten a stage."
+  },
+  "links": [
+    { "label": "Pure Blend Pro Grow & Bloom feed chart (2025)", "href": "https://www.botanicare.com/wp-content/uploads/Botanicare_PureBlendProGrowBloomFeedChart_250428ae.pdf" },
+    { "label": "Botanicare feed sheets", "href": "https://www.botanicare.com/category/feed-sheet/" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone" },
+    { "label": "G2", "stage": "grow", "name": "Vegetative" },
+    { "label": "G3", "stage": "grow", "name": "Vegetative" },
+    { "label": "G4", "stage": "grow", "name": "Vegetative" },
+    { "label": "B1", "stage": "bloom", "name": "Bloom transition" },
+    { "label": "B2", "stage": "bloom", "name": "Bloom transition" },
+    { "label": "B3", "stage": "bloom", "name": "Bloom transition" },
+    { "label": "B4", "stage": "bloom", "name": "Flowering" },
+    { "label": "B5", "stage": "bloom", "name": "Flowering" },
+    { "label": "B6", "stage": "bloom", "name": "Flowering" },
+    { "label": "B7", "stage": "bloom", "name": "Ripening" },
+    { "label": "B8", "stage": "bloom", "name": "Ripening" }
+  ],
+  "products": {
+    "pbpro-grow": { "name": "Pure Blend Pro Grow", "color": "#5a9e3a", "ppmPerMlGal": null, "on": true },
+    "pbpro-bloom": { "name": "Pure Blend Pro Bloom", "color": "#c75d8f", "ppmPerMlGal": null, "on": true },
+    "sweet": { "name": "Botanicare Sweet", "color": "#f2c14e", "ppmPerMlGal": null, "on": true }
+  },
+  "mixOrder": ["pbpro-grow", "pbpro-bloom", "sweet", "ph"],
+  "schedules": {
+    "medium": {
+      "pbpro-grow": [7, 15, 18, 20, 0, 0, 0, 0, 0, 0, 0, 0],
+      "pbpro-bloom": [0, 0, 0, 0, 25, 25, 27, 30, 30, 30, 25, 20],
+      "sweet": [2, 6, 6, 6, 8, 8, 8, 6, 6, 4, 4, 0]
+    }
+  }
+}
