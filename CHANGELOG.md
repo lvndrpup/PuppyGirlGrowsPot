@@ -5,6 +5,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- Emerald Harvest's Cali Pro 2-part and Grow Micro Bloom 3-part charts as nutrients picks, from Emerald Harvest's
+  own chart, for any medium. It prints no PPM targets, so they show mL only.
+
+### Fixed
+- Phase names under the week chart no longer run into each other on long charts: a name that would overlap the
+  one before it is left out.
 
 ## [1.7.0] - 2026-12-03
 ### Added

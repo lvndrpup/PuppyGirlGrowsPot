@@ -160,16 +160,22 @@ function renderWeekChart(ppm, doses) {
 
   // Phase names under the week numbers, one per run of same-named weeks.
   const short = (n) => n.toLowerCase().replace(' / clone', '').replace(/ (growth|bloom)$/, '');
+  let lastRight = -Infinity; // where the last phase name drawn ends
   for (let i = 0; i < weeks.length;) {
     let j = i;
     while (j + 1 < weeks.length && weeks[j + 1].name === weeks[i].name && weeks[j + 1].stage === weeks[i].stage) j++;
     const x0 = cx(i) + 1, x1 = cx(j) + colW - 1;
     svg('path', { d: `M${x0},${BASE + 20} H${x1}`, stroke: 'currentColor', 'stroke-opacity': 0.3 }, root);
-    // Too wide for its columns ("generative ii" under one week): drop "(days …)", then shorten the first word.
+    // Too wide for its columns ("generative ii" under one week): drop "(days …)", then shorten "generative" before a
+    // numeral. A name that would still run into the one before it is left out; each week's title has it in full.
     let nm = short(weeks[i].name);
     if (nm.length * 4.4 > x1 - x0) nm = nm.replace(/ \(.*\)$/, '');
-    if (nm.length * 4.4 > x1 - x0) nm = nm.replace(/^(\w{3})\w+(?= )/, '$1');
-    svg('text', { x: (x0 + x1) / 2, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: 0.8 }, root).textContent = nm;
+    if (nm.length * 4.4 > x1 - x0) nm = nm.replace(/^(\w{3})\w+(?= [ivx]+$)/, '$1');
+    const mid = (x0 + x1) / 2, half = (nm.length * 4.4) / 2;
+    if (mid - half >= lastRight + 2) {
+      svg('text', { x: mid, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: 0.8 }, root).textContent = nm;
+      lastRight = mid + half;
+    }
     i = j + 1;
   }
 

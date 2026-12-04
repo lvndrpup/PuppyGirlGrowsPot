@@ -6,5 +6,7 @@
   { "id": "canna-aqua", "name": "CANNA AQUA (manufacturer chart)" },
   { "id": "heavy-16", "name": "Heavy 16 (manufacturer chart)" },
   { "id": "house-and-garden", "name": "House & Garden Aqua Flakes (manufacturer chart)" },
-  { "id": "botanicare-pure-blend-pro", "name": "Botanicare Pure Blend Pro (manufacturer chart)" }
+  { "id": "botanicare-pure-blend-pro", "name": "Botanicare Pure Blend Pro (manufacturer chart)" },
+  { "id": "emerald-harvest-2-part", "name": "Emerald Harvest Cali Pro 2-part (manufacturer chart)" },
+  { "id": "emerald-harvest-3-part", "name": "Emerald Harvest Grow Micro Bloom 3-part (manufacturer chart)" }
 ]
