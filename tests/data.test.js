@@ -15,19 +15,27 @@ for (const file of lineFiles()) {
 
   test(`${file}: id matches the file name`, () => assert.equal(`${line.id}.json`, file));
 
-  test(`${file}: weeks have a label, stage, name and a PPM range`, () => {
+  test(`${file}: weeks have a label, stage, name and a PPM range (none for a line with no PPM)`, () => {
     assert.ok(line.weeks.length > 0);
     for (const w of line.weeks) {
       assert.ok(w.label && w.name && ['grow', 'bloom'].includes(w.stage), JSON.stringify(w));
-      assert.ok(Array.isArray(w.ppm) && w.ppm.length === 2 && w.ppm[0] <= w.ppm[1], JSON.stringify(w));
+      if (line.noPpm) assert.ok(!('ppm' in w), JSON.stringify(w));
+      else assert.ok(Array.isArray(w.ppm) && w.ppm.length === 2 && w.ppm[0] <= w.ppm[1], JSON.stringify(w));
     }
+  });
+
+  test(`${file}: a line with no PPM says why, and has no PPM factors, targets or starting water`, () => {
+    if (!('noPpm' in line)) return;
+    assert.ok(typeof line.noPpm === 'string' && line.noPpm.length > 0);
+    assert.ok(Object.values(line.products).every((p) => p.ppmPerMlGal === null));
+    for (const k of ['targetsFromSchedule', 'waterPpm']) assert.ok(!(k in line), k);
   });
 
   test(`${file}: every product has a name, colour, PPM factor and default`, () => {
     for (const [id, p] of Object.entries(line.products)) {
       assert.ok(p.name, id);
       assert.match(p.color, /^#[0-9a-f]{6}$/i, id);
-      assert.ok(Number.isFinite(p.ppmPerMlGal) && p.ppmPerMlGal >= 0, id);
+      if (!line.noPpm) assert.ok(Number.isFinite(p.ppmPerMlGal) && p.ppmPerMlGal >= 0, id);
       assert.equal(typeof p.on, 'boolean', id);
       if (p.calmag) assert.ok(p.calmag.caPpmPerMlGal > 0 && p.calmag.mgPpmPerMlGal > 0, id);
       // N-P-K needs the label: density and analysis (a nutrient the label doesn't list is 0%). A line without
@@ -207,6 +215,15 @@ test("CANNA AQUA equals CANNA's US chart as read on 2026-12-03, with targets of 
   assert.deepEqual(byName, chart.medium);
   const ppm = chart.ecTotal.map((ec) => Math.round(ec * 500));
   assert.deepEqual(line.weeks.map((w) => w.ppm), ppm.map((p) => [Math.max(0, p - 100), p + 100]));
+});
+
+test("Heavy 16 equals Heavy 16's chart as read on 2026-12-03, and each bottle adds up to the chart's total", () => {
+  const chart = readJson('tests/fixtures/heavy-16-2026-12-03.json');
+  const line = readJson('site/data/lines/heavy-16.json');
+  assert.equal(line.source.url, chart.source);
+  const byName = Object.fromEntries(Object.entries(line.schedules.medium).map(([id, d]) => [line.products[id].name, d]));
+  assert.deepEqual(byName, chart.medium);
+  for (const [name, d] of Object.entries(byName)) assert.equal(d.reduce((a, b) => a + b, 0), chart.totals[name], name);
 });
 
 test('GH lines have a feed guide for each of their feeds', () => {

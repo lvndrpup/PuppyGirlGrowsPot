@@ -1,0 +1,19 @@
+{
+  "read": "2026-12-03",
+  "note": "mL per US gallon from Heavy 16's Heavy Feed chart (120419) on heavy16.com, read off the image and checked against the 2021-05-24 PDF's text layer (same doses). Weeks: week 0, veg 1-2, bud 1-8, flush. 0 = blank. totals are the chart's own TOTAL column.",
+  "source": "https://www.heavy16.com/wp-content/uploads/Heavy-16-feedchart-English-2017_BK-layers-scaled.jpg",
+  "medium": {
+    "Heavy 16 Roots": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+    "Heavy 16 Prime": [0, 1, 2, 3, 3, 3, 4, 4, 4, 4, 1, 0],
+    "Heavy 16 Fire": [0, 1, 1, 2.5, 2.5, 2.5, 3, 3, 3, 2, 1, 0],
+    "Heavy 16 Finish": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 10, 20],
+    "Heavy 16 Veg A": [4, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Heavy 16 Veg B": [4, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "Heavy 16 Bud A": [0, 0, 0, 10, 10, 10, 10, 10, 10, 6, 4, 0],
+    "Heavy 16 Bud B": [0, 0, 0, 10, 10, 10, 10, 10, 10, 6, 4, 0]
+  },
+  "totals": {
+    "Heavy 16 Roots": 11, "Heavy 16 Prime": 29, "Heavy 16 Fire": 21.5, "Heavy 16 Finish": 55,
+    "Heavy 16 Veg A": 22, "Heavy 16 Veg B": 22, "Heavy 16 Bud A": 70, "Heavy 16 Bud B": 70
+  }
+}

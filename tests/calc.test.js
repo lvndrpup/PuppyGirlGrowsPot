@@ -160,6 +160,12 @@ test('mix text: heading, products in order with the pH step, then the estimate',
   ].join('\n'));
 });
 
+test('mix text: a line with no PPM ends at the last step, with no estimate line', () => {
+  const lines = mixText({ ...mix, ppm: null, target: null }).split('\n');
+  assert.doesNotMatch(lines.at(-1), /≈|target/);
+  assert.equal(lines.length, mixText(mix).split('\n').length - 1);
+});
+
 test('mix text: the nudge shows in the heading only when it is not 100%', () => {
   assert.match(mixText({ ...mix, intensity: 'medium', strength: 110 }).split('\n')[0], /· medium 110% ·/);
   assert.doesNotMatch(mixText(mix).split('\n')[0], /%/);

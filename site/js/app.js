@@ -85,8 +85,9 @@ function update(focusWeek = false) {
   const extraMap = extraDoses(line, extras, settings.extras);
   const doses = { ...lineDoses, ...extraMap };
   topupDoses = { line: lineDoses, extra: extraMap };
-  const ppm = estimatedPpm(withExtras(), doses, settings.startPpm);
-  renderWeekChart(ppm);
+  // A line that publishes no PPM (nutrient-lines spec) gets no estimate or targets, only mL.
+  const ppm = line.noPpm ? null : estimatedPpm(withExtras(), doses, settings.startPpm);
+  renderWeekChart(ppm, doses);
   renderFeed();
   renderGrow();
   renderNotes();
@@ -124,7 +125,7 @@ function roundedBar(x, y, w, h, r) {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 }
 
-function renderWeekChart(ppm) {
+function renderWeekChart(ppm, doses) {
   const weeks = line.weeks;
   const w = weeks[settings.week];
   $('wkName').textContent = weekName(w);
@@ -132,8 +133,14 @@ function renderWeekChart(ppm) {
 
   const root = $('weekChart');
   root.replaceChildren();
-  const tg = targets();
-  const max = Math.max(...tg.map((t) => t[1]), ...ppm) * 1.12;
+  // No PPM: the bars are each week's mL per gallon, with no target.
+  const tg = ppm ? targets() : null;
+  const vals = ppm ?? weeks.map((_, i) => Object.values(doses).reduce((s, d) => s + d[i], 0));
+  const max = Math.max(...(tg ?? []).map((t) => t[1]), ...vals, 1) * 1.12;
+  const about = (i) => (tg ? `about ${P(vals[i])}, target ${R(tg[i])}` : `${round(vals[i], 1)} mL per gallon`);
+  root.setAttribute('aria-label', tg ? 'Weeks: target PPM and your mix' : 'Weeks: mL per gallon in your mix');
+  $('lgMix').textContent = tg ? 'your mix (estimate)' : 'mL per gallon in your mix';
+  $('lgTarget').hidden = $('lgOff').hidden = !tg;
   const GAP = 8;
   const nGrow = weeks.filter((wk) => wk.stage === 'grow').length;
   const colW = (330 - GAP) / weeks.length;
@@ -167,19 +174,19 @@ function renderWeekChart(ppm) {
   }
 
   weeks.forEach((wk, i) => {
-    const x = cx(i), sel = i === settings.week, v = ppm[i], [lo, hi] = tg[i];
+    const x = cx(i), sel = i === settings.week, v = vals[i], [lo, hi] = tg?.[i] ?? [-Infinity, Infinity];
     const g = svg('g', {
       role: 'button', tabindex: 0, 'data-week': i, 'aria-pressed': String(sel),
-      'aria-label': `${weekName(wk)}, ${wk.name}, about ${P(v)}, target ${R(tg[i])}`,
+      'aria-label': `${weekName(wk)}, ${wk.name}, ${about(i)}`,
     }, root);
-    svg('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': 0.35 }, g);
+    if (tg) svg('rect', { x: x + 3, y: y(hi), width: colW - 6, height: Math.max(2, y(lo) - y(hi)), rx: 3, fill: '#a391f7', 'fill-opacity': 0.35 }, g);
     svg('path', { d: roundedBar(x + colW * 0.32, y(v), colW * 0.36, BASE - y(v), 4), fill: 'currentColor' }, g);
     if (v < lo || v > hi) {
       svg('text', { x: x + colW / 2, y: y(Math.max(v, hi)) - 3, 'text-anchor': 'middle', 'font-size': 8, class: 'off' }, g).textContent = v > hi ? '▲' : '▼';
     }
     svg('text', { x: x + colW / 2, y: BASE + 13, 'text-anchor': 'middle', 'font-weight': sel ? 800 : 400, 'font-size': sel ? 11 : 9 }, g).textContent = wk.label.slice(1);
     if (sel) svg('rect', { x: x + 1, y: TOP - 6, width: colW - 2, height: H + 23, rx: 6, fill: 'none', class: 'sel' }, g);
-    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n≈ ${P(v)} · target ${R(tg[i])}`;
+    svg('title', {}, g).textContent = `${weekName(wk)} · ${wk.name}\n${about(i)}`;
     svg('rect', { class: 'hit', x, y: 0, width: colW, height: BASE + 34 }, g);
     g.addEventListener('click', () => pickWeek(i, false));
     g.addEventListener('keydown', (e) => {
@@ -223,12 +230,13 @@ function sparkle(item) {
 
 function renderMix(doses, ppm) {
   const w = settings.week;
-  const [lo, hi] = targets()[w];
-  const v = ppm[w];
+  const [lo, hi] = ppm ? targets()[w] : [0, 0];
+  const v = ppm?.[w] ?? 0;
+  $('gauge').hidden = $('ppmTxt').parentElement.hidden = !ppm;
 
   const gauge = $('gauge');
   gauge.replaceChildren();
-  const max = Math.max(hi * 1.4, v * 1.05);
+  const max = Math.max(hi * 1.4, v * 1.05) || 1; // 0 when the line has no PPM and the gauge is hidden
   const gx = (n) => Math.min(330, (n / max) * 330);
   svg('rect', { x: 0, y: 10, width: 330, height: 12, rx: 6, fill: 'currentColor', 'fill-opacity': 0.1 }, gauge);
   svg('rect', { x: gx(lo), y: 10, width: Math.max(2, gx(hi) - gx(lo)), height: 12, fill: '#0f9b7a', 'fill-opacity': 0.45 }, gauge);
@@ -238,15 +246,17 @@ function renderMix(doses, ppm) {
   $('ppmTxt').textContent = `≈ ${P(v)} ${v < lo ? '↓ under' : v > hi ? '↑ over' : '✓ on target'}`;
   $('ppmTarget').textContent = `target ${R([lo, hi])}`;
   // Some charts' targets include a set starting water: say so when the visitor's water is softer.
-  $('ppmHint').textContent = line.waterPpm > settings.startPpm
+  $('ppmHint').textContent = line.noPpm ? line.noPpm : line.waterPpm > settings.startPpm
     ? `${line.name}'s targets assume your water is about ${P(line.waterPpm)} before nutrients, and yours is ${P(settings.startPpm)}, so the estimate reads about ${P(line.waterPpm - settings.startPpm)} low. See the grow notes.`
     : '';
 
-  const ppmOf = (id) => doses[id][w] * (bottle(id).ppmPerMlGal ?? 0);
+  // The colour bar splits the PPM, or the mL when the line has no PPM.
+  const ppmOf = (id) => doses[id][w] * (ppm ? bottle(id).ppmPerMlGal ?? 0 : 1);
+  $('comp').setAttribute('aria-label', ppm ? 'Share of the PPM by bottle' : 'Share of the mix by bottle');
   const total = Object.keys(doses).reduce((s, id) => s + ppmOf(id), 0);
   $('comp').replaceChildren(...mixOrder().filter((id) => doses[id]?.[w] > 0).map((id) => {
     const share = ppmOf(id) / (total || 1);
-    return el('i', { style: `flex:${share};background:${bottle(id).color}`, title: `${bottle(id).name}: ${Math.round(share * 100)}% of the PPM` });
+    return el('i', { style: `flex:${share};background:${bottle(id).color}`, title: `${bottle(id).name}: ${Math.round(share * 100)}% of the ${ppm ? 'PPM' : 'mix'}` });
   }));
 
   // Uncut cal-mag doses, so the mix can show what the hard-water cut took off.
@@ -263,7 +273,7 @@ function renderMix(doses, ppm) {
   if (!items.length) steps.length = 0;
   copyText = mixText({
     week: weekName(line.weeks[w]), intensity: settings.intensity, strength: settings.strength, volume: volumeText(), line: line.name,
-    steps: steps.map((s) => (s.ph ? { ph: phRange(medium().phTarget) } : { name: s.p.name, ml: fmtMl(s.ml) })), ppm: P(v), target: R([lo, hi]),
+    steps: steps.map((s) => (s.ph ? { ph: phRange(medium().phTarget) } : { name: s.p.name, ml: fmtMl(s.ml) })), ppm: ppm && P(v), target: ppm && R([lo, hi]),
   });
   if (!$('copyFallback').hidden) $('copyText').value = copyText;
   $('list').replaceChildren(...steps.map((s) => {
@@ -272,7 +282,7 @@ function renderMix(doses, ppm) {
     const item = el('div', { className: `item${ticked ? ' done' : ''}`, tabIndex: 0, style: `--c:${s.p.color}` },
       el('span', { className: 'box', textContent: ticked ? '✓' : '' }),
       el('span', { className: 'nm' }, s.p.name, s.was !== null ? el('small', { className: 'cut', textContent: 'hard water cut' }) : null,
-        s.p.ppmPerMlGal === null ? el('small', { textContent: ' (PPM not counted)' }) : null),
+        s.p.ppmPerMlGal === null && !line.noPpm ? el('small', { textContent: ' (PPM not counted)' }) : null),
       el('b', {}, s.was !== null ? el('s', {}, el('span', { className: 'sr-only', textContent: 'usually ' }), `${fmtMl(s.was)}`, el('span', { className: 'sr-only', textContent: ' mL, now ' })) : null, `${fmtMl(s.ml)} mL`));
     item.dataset.key = `tick:${s.id}`;
     item.setAttribute('role', 'checkbox');
@@ -394,6 +404,9 @@ let topupUnit; // the unit the top-up volumes were typed in
 
 function renderTopUp() {
   const w = settings.week, scale = settings.ppmScale;
+  // Top-ups aim for mid-target, so a line with no PPM has none.
+  $('topupCard').hidden = !!line.noPpm;
+  if (line.noPpm) return;
   $('tuUnitLeft').textContent = $('tuUnitAdd').textContent = settings.unit;
   $('tuPpmLbl').textContent = scale === 'ec' ? 'its EC now' : 'its PPM now';
   $('tuPpm').step = scale === 'ec' ? '0.01' : '1';
@@ -464,10 +477,10 @@ function renderFullChart(doses, ppm) {
   const head = el('tr', {}, el('th', { scope: 'col', className: 'rowhead', textContent: 'Nutrient' }),
     ...line.weeks.map((w, i) => el('th', { scope: 'col', className: `${w.stage}${i === settings.week ? ' now' : ''}` },
       w.label, el('small', { textContent: w.name }))));
-  const tg = targets();
-  const target = el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} target` }),
+  const tg = ppm && targets();
+  const target = tg && el('tr', { className: 'target' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} target` }),
     ...tg.map((t) => el('td', { textContent: R(t) })));
-  const est = el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} estimate` }),
+  const est = tg && el('tr', { className: 'estimate' }, el('th', { scope: 'row', className: 'rowhead', textContent: `${unit} estimate` }),
     ...ppm.map((v, i) => el('td', { className: ppmClass(v, tg[i]), textContent: ppmNumber(v, settings.ppmScale) })));
   const rows = mixOrder().filter((id) => doses[id]).map((id) => {
     const p = bottle(id);
@@ -476,7 +489,7 @@ function renderFullChart(doses, ppm) {
   });
   $('fullChart').replaceChildren(
     el('caption', { textContent: `mL for ${volumeText()} of water · ${settings.intensity} feed at ${settings.strength}%` }),
-    el('thead', {}, head, target, est),
+    el('thead', {}, head, ...(tg ? [target, est] : [])),
     el('tbody', {}, ...(rows.length ? rows : [el('tr', {}, el('td', { colSpan: line.weeks.length + 1, textContent: 'All your ingredients are switched off.' }))])),
   );
 }
