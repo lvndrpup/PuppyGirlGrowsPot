@@ -39,7 +39,7 @@
     <h2 id="weekTitle"><span><img class="ico" src="icons/icon-calendar.png" alt="" width="24" height="24">pick a week</span><small>tap any week</small></h2>
     <p class="wk"><b id="wkName"></b> <span id="wkSub"></span></p>
     <svg id="weekChart" viewBox="0 0 330 144" role="group" aria-label="Weeks: target PPM and your mix"></svg>
-    <p class="legend"><span><i class="sw-ink"></i>your mix (estimate)</span><span><i class="sw-target"></i>target</span><span><b class="off">▲▼</b> estimate off target</span></p>
+    <p class="legend"><span><i class="sw-ink"></i><span id="lgMix">your mix (estimate)</span></span><span id="lgTarget"><i class="sw-target"></i>target</span><span id="lgOff"><b class="off">▲▼</b> estimate off target</span></p>
   </section>
 
   <section class="card" aria-labelledby="feedTitle">
@@ -71,7 +71,7 @@
     <p class="hint" id="tapNote"></p>
   </section>
 
-  <section class="card" aria-labelledby="topupTitle">
+  <section class="card" id="topupCard" aria-labelledby="topupTitle">
     <h2 id="topupTitle"><span><img class="ico" src="icons/icon-topup.png" alt="" width="24" height="24">top up a reservoir</span></h2>
     <p class="hint">Refilling instead of mixing fresh? This week's mix, scaled so the whole reservoir lands mid-target.</p>
     <div class="row"><label class="lbl" for="tuLeft">left in it</label><input id="tuLeft" type="number" min="0" step="0.5" inputmode="decimal"><span id="tuUnitLeft"></span></div>

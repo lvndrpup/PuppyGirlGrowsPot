@@ -3,5 +3,6 @@
   { "id": "gh-flora-6-part", "name": "General Hydroponics Flora 6-part (GH's chart)" },
   { "id": "gh-flora-3-part", "name": "General Hydroponics Flora 3-part (GH's chart)" },
   { "id": "canna-coco", "name": "CANNA COCO (manufacturer chart)" },
-  { "id": "canna-aqua", "name": "CANNA AQUA (manufacturer chart)" }
+  { "id": "canna-aqua", "name": "CANNA AQUA (manufacturer chart)" },
+  { "id": "heavy-16", "name": "Heavy 16 (manufacturer chart)" }
 ]
