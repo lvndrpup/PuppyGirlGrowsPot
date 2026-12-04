@@ -11,7 +11,7 @@ counts as major, minor and patch for this site.
 - A gentle note under tonight's mix when two extras don't go together, like Cleanse with Hydroguard's live microbes.
 - Soil as a medium on the GH charts: pH 5.8–6.2, marked low confidence, with CANNA's and GH's ranges linked.
 - On soft or RO water (below 200 ppm), the water card reminds you to keep cal-mag on if you've switched it off,
-  citing CANNA. It never changes your switches.
+  citing CANNA and GH. It never changes your switches.
 
 ## [1.5.0] - 2026-12-03
 ### Added

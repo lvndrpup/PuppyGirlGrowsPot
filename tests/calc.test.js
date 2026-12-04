@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps, weekTargets, targetsWithExtras, clashNotes, neededDose } from '../site/js/calc.js';
+import { GAL_TO_L, toLitres, toGallons, cleanVolume, volumeFromInput, scaledDose, tapReduction, weekDoses, extraDoses, mixOrderWith, estimatedPpm, npk, mixText, toScale, fromScale, fmtPpm, fmtPpmRange, topUp, topUpSteps, weekTargets, targetsWithExtras, clashNotes, neededDose, softWaterNeedsCalmag } from '../site/js/calc.js';
 import { gh, readJson } from './helpers.js';
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -322,3 +322,10 @@ test("GH's 3- and 6-part charts: targets move with the feed, and the flush keeps
   }
 });
 
+
+test('soft water with every cal-mag switch off needs a reminder', () => {
+  for (const [ppm, on, want] of [
+    [12, [false], true], [12, [true], false], [300, [false], false],
+    [199, [false], true], [200, [false], false], [12, [false, true], false], [12, [], false],
+  ]) assert.equal(softWaterNeedsCalmag(ppm, on), want, `${ppm} ${on}`);
+});

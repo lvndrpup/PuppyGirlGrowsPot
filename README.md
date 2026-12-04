@@ -15,7 +15,8 @@ your browser, and the site works offline once you've visited.
   cal-mag reminder, a PPM gauge, N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool,
   coco coir, clay pebbles, DWC / NFT, soil) for a sourced pH target and tips, autoflower or photoperiod for the week plan, and drain to waste or recirculating for the watering tips.
 - Planned: any brand with preset setups ([#1](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/1)), extras
-  outside GH such as water conditioner or algae control ([#2](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/2)).
+  outside GH such as water conditioner or algae control ([#2](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/2)),
+  system schedules (recirculating charts) from medium and grow style ([#3](https://github.com/lvndrpup/PuppyGirlGrowsPot/issues/3)).
 
 ## Working on it
 - Everything the site serves is in `site/`: plain HTML, CSS and JavaScript, no build step.

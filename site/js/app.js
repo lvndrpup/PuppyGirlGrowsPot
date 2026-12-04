@@ -1,5 +1,5 @@
 // The calculator page: loads a nutrient line, builds everything from it, remembers the visitor's setup.
-import { TAP_CA_SHARE, TAP_MG_SHARE, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, clashNotes, neededDose, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, targetsWithExtras, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
+import { TAP_CA_SHARE, TAP_MG_SHARE, softWaterNeedsCalmag, toLitres, toGallons, cleanVolume, scaledDose, tapReduction, weekDoses, extraDoses, clashNotes, neededDose, mixOrderWith, estimatedPpm, npk, mixText, topUpSteps, targetsWithExtras, fromScale, fmtPpm, fmtPpmRange, ppmNumber } from './calc.js';
 import { loadSettings, saveSettings, savedLineId } from './settings.js';
 
 const $ = (id) => document.getElementById(id);
@@ -24,9 +24,10 @@ const NPK = [['N', '#0f9b7a'], ['P', '#6d4fd8'], ['K', '#d9721c']];
 const STAGES = { grow: ['GROW', '#63d7be'], bloom: ['BLOOM', '#ff9fc8'] };
 // Rough starting PPMs for the water quick picks.
 const WATER = [[12, 'RO'], [100, 'soft tap'], [300, 'hard tap']];
-// CANNA calls water below EC 0.4 (200 on the 500 scale) soft, and says soft water needs cal-mag.
-const SOFT_WATER = 200;
-const CALMAG_SOURCE = { label: 'CANNA: cal-mag is for soft water', href: 'https://www.canna-uk.com/calmag-agent' };
+const CALMAG_SOURCES = [
+  { label: 'CANNA: cal-mag is for soft water', href: 'https://www.canna-uk.com/calmag-agent' },
+  { label: 'GH: CALiMAGic is critical with RO or very soft water', href: 'https://generalhydroponics.com/products/gh-calimagic' },
+];
 
 let line;
 let media; // growing media from data/media.json, keyed by id
@@ -373,9 +374,9 @@ function renderWater() {
   $('waterHas').textContent = `Water at ${P(ppm)} has roughly ${round(ppm * TAP_CA_SHARE, 0)} ppm calcium and ${round(ppm * TAP_MG_SHARE, 0)} ppm magnesium already. These are rough shares of its PPM; a water report gives the real numbers.`;
   // A warning only: the visitor's switches stay as they are.
   const calmag = calmagIds();
-  const warn = ppm < SOFT_WATER && calmag.length > 0 && calmag.every((id) => !settings.on[line.id][id]);
+  const warn = softWaterNeedsCalmag(ppm, calmag.map((id) => settings.on[line.id][id]));
   $('calmagWarn').hidden = !warn;
-  $('calmagWarn').replaceChildren(...(warn ? [`Soft or RO water has little calcium or magnesium, and ${calmag.map((id) => line.products[id].name).join(' / ')} is switched off. Switch it on in "my ingredients" unless you add cal-mag another way. `, link(CALMAG_SOURCE)] : []));
+  $('calmagWarn').replaceChildren(...(warn ? [`Soft or RO water has little calcium or magnesium, and ${calmag.map((id) => line.products[id].name).join(' / ')} is switched off. Switch it on in "my ingredients" unless you add cal-mag another way. `, ...CALMAG_SOURCES.flatMap((s, i) => [i ? ' · ' : '', link(s)])] : []));
   $('tapAdjust').checked = settings.tapAdjust;
   const cuts = calmagIds().map((id) => `${line.products[id].name} cut by ${round(tapReduction(settings.startPpm, line.products[id].calmag), 2)} mL per gallon.`);
   $('tapNote').textContent = settings.tapAdjust ? `✓ On: ${cuts.join(' ')} Tonight's mix shows the cut.`

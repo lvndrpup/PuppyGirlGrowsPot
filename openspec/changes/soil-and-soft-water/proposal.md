@@ -28,4 +28,4 @@ RO or soft water who switches cal-mag off gets no warning today.
 ## Impact
 
 `site/data/media.json`, the GH line files' `media` lists, `site/js/app.js` (water card), `site/index.html` (a spot
-for the note), `tests/data.test.js`. No dose, PPM factor, target or fixture changes. Closes issue #3.
+for the note), `tests/data.test.js`. No dose, PPM factor, target or fixture changes. Part of issue #3; system schedules stay planned there.

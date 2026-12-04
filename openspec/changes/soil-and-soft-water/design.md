@@ -20,9 +20,10 @@ switches look the same. A note can't undo anyone's choice. Rejected: a medium-ba
 CANNA's own cal-mag page decides by water, not by medium.
 
 ### Soft means below 200 on the 500 scale
-CANNA's CalMag Agent page calls water soft below EC 0.4, which is 200 on the 500 scale. That makes the RO (12) and
-soft tap (100) quick picks soft and hard tap (300) not. The threshold is a constant beside `WATER` in `app.js`,
-with its source in a comment. It lives in the page, not `calc.js`: it changes no number.
+[CANNA's CalMag Agent page](https://www.canna-uk.com/calmag-agent) ("a special concentrate for buffering soft
+water") calls water soft below EC 0.4, which is 200 on the 500 scale. That makes the RO (12) and soft tap (100)
+quick picks soft and hard tap (300) not. The threshold and the check are `SOFT_WATER` and
+`softWaterNeedsCalmag()` in `calc.js`, so they are tested with the rest of the maths; the page only draws the note.
 
 ### Soil's range
 | Source | Says |
@@ -38,8 +39,7 @@ with its source in a comment. It lives in the page, not `calc.js`: it changes no
 - [A soil grower reads 5.8–6.2 as tight] → The adjustments list says it is low confidence and links both sources.
 - [Hard-water growers with cal-mag off on purpose see nothing] → Intended: CANNA says hard water needs no cal-mag.
 
-## Open Questions
-
-- GH's CALiMAGic page reportedly says it is "highly critical" with RO, very soft water or coco. The site
-  rate-limited the check. If it confirms during the build, add it as a second source on the note; the behaviour
-  stays the same.
+### Second source
+[GH's CALiMAGic page](https://generalhydroponics.com/products/gh-calimagic) says it is "highly critical when using
+Reverse Osmosis (RO) water, very soft water, or coco coir-based growing media". It is linked on the note beside
+CANNA's. GH also names coco; the note stays water-based, as Lavender decided.
