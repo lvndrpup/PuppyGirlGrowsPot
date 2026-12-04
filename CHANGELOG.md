@@ -5,6 +5,12 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+### Added
+- House & Garden Aqua Flakes (8-week chart) and Botanicare Pure Blend Pro (Standard Recipe) as nutrients picks,
+  from each maker's own chart. Neither publishes PPM targets, so they show mL only, like Heavy 16.
+
+### Fixed
+- A long nutrients name no longer makes the page wider than a phone screen.
 
 ## [1.6.0] - 2026-12-03
 ### Added

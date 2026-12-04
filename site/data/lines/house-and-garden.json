@@ -1,0 +1,81 @@
+{
+  "id": "house-and-garden",
+  "name": "House & Garden Aqua Flakes",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "House & Garden",
+    "title": "House & Garden 8 Week Feed Chart",
+    "version": "July 2025",
+    "url": "https://house-garden.us/wp-content/uploads/2025/07/HG-8-Week-Feed-Chart-Only.pdf",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon of RO water, as printed"
+  },
+  "media": ["rockwool", "clay-pebbles"],
+  "ppmScale": 500,
+  "noPpm": "House & Garden doses by mL per gallon and publishes no PPM or EC targets, so this list has no target or estimate. Mix the doses as listed.",
+  "notes": [
+    "House & Garden made Aqua Flakes A & B for recirculating systems and any rockwool. Its chart says pH 5.7–5.9 for Aqua Flakes.",
+    "The chart's A & B row is one dose for each part: add that much A, wait 15 minutes, then the same of B. Never mix A and B together.",
+    "pH after the base, then add the rest one at a time, as the chart says.",
+    "Cocos A & B shares the same row on the chart, if you grow in coco.",
+    "House & Garden writes its doses for RO water. With tap water, check your water's own PPM before feeding.",
+    "Algen Extract and Nitrogen Boost are optional on the chart, so they start off. Where the chart gives a range, this list shows the low end.",
+    "Top Shooter is the liquid choice in the chart's \"choose one\": Shooting Powder (in grams) is the other, so it isn't listed. Don't use both.",
+    "With air stones in a recirculating system, House & Garden says to use Roots Excelurator at half strength.",
+    "Aggressive feeding, per House & Garden: raise A and B by 1–2 mL per gallon.",
+    "For more leaf fade, the chart says you can leave out cal-mag in the last two weeks. Magic Green is a foliar spray, so it isn't in the mix."
+  ],
+  "weekPlan": {
+    "auto": "House & Garden publishes no autoflower schedule. For a 9-week flower, it says to repeat flower week 8; for 7 weeks, skip flower week 2; for 6 weeks, skip flower weeks 2 and 5.",
+    "photo": "For a longer veg, House & Garden says to repeat veg week 2 (grow week 3 here), raising A and B a little as needed. For a 9-week flower, repeat flower week 8."
+  },
+  "links": [
+    { "label": "House & Garden 8 Week Feed Chart", "href": "https://house-garden.us/wp-content/uploads/2025/07/HG-8-Week-Feed-Chart-Only.pdf" },
+    { "label": "House & Garden 10 Week chart with tips", "href": "https://house-garden.us/wp-content/uploads/2025/07/HG-10-Week-Feed-Content.pdf" },
+    { "label": "House & Garden feeding schedules", "href": "https://house-garden.us/feeding-schedules/" }
+  ],
+  "weeks": [
+    { "label": "G1", "stage": "grow", "name": "Seedling / Clone" },
+    { "label": "G2", "stage": "grow", "name": "Veg" },
+    { "label": "G3", "stage": "grow", "name": "Veg" },
+    { "label": "B1", "stage": "bloom", "name": "Flower" },
+    { "label": "B2", "stage": "bloom", "name": "Flower" },
+    { "label": "B3", "stage": "bloom", "name": "Flower" },
+    { "label": "B4", "stage": "bloom", "name": "Flower" },
+    { "label": "B5", "stage": "bloom", "name": "Flower" },
+    { "label": "B6", "stage": "bloom", "name": "Flower" },
+    { "label": "B7", "stage": "bloom", "name": "Flower" },
+    { "label": "B8", "stage": "bloom", "name": "Flower" },
+    { "label": "B9", "stage": "bloom", "name": "Flush (3–5 days)" }
+  ],
+  "products": {
+    "aqua-flakes-a": { "name": "Aqua Flakes A", "color": "#2f6f6a", "ppmPerMlGal": null, "on": true },
+    "aqua-flakes-b": { "name": "Aqua Flakes B", "color": "#3d85c6", "ppmPerMlGal": null, "on": true },
+    "drip-clean": { "name": "Drip Clean", "color": "#29b6e8", "ppmPerMlGal": null, "on": true },
+    "roots-excelurator": { "name": "Roots Excelurator", "color": "#a8925a", "ppmPerMlGal": null, "on": true },
+    "amino-treatment": { "name": "Amino Treatment", "color": "#1f8f4e", "ppmPerMlGal": null, "on": true },
+    "multi-zen": { "name": "Multi Zen", "color": "#b5d334", "ppmPerMlGal": null, "on": true },
+    "algen-extract": { "name": "Algen Extract", "color": "#7cc95a", "ppmPerMlGal": null, "on": false },
+    "nitrogen-boost": { "name": "Nitrogen Boost", "color": "#8e4b8f", "ppmPerMlGal": null, "on": false },
+    "bud-xl": { "name": "Bud-XL", "color": "#e07a2f", "ppmPerMlGal": null, "on": true },
+    "top-booster": { "name": "Top Booster", "color": "#f2c14e", "ppmPerMlGal": null, "on": true },
+    "top-shooter": { "name": "Top Shooter", "color": "#e04f4f", "ppmPerMlGal": null, "on": true }
+  },
+  "mixOrder": ["aqua-flakes-a", "aqua-flakes-b", "ph", "drip-clean", "roots-excelurator", "amino-treatment", "multi-zen", "algen-extract", "nitrogen-boost", "bud-xl", "top-booster", "top-shooter"],
+  "schedules": {
+    "medium": {
+      "aqua-flakes-a": [2.5, 5.5, 6, 6.5, 7.5, 8.5, 9.5, 9, 7.5, 7.5, 7.5, 0],
+      "aqua-flakes-b": [2.5, 5.5, 6, 6.5, 7.5, 8.5, 9.5, 9, 7.5, 7.5, 7.5, 0],
+      "drip-clean": [0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0],
+      "roots-excelurator": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      "amino-treatment": [0, 0.8, 1.5, 2.5, 2.5, 2.5, 0, 0, 0, 0, 0, 0],
+      "multi-zen": [0, 3.8, 3.8, 3.8, 3.8, 3.8, 0, 0, 0, 0, 0, 0],
+      "algen-extract": [0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      "nitrogen-boost": [0, 0.5, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      "bud-xl": [0, 0, 0, 0, 0, 0, 3.8, 3.8, 3.8, 3.8, 3.8, 0],
+      "top-booster": [0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0],
+      "top-shooter": [0, 0, 0, 0, 0, 0, 0, 0, 2.8, 5.7, 5.7, 0]
+    }
+  }
+}
