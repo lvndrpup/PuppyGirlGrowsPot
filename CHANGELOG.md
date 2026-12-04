@@ -5,6 +5,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html); AGEN
 counts as major, minor and patch for this site.
 
 ## [Unreleased]
+
+## [1.7.0] - 2026-12-03
 ### Added
 - House & Garden Aqua Flakes (8-week chart) and Botanicare Pure Blend Pro (Standard Recipe) as nutrients picks,
   from each maker's own chart. Neither publishes PPM targets, so they show mL only, like Heavy 16.
@@ -147,7 +149,8 @@ The first numbered release: the rebuilt calculator. The site before it was never
   The doses themselves are unchanged.
 - The water card showed its note twice.
 
-[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/lvndrpup/PuppyGirlGrowsPot/compare/v1.3.0...v1.4.0
