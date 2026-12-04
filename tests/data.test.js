@@ -199,6 +199,16 @@ test("GH's 3- and 6-part lines equal GH's charts as read on 2026-12-03", () => {
   }
 });
 
+test("CANNA AQUA equals CANNA's US chart as read on 2026-12-03, with targets of EC total × 500 ± 100", () => {
+  const chart = readJson('tests/fixtures/canna-aqua-2026-12-03.json');
+  const line = readJson('site/data/lines/canna-aqua.json');
+  assert.equal(line.source.url, chart.source);
+  const byName = Object.fromEntries(Object.entries(line.schedules.medium).map(([id, d]) => [line.products[id].name, d]));
+  assert.deepEqual(byName, chart.medium);
+  const ppm = chart.ecTotal.map((ec) => Math.round(ec * 500));
+  assert.deepEqual(line.weeks.map((w) => w.ppm), ppm.map((p) => [Math.max(0, p - 100), p + 100]));
+});
+
 test('GH lines have a feed guide for each of their feeds', () => {
   for (const file of ['general-hydroponics.json', 'gh-flora-3-part.json', 'gh-flora-6-part.json']) {
     const line = readJson(`site/data/lines/${file}`);
