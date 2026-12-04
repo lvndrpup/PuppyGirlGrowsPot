@@ -41,5 +41,15 @@
       { "label": "General Hydroponics Flora chart: pH 5.5–6.5 for any medium", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
     ],
     "notes": []
+  },
+  "soil": {
+    "name": "soil",
+    "phTarget": [5.8, 6.2],
+    "confidence": "low",
+    "sources": [
+      { "label": "CANNA: TERRA at pH 5.8–6.2 (the soil's pH)", "href": "https://www.canna.com.au/faq/389" },
+      { "label": "General Hydroponics Flora chart: pH 5.5–6.5 for soil", "href": "https://cdn.shopify.com/s/files/1/0670/9487/2241/files/General_Hydroponics_Floraseries_Drain_to_Waste_Feed_Chart.pdf?v=1736569846" }
+    ],
+    "notes": []
   }
 }

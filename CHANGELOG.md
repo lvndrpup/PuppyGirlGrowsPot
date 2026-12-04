@@ -14,6 +14,9 @@ counts as major, minor and patch for this site.
 - More extras, all off to start: Athena Cleanse (2 mL per gallon every fill, from Athena's chart) and a
   chloramine-rated water conditioner (when needed, at your bottle's dose).
 - A gentle note under tonight's mix when two extras don't go together, like Cleanse with Hydroguard's live microbes.
+- Soil as a medium on the GH charts: pH 5.8–6.2, marked low confidence, with CANNA's and GH's ranges linked.
+- On soft or RO water (below 200 ppm), the water card reminds you to keep cal-mag on if you've switched it off,
+  citing CANNA and GH. It never changes your switches.
 
 ### Fixed
 - CANNA's phase names under the week chart no longer run into each other: a name too wide for its weeks is

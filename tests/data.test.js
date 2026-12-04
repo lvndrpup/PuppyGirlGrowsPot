@@ -128,6 +128,14 @@ for (const [id, m] of Object.entries(media)) {
 
 test('rockwool is pH 5.5–6.0', () => assert.deepEqual(media.rockwool.phTarget, [5.5, 6.0]));
 
+test('soil is pH 5.8–6.2, low confidence, and every GH line lists it', () => {
+  assert.deepEqual(media.soil.phTarget, [5.8, 6.2]);
+  assert.equal(media.soil.confidence, 'low');
+  const gh = lineFiles().map((f) => readJson(`site/data/lines/${f}`)).filter((l) => l.name.startsWith('General Hydroponics'));
+  assert.equal(gh.length, 3);
+  for (const l of gh) assert.ok(l.media.includes('soil'), l.id);
+});
+
 for (const file of lineFiles()) {
   test(`${file}: lists the media it suits, all in media.json`, () => {
     const line = readJson(`site/data/lines/${file}`);

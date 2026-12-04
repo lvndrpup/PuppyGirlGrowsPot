@@ -37,6 +37,13 @@ export function tapReduction(startPpm, calmag) {
   return Math.max(0, Math.min(ca, mg));
 }
 
+// CANNA calls water below EC 0.4 (200 on the 500 scale) soft, and buffers soft water with cal-mag.
+export const SOFT_WATER = 200;
+
+/** True when soft water meets a line whose cal-mag switches (`calmagOn`, one boolean each) are all off. */
+export const softWaterNeedsCalmag = (startPpm, calmagOn) =>
+  startPpm < SOFT_WATER && calmagOn.length > 0 && calmagOn.every((on) => !on);
+
 /**
  * Doses in mL/gal per week for the products that are on, keyed by product id.
  * With tapAdjust, cal-mag products are lowered by the tap reduction, never below 0.

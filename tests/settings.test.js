@@ -100,7 +100,7 @@ test('medium and grow style: defaults, saved choices, and junk', () => {
   const back = loadSettings(gh(), store);
   assert.equal(back.medium, 'coco');
   assert.equal(back.style, 'photo');
-  const junk = memoryStorage({ [KEY]: JSON.stringify({ medium: 'soil', style: 'sideways' }) });
+  const junk = memoryStorage({ [KEY]: JSON.stringify({ medium: 'moon-dust', style: 'sideways' }) });
   assert.equal(loadSettings(gh(), junk).medium, 'rockwool');
   assert.equal(loadSettings(gh(), junk).style, 'auto');
 });

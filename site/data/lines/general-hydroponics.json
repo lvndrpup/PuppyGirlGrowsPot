@@ -2,7 +2,7 @@
   "id": "general-hydroponics",
   "name": "General Hydroponics Flora 10-part",
   "status": "tested",
-  "media": ["rockwool", "coco", "clay-pebbles", "water-culture"],
+  "media": ["rockwool", "coco", "clay-pebbles", "water-culture", "soil"],
   "ppmScale": 500,
   "targetsFromSchedule": 10,
   "notes": [
