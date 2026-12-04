@@ -1,0 +1,16 @@
+{
+  "read": "2026-12-03",
+  "note": "mL per US gallon from CANNA's US AQUA chart V26.06, read off the PDF text layer. 0 = blank. Ranges (Cannazym 9.5-18.9, CannaBoost 7.5-15) are the low end. CANNA CalMag Agent (0-4) is left out.",
+  "source": "https://www.cannagardening.com/sites/united_states/files/2026-06/downloads-grow-schedule-us-aqua.pdf",
+  "ecTotal": [1.6, 1.8, 2.0, 2.0, 2.0, 2.0, 2.0, 2.5, 1.8, 1.8, 0.2],
+  "medium": {
+    "CANNA AQUA VEGA A": [9.3, 10.7, 12.2, 12.2, 0, 0, 0, 0, 0, 0, 0],
+    "CANNA AQUA VEGA B": [9.3, 10.7, 12.2, 12.2, 0, 0, 0, 0, 0, 0, 0],
+    "CANNA AQUA FLORES A": [0, 0, 0, 0, 12.9, 12.9, 12.9, 12.9, 11.4, 11.4, 0],
+    "CANNA AQUA FLORES B": [0, 0, 0, 0, 12.9, 12.9, 12.9, 12.9, 11.4, 11.4, 0],
+    "CANNA Rhizotonic": [15, 7.5, 7.5, 7.5, 2, 2, 2, 2, 2, 0, 0],
+    "Cannazym": [0, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5, 9.5],
+    "CannaBoost": [0, 0, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5, 7.5],
+    "CANNA PK 13/14": [0, 0, 0, 0, 0, 0, 0, 5.7, 0, 0, 0]
+  }
+}

@@ -154,7 +154,11 @@ function renderWeekChart(ppm) {
     while (j + 1 < weeks.length && weeks[j + 1].name === weeks[i].name && weeks[j + 1].stage === weeks[i].stage) j++;
     const x0 = cx(i) + 1, x1 = cx(j) + colW - 1;
     svg('path', { d: `M${x0},${BASE + 20} H${x1}`, stroke: 'currentColor', 'stroke-opacity': 0.3 }, root);
-    svg('text', { x: (x0 + x1) / 2, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: 0.8 }, root).textContent = short(weeks[i].name);
+    // Too wide for its columns ("generative ii" under one week): drop "(days …)", then shorten the first word.
+    let nm = short(weeks[i].name);
+    if (nm.length * 4.4 > x1 - x0) nm = nm.replace(/ \(.*\)$/, '');
+    if (nm.length * 4.4 > x1 - x0) nm = nm.replace(/^(\w{3})\w+(?= )/, '$1');
+    svg('text', { x: (x0 + x1) / 2, y: BASE + 30, 'text-anchor': 'middle', 'font-size': 8, opacity: 0.8 }, root).textContent = nm;
     i = j + 1;
   }
 

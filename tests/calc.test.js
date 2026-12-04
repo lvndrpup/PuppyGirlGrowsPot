@@ -112,8 +112,8 @@ test('N-P-K: mL/gal x density x label % x 10 / 3.78541, summed over the bottles 
   assert.deepEqual(npk(line, {}, 0), [0, 0, 0]);
 });
 
-test('CANNA COCO as charted, with water at the 200 ppm CANNA assumes, lands inside every week\'s target', () => {
-  const line = readJson('site/data/lines/canna-coco.json');
+for (const id of ['canna-coco', 'canna-aqua']) test(`${id} as charted, with water at the PPM CANNA assumes, lands inside every week's target`, () => {
+  const line = readJson(`site/data/lines/${id}.json`);
   const on = new Set(Object.keys(line.products));
   const doses = weekDoses(line, 'medium', on, { startPpm: line.waterPpm, tapAdjust: false });
   estimatedPpm(line, doses, line.waterPpm).forEach((v, w) => {
