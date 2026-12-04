@@ -76,3 +76,61 @@ A line MAY give a `feedGuide` sentence for each of its feeds. The page SHALL sho
 #### Scenario: Choosing aggressive
 - **WHEN** the line is a GH Flora line and the visitor picks aggressive
 - **THEN** the hint under the strength chips says aggressive suits 1 watering a day or less, large pots, slow drybacks and a few large plants
+
+### Requirement: CANNA AQUA
+The site SHALL offer CANNA AQUA from CANNA's official US chart (V26.06), with its doses in mL per US gallon as printed, and targets of CANNA's EC total × 500 ± 100 ppm. Its media SHALL be rockwool, clay pebbles and DWC / NFT.
+
+#### Scenario: Picking CANNA AQUA
+- **WHEN** the visitor picks CANNA AQUA, at bloom week 4, with water at 100 ppm
+- **THEN** tonight's mix lists AQUA FLORES A and B at 12.9 mL/gal each and PK 13/14 at 5.7 mL/gal, and the estimate is on target (1150–1350 ppm)
+
+#### Scenario: The chart changes
+- **WHEN** a dose or target in the line no longer matches `tests/fixtures/canna-aqua-2026-12-03.json`
+- **THEN** `node --test` fails
+
+### Requirement: Lines without PPM
+A line whose maker publishes no PPM or EC SHALL say why in `noPpm`, give no week targets, and give `null` PPM factors. The page SHALL then show no PPM estimate, target or top-up for it, and SHALL show the week chart in mL per gallon and the reason in place of the gauge. It SHALL never make up a target.
+
+#### Scenario: Picking a line without PPM
+- **WHEN** the visitor picks Heavy 16
+- **THEN** the week chart shows mL per gallon with no target band, tonight's mix shows Heavy 16's reason instead of the gauge, and the top-up card is hidden
+
+#### Scenario: Back to a line with PPM
+- **WHEN** the visitor then picks CANNA AQUA
+- **THEN** the gauge, targets, legend and top-up card come back
+
+#### Scenario: Copying the mix
+- **WHEN** the visitor copies tonight's mix for a line without PPM
+- **THEN** the text ends at the last step, with no PPM line
+
+### Requirement: Heavy 16
+The site SHALL offer Heavy 16 from Heavy 16's own Heavy Feed chart (120419), in mL per US gallon as printed, for rockwool, coco coir and clay pebbles.
+
+#### Scenario: Bud week 4
+- **WHEN** the visitor picks Heavy 16 at bloom week 4
+- **THEN** tonight's mix lists Roots 1, Prime 4, Fire 3, Finish 2.5, Bud A 10 and Bud B 10 mL per gallon, in that order
+
+#### Scenario: The chart changes
+- **WHEN** a dose in the line no longer matches `tests/fixtures/heavy-16-2026-12-03.json`, or a bottle's doses no longer add up to the chart's total
+- **THEN** `node --test` fails
+
+### Requirement: House & Garden
+The site SHALL offer House & Garden Aqua Flakes from House & Garden's own 8 Week Feed Chart, in mL per US gallon as printed, with the A & B dose for each of A and B, pH after A and B, and the chart's optional bottles off to start. It SHALL show no PPM target.
+
+#### Scenario: Flower week 5
+- **WHEN** the visitor picks House & Garden Aqua Flakes at bloom week 5
+- **THEN** tonight's mix lists Aqua Flakes A and B at 9 mL/gal each, then the pH step, then Drip Clean 0.4, Bud-XL 3.8 and Top Booster 4 mL/gal
+
+### Requirement: Botanicare Pure Blend Pro
+The site SHALL offer Botanicare Pure Blend Pro from Botanicare's own 2025 Grow & Bloom chart, Standard Recipe, in mL per US gallon as printed. It SHALL show no PPM target.
+
+#### Scenario: Flowering week 4
+- **WHEN** the visitor picks Botanicare Pure Blend Pro at bloom week 4
+- **THEN** tonight's mix lists Pure Blend Pro Bloom at 30 mL/gal and Sweet at 6 mL/gal
+
+### Requirement: Long nutrients names fit a phone
+A nutrients name SHALL NOT make the page wider than the screen at 375 px.
+
+#### Scenario: House & Garden at 375 px
+- **WHEN** the visitor picks House & Garden Aqua Flakes on a 375 px screen
+- **THEN** the page doesn't scroll sideways
