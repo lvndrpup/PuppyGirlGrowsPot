@@ -33,8 +33,10 @@ say "your bottle's dose" for it, and it SHALL never be taken as 0.
 
 ### Requirement: Extras that don't go together
 An extra MAY list kinds it clashes with, each with a note. When an extra and one of those kinds are both in tonight's
-fill, the note SHALL show under tonight's mix as advice. It SHALL NOT remove either bottle.
+fill, the note SHALL show under tonight's mix as a warning, set apart from the plain notes. It SHALL NOT switch
+either bottle off; the visitor does that.
 
 #### Scenario: Cleanse with Hydroguard
 - **WHEN** Athena Cleanse and Hydroguard are both on
-- **THEN** a note under tonight's mix says Cleanse can kill live microbes and to use one or the other in a fill
+- **THEN** a warning under tonight's mix says not to use Cleanse with Hydroguard, as it kills its live microbes, and
+  to switch one off
