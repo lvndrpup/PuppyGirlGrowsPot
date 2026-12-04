@@ -283,7 +283,7 @@ test('clash notes: Cleanse with Hydroguard in one fill, once; not alone, not wit
   const d = { 'athena-cleanse': [2, 2], hydroguard: [2, 0] };
   const notes = clashNotes(extras, { 'athena-cleanse': true, hydroguard: true }, d, 0);
   assert.equal(notes.length, 1);
-  assert.match(notes[0], /microbes/);
+  assert.match(notes[0], /Don't use Cleanse.*microbes.*switch the other off/);
   assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true }, d, 0), []);
   assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true, hydroguard: true }, d, 1), []); // no Hydroguard this week
   assert.deepEqual(clashNotes(extras, { 'athena-cleanse': true, 'water-conditioner': true }, { ...d, 'water-conditioner': [1, 1] }, 0), []);

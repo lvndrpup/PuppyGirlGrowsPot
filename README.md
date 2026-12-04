@@ -10,7 +10,7 @@ meter's scale (500, 700 or EC) and starting water, and see the estimated PPM and
 your browser, and the site works offline once you've visited.
 
 ## Where things stand
-- Built: General Hydroponics Flora 10-part with its add-ons, GH's own Flora 3-part and 6-part charts, CANNA COCO, CANNA AQUA and Heavy 16 (manufacturer charts; Heavy 16 in mL only, as it publishes no PPM), GH's tip on which feed suits you, extras for any line (Hydroguard, FloraKleen, Purpinator, Terpinator, Athena Cleanse, a water conditioner), with a note when two don't go together, light / medium / aggressive schedules and a ±10%
+- Built: General Hydroponics Flora 10-part with its add-ons, GH's own Flora 3-part and 6-part charts, CANNA COCO, CANNA AQUA and Heavy 16 (manufacturer charts; Heavy 16 in mL only, as it publishes no PPM), GH's tip on which feed suits you, extras for any line (Hydroguard, FloraKleen, Purpinator, Terpinator, Athena Cleanse, a water conditioner), with a warning when two can't be used together, light / medium / aggressive schedules and a ±10%
   strength nudge, bottle switches, quick volumes and your bucket size, tap-water cal-mag adjustment and a soft-water
   cal-mag reminder, a PPM gauge, N-P-K, a week chart and an N-P-K chart, offline mode. Pick your medium (rockwool,
   coco coir, clay pebbles, DWC / NFT, soil) for a sourced pH target and tips, autoflower or photoperiod for the week plan, and drain to waste or recirculating for the watering tips.
