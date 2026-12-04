@@ -1,0 +1,273 @@
+{
+  "id": "emerald-harvest-3-part",
+  "name": "Emerald Harvest Grow Micro Bloom (3-part)",
+  "status": "manufacturer",
+  "source": {
+    "publisher": "Emerald Harvest",
+    "title": "Emerald Harvest 3-PART Nutrient Series feed chart (mL/gal)",
+    "version": "FC-MLG-2006-1117 · 3PT-V1",
+    "url": "https://emeraldharvest.co/wp-content/uploads/2019/06/EH-Feed-Chart-2-3-pt-ENG-gal.pdf",
+    "retrieved": "2026-12-03",
+    "hostedBy": "official",
+    "units": "mL per US gallon, as printed"
+  },
+  "media": [
+    "rockwool",
+    "coco",
+    "clay-pebbles",
+    "water-culture",
+    "soil"
+  ],
+  "ppmScale": 500,
+  "noPpm": "Emerald Harvest doses by mL per gallon and leaves its chart's EC / PPM column blank, so this list has no target or estimate. Mix the doses as listed.",
+  "notes": [
+    "Emerald Harvest says this chart suits all growing media, recirculating or drain to waste. Its chart says pH 5.8–6.3 after mixing, and water at 60–72 °F (16–22 °C).",
+    "Fill the reservoir with water first. Add Micro to the fresh water, then Grow and Bloom. Never premix the concentrates.",
+    "Cal-Mag (2–5 mL per gallon, when needed from early veg to late flower) and Sturdy Stalk (on plain-water days only) are on the chart but not in this list. Don't use them in the same watering.",
+    "Emerald Harvest says to watch plants for stress if you feed more aggressively than the chart."
+  ],
+  "weekPlan": {
+    "auto": "Emerald Harvest publishes no autoflower schedule. To stretch flowering, it says to repeat one or more mid-flower weeks (bloom weeks 4–5 here).",
+    "photo": "Veg at 18 hours of light and flower at 12, from the transition week (bloom week 1). To stretch veg, repeat late veg (grow week 4); to stretch flowering, repeat a mid-flower week (bloom weeks 4–5)."
+  },
+  "links": [
+    {
+      "label": "Emerald Harvest feed chart (mL/gal, 3-part on page 2)",
+      "href": "https://emeraldharvest.co/wp-content/uploads/2019/06/EH-Feed-Chart-2-3-pt-ENG-gal.pdf"
+    },
+    {
+      "label": "Emerald Harvest feed charts",
+      "href": "https://emeraldharvest.co/downloads/feed-charts/"
+    }
+  ],
+  "weeks": [
+    {
+      "label": "G1",
+      "stage": "grow",
+      "name": "Seedling / Clone"
+    },
+    {
+      "label": "G2",
+      "stage": "grow",
+      "name": "Transplant"
+    },
+    {
+      "label": "G3",
+      "stage": "grow",
+      "name": "Early veg"
+    },
+    {
+      "label": "G4",
+      "stage": "grow",
+      "name": "Late veg"
+    },
+    {
+      "label": "B1",
+      "stage": "bloom",
+      "name": "Transition"
+    },
+    {
+      "label": "B2",
+      "stage": "bloom",
+      "name": "Early flower"
+    },
+    {
+      "label": "B3",
+      "stage": "bloom",
+      "name": "Early flower"
+    },
+    {
+      "label": "B4",
+      "stage": "bloom",
+      "name": "Mid flower"
+    },
+    {
+      "label": "B5",
+      "stage": "bloom",
+      "name": "Mid flower"
+    },
+    {
+      "label": "B6",
+      "stage": "bloom",
+      "name": "Late flower"
+    },
+    {
+      "label": "B7",
+      "stage": "bloom",
+      "name": "Late flower"
+    },
+    {
+      "label": "B8",
+      "stage": "bloom",
+      "name": "Ripening"
+    },
+    {
+      "label": "B9",
+      "stage": "bloom",
+      "name": "Ripening"
+    }
+  ],
+  "products": {
+    "micro": {
+      "name": "Emerald Harvest Micro",
+      "color": "#3d85c6",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "grow": {
+      "name": "Emerald Harvest Grow",
+      "color": "#5a9e3a",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "bloom": {
+      "name": "Emerald Harvest Bloom",
+      "color": "#c75d8f",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "emerald-goddess": {
+      "name": "Emerald Goddess",
+      "color": "#2e9e6b",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "king-kola": {
+      "name": "King Kola",
+      "color": "#e07a2f",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "honey-chome": {
+      "name": "Honey Chome",
+      "color": "#f2c14e",
+      "ppmPerMlGal": null,
+      "on": true
+    },
+    "root-wizard": {
+      "name": "Root Wizard",
+      "color": "#8d6e63",
+      "ppmPerMlGal": null,
+      "on": true
+    }
+  },
+  "mixOrder": [
+    "micro",
+    "grow",
+    "bloom",
+    "emerald-goddess",
+    "king-kola",
+    "honey-chome",
+    "root-wizard",
+    "ph"
+  ],
+  "schedules": {
+    "medium": {
+      "micro": [
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        4,
+        2
+      ],
+      "grow": [
+        2,
+        4,
+        6,
+        8,
+        4,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "bloom": [
+        2,
+        1,
+        2,
+        2,
+        4,
+        8,
+        8,
+        10,
+        10,
+        11,
+        11,
+        11,
+        2
+      ],
+      "emerald-goddess": [
+        0,
+        0,
+        6,
+        6,
+        6,
+        8,
+        8,
+        10,
+        10,
+        10,
+        10,
+        5,
+        0
+      ],
+      "king-kola": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        8,
+        8,
+        12,
+        12,
+        8,
+        8,
+        4,
+        0
+      ],
+      "honey-chome": [
+        0,
+        0,
+        4,
+        4,
+        4,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        6
+      ],
+      "root-wizard": [
+        0,
+        0,
+        15,
+        0,
+        0,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

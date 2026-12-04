@@ -226,7 +226,7 @@ test("Heavy 16 equals Heavy 16's chart as read on 2026-12-03, and each bottle ad
   for (const [name, d] of Object.entries(byName)) assert.equal(d.reduce((a, b) => a + b, 0), chart.totals[name], name);
 });
 
-for (const id of ['house-and-garden', 'botanicare-pure-blend-pro']) {
+for (const id of ['house-and-garden', 'botanicare-pure-blend-pro', 'emerald-harvest-2-part', 'emerald-harvest-3-part']) {
   test(`${id} equals its maker's chart as read on 2026-12-03`, () => {
     const chart = readJson(`tests/fixtures/${id}-2026-12-03.json`);
     const line = readJson(`site/data/lines/${id}.json`);
